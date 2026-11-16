@@ -91,8 +91,8 @@
     <main id="main">
       {% block content %}{% endblock %}
     </main>
-    {# Форма «Расскажите о задаче» стоит только на странице «Доработки и опции» (она задаёт showRequest) #}
-    {% if showRequest %}{% include "request.njk" %}{% endif %}
+    {# Форма «Расскажите о задаче» внизу страниц; страница с формой внутри (hideRequest) её здесь не повторяет #}
+    {% if pageClass != "home" and pageClass != "catalog-new" and not hideRequest %}{% include "request.njk" %}{% endif %}
     {% include "footer.njk" %}
     {% include "modal-request.njk" %}
   </body>
