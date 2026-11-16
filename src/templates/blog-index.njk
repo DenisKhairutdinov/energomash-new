@@ -16,27 +16,151 @@
   <header class="ip__head ip__head--plain ip__head--mega">
     <div class="ip__head-in">
       <div class="ip__head-main">
-        <p class="ip__kicker"><span>{{ blog.posts | length }} {{ plural(blog.posts | length, "статья", "статьи", "статей") }}</span><span>{{ blog.rubrics | length }} рубрик</span></p>
+        <p class="ip__kicker"><span>{{ blog.posts | length }} {{ plural(blog.posts | length, "материал", "материала", "материалов") }}</span><span>{{ blog.rubrics | length }} рубрик</span><span>статьи, видео и фото</span></p>
         <h1 class="ip__title" data-split>Блог</h1>
       </div>
       <div class="ip__head-side">
-        <p class="ip__lead">Статьи завода о цистернах: как выбрать технику, из чего она состоит, как её обслуживать и перевозить опасные грузы по правилам.</p>
+        <p class="ip__lead">Статьи, видео и фотоальбомы завода о цистернах: как выбрать технику, из чего она состоит, как её обслуживать и перевозить опасные грузы по правилам.</p>
       </div>
     </div>
   </header>
 
-  <div class="bl__filter" role="group" aria-label="Рубрики блога" data-blog-filter>
-    <button class="bl__chip is-active" type="button" data-rubric="all">Все статьи<span class="bl__chip-n">{{ blog.posts | length }}</span></button>
-    {% for rubric in blog.rubrics %}
-      <button class="bl__chip" type="button" data-rubric="{{ rubric.id }}">{{ rubric.title }}<span class="bl__chip-n">{{ rubric.count }}</span></button>
-    {% endfor %}
+  {# Панель выбора: тип материала и рубрика (modules/blog.ts). Числа у кнопок и строка «Показано» пересчитываются при каждом выборе #}
+  <div class="bl__filter" data-blog-filter>
+    <div class="bl__row">
+      <span class="bl__label" id="bl-types-label">Показать</span>
+      <div class="bl__types" role="group" aria-labelledby="bl-types-label">
+        <button class="bl__chip bl__chip--type is-active" type="button" data-type="all">Всё<span class="bl__chip-n"></span></button>
+        <button class="bl__chip bl__chip--type" type="button" data-type="article">Статьи<span class="bl__chip-n"></span></button>
+        <button class="bl__chip bl__chip--type" type="button" data-type="video">Видео<span class="bl__chip-n"></span></button>
+        <button class="bl__chip bl__chip--type" type="button" data-type="photo">Фото<span class="bl__chip-n"></span></button>
+      </div>
+      <div class="bl__tools">
+        <p class="bl__status" role="status" aria-live="polite"><span data-blog-count></span><button class="bl__reset" type="button" hidden data-blog-reset>Сбросить</button></p>
+        <div class="bl__sort" role="group" aria-label="Порядок" data-sort-group data-sort-value="new">
+          <button class="bl__sort-btn is-active" type="button" data-sort="new" title="Сначала новые"><span aria-hidden="true">↓</span> Новые</button>
+          <button class="bl__sort-btn" type="button" data-sort="old" title="Сначала старые"><span aria-hidden="true">↑</span> Старые</button>
+        </div>
+      </div>
+    </div>
+    <div class="bl__row">
+      <span class="bl__label" id="bl-rubrics-label">Рубрика</span>
+      <div class="bl__rubrics" role="group" aria-labelledby="bl-rubrics-label">
+        <button class="bl__chip is-active" type="button" data-rubric="all">Все рубрики<span class="bl__chip-n"></span></button>
+        {% for rubric in blog.rubrics %}
+          <button class="bl__chip" type="button" data-rubric="{{ rubric.id }}">{{ rubric.title }}<span class="bl__chip-n"></span></button>
+        {% endfor %}
+      </div>
+    </div>
   </div>
+
+  {# Подборки сверху ленты чередуют две раскладки (зеркально): высокая плита со статьёй и сетка 2×2.
+     1) статья слева, видео справа; 2) соцсети слева, статья справа; 3) статья слева, фото справа; 4) рубрики слева, статья справа.
+     Статьи для подборок задаёт число bento (1–4) в blog.json. Подборки видны, пока фильтры сброшены;
+     при выборе рубрики или типа остаётся только список. #}
+  {% macro videoCover(id) -%}
+    /src/assets/videos/{{ id }}{% if id in ["tank-blender", "disc-brakes", "oil-braking"] %}-cover.png{% else %}.jpg{% endif %}
+  {%- endmacro %}
+
+  {% macro featureTile(post) %}
+    <a class="bl__card blx__feature" href="{{ post.url }}">
+      {% if post.bento == 1 or post.coverIllustration %}
+        <img class="bl__image" src="{% if post.coverIllustration %}/src/assets/images/blog/{{ post.coverIllustration }}{% else %}/src/assets/models/thumbs/{{ post.cover }}{% endif %}" width="1122" height="1402" alt="" loading="lazy" decoding="async" />
+      {% else %}
+        <span class="blx__sheet-art blx__sheet-art--feature-{{ post.bento }}" aria-hidden="true"></span>
+      {% endif %}
+      <span class="bl__meta"><time datetime="{{ post.datetime }}">{{ post.dateShort }}</time> · {{ post.rubric }}</span>
+      <span class="bl__text">
+        <span class="bl__title">{{ post.title }}</span>
+        <span class="bl__excerpt">{{ post.excerpt }}</span>
+        <span class="blx__more-link">Читать статью</span>
+      </span>
+    </a>
+  {% endmacro %}
+
+  {# 1. Статья и видео #}
+  <section class="blx blx--blueprints" aria-label="Подборка: статья и видео" data-blog-bento>
+    {% for post in blog.posts %}{% if post.bento == 1 %}{{ featureTile(post) }}{% endif %}{% endfor %}
+    <ul class="blx__videos">
+      {% for post in blog.posts | sort(true, false, "datetime") %}
+        {% if post.type == "video" %}
+          <li>
+            <a class="bl__card" href="{{ post.url }}">
+              <img class="bl__image" src="{{ videoCover(post.video) }}" width="1448" height="1086" alt="" loading="lazy" decoding="async" />
+              <span class="bl__badge bl__badge--video"><span class="bl__play" aria-hidden="true"></span>Видео · {{ post.duration }}</span>
+              <span class="bl__text"><span class="bl__title">{{ post.title }}</span></span>
+            </a>
+          </li>
+        {% endif %}
+      {% endfor %}
+      <li class="blx__all">
+        <a class="bl__card blx__video-archive" href="/blog.html?type=video">
+          <img class="bl__image" src="/src/assets/videos/all-videos-cover.png" width="1448" height="1086" alt="" loading="lazy" decoding="async" />
+          <span class="bl__text">
+            <span class="bl__title">Все видео</span>
+          </span>
+        </a>
+      </li>
+    </ul>
+  </section>
+
+  {# 2. Соцсети и статья (зеркально). Ссылки на ВКонтакте и Max берутся из src/data/home.json (contacts), пока там адреса-заглушки #}
+  <section class="blx blx--mirror blx--sheet blx--contacts" aria-label="Подборка: соцсети и статья" data-blog-bento>
+    <ul class="blx__videos">
+      <li class="blx__keep"><a class="bl__card blx__sheet-link" href="{{ home.contacts.vk }}" target="_blank" rel="noopener"><span class="blx__sheet-art" aria-hidden="true"><span class="blx__social-mark blx__social-mark--vk"><img src="/src/assets/icons/vk.svg" width="21" height="21" alt="" /></span></span><span class="bl__text"><span class="bl__title">ВКонтакте</span><span class="blx__link-text">Новости завода, фото и видео с площадки.</span></span></a></li>
+      <li class="blx__keep"><a class="bl__card blx__sheet-link" href="{{ home.contacts.max }}" target="_blank" rel="noopener"><span class="blx__sheet-art" aria-hidden="true"><span class="blx__social-mark blx__social-mark--max"><img src="/src/assets/icons/max.svg" width="21" height="21" alt="" /></span></span><span class="bl__text"><span class="bl__title">Max</span><span class="blx__link-text">Напишите нам в мессенджере: ответим в рабочее время.</span></span></a></li>
+      <li class="blx__keep"><a class="bl__card blx__sheet-link" href="{{ reviews.yandex.url }}" target="_blank" rel="noopener"><span class="blx__sheet-art" aria-hidden="true"></span><span class="bl__text"><span class="bl__title">Яндекс Карты</span><span class="blx__link-text">Отзывы покупателей и как нас найти.</span></span></a></li>
+      <li class="blx__keep"><a class="bl__card blx__sheet-link" href="mailto:{{ home.contacts.email }}"><span class="blx__sheet-art" aria-hidden="true"></span><span class="bl__text"><span class="bl__title">Почта</span><span class="blx__link-text">{{ home.contacts.email }}</span></span></a></li>
+    </ul>
+    {% for post in blog.posts %}{% if post.bento == 2 %}{{ featureTile(post) }}{% endif %}{% endfor %}
+  </section>
+
+  {# 3. Статья и фото: четыре снимка из фотоальбома #}
+  <section class="blx blx--sheet blx--photos" aria-label="Подборка: статья и фото" data-blog-bento>
+    {% for post in blog.posts %}{% if post.bento == 3 %}{{ featureTile(post) }}{% endif %}{% endfor %}
+    {% set photoCovers = { "IMG_4530.webp": "img_4530.webp", "IMG_2119.webp": "img_2119.webp", "IMG_4431.webp": "img_4431.webp" } %}
+    <ul class="blx__videos">
+      {% for post in blog.posts %}
+        {% if post.type == "photo" %}
+          {% for photo in post.photos %}
+            {% if loop.index <= 3 %}
+              <li>
+                <a class="bl__card" href="{{ post.url }}">
+                  <img class="bl__image" src="{% if photoCovers[photo[0]] %}/src/assets/images/blog/{{ photoCovers[photo[0]] }}{% else %}/src/assets/models/thumbs/{{ photo[0] }}{% endif %}" width="1448" height="1086" alt="{{ photo[1] }}" loading="lazy" decoding="async" />
+                  <span class="bl__badge">Фото · {{ loop.index }} из {{ post.photos | length }}</span>
+                </a>
+              </li>
+            {% endif %}
+          {% endfor %}
+          <li class="blx__all">
+            <a class="bl__card blx__sheet-link" href="/blog.html?type=photo">
+              <span class="blx__sheet-art blx__sheet-art--gallery" aria-hidden="true"></span>
+              <span class="bl__text"><span class="bl__title">Все фото</span></span>
+            </a>
+          </li>
+        {% endif %}
+      {% endfor %}
+    </ul>
+  </section>
+
+  {# 4. Рубрики и статья (зеркально) #}
+  <section class="blx blx--mirror blx--sheet blx--topics" aria-label="Подборка: рубрики и статья" data-blog-bento>
+    <ul class="blx__videos">
+      {% for rubric in blog.rubrics %}
+        {% if rubric.id in ["selection-guide", "engineering", "transport-safety", "service-guide"] %}
+          <li class="blx__keep"><a class="bl__card blx__sheet-link" data-cover="{{ rubric.id }}" href="/blog.html?rubric={{ rubric.id }}"><span class="blx__sheet-art" aria-hidden="true"></span><span class="bl__text"><span class="bl__title">{{ rubric.title }}</span><span class="blx__link-text">{{ rubric.count }} {{ plural(rubric.count, "материал", "материала", "материалов") }}</span></span></a></li>
+        {% endif %}
+      {% endfor %}
+    </ul>
+    {% for post in blog.posts %}{% if post.bento == 4 %}{{ featureTile(post) }}{% endif %}{% endfor %}
+  </section>
 
   <ul class="bl__list" data-blog-list>
     {% for post in blog.posts | sort(true, false, "datetime") %}
-      <li data-rubric="{{ post.rubricId }}">
+      <li data-rubric="{{ post.rubricId }}" data-type="{{ post.type or 'article' }}" data-date="{{ post.datetime }}"{% if post.bento or post.type == "video" %} data-bento{% endif %}>
         <a class="bl__card" href="{{ post.url }}">
-          <img class="bl__image" src="/src/assets/models/thumbs/{{ post.cover }}" width="1200" height="800" alt="" {% if not loop.first %}loading="lazy"{% endif %} decoding="async" />
+          <img class="bl__image" src="{% if post.type == "video" %}{{ videoCover(post.video) }}{% elif post.coverIllustration %}/src/assets/images/blog/{{ post.coverIllustration }}{% else %}/src/assets/models/thumbs/{{ post.cover }}{% endif %}" width="1200" height="800" alt="" {% if not loop.first %}loading="lazy"{% endif %} decoding="async" />
+          {% if post.type == "video" %}<span class="bl__badge bl__badge--video"><span class="bl__play" aria-hidden="true"></span>Видео · {{ post.duration }}</span>{% elif post.type == "photo" %}<span class="bl__badge">Фото · {{ post.photos | length }}</span>{% endif %}
           <span class="bl__meta"><time datetime="{{ post.datetime }}">{{ post.dateShort }}</time> · {{ post.rubric }}</span>
           <span class="bl__text">
             <span class="bl__title">{{ post.title }}</span>

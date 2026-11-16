@@ -8,7 +8,8 @@ import { GLOSSARY } from './glossary'
 
 // Ссылки внутри текста (абзацы, пункты списков, подписи плиток); плитки-ссылки, навигация и кнопки подсказок не получают
 const LINK_SELECTOR = '.ip :is(p, li) a[href]'
-const SKIP_SELECTOR = '.ip__jump, .prose-nav, [data-modal-open], a.ip__tile, .button, .ip__faq summary'
+const SKIP_SELECTOR =
+  '.ip__jump, .prose-nav, [data-modal-open], a.ip__tile, .bl__card, .blx__all-card, .button, .ip__faq summary'
 // Сколько описаний страниц подгружать заранее (остальные грузятся при первом наведении)
 const WARM_LIMIT = 12
 // Термины, которые размечаются автоматически: первое упоминание каждого на странице. Порядок важен: длинные раньше коротких

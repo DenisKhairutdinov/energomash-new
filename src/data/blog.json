@@ -9,7 +9,7 @@
       {
         "id": "engineering",
         "title": "Инженерные решения",
-        "count": 5
+        "count": 7
       },
       {
         "id": "selection-guide",
@@ -29,7 +29,7 @@
       {
         "id": "factory-rhythm",
         "title": "Заводской ритм",
-        "count": 3
+        "count": 5
       },
       {
         "id": "events",
@@ -49,7 +49,7 @@
         "title": "Окупаемость цистерны: как посчитать до покупки",
         "excerpt": "Из чего состоит расчёт, пример с цифрами и параметры, которые сильнее всего меняют срок окупаемости.",
         "datetime": "2026-10-17",
-        "cover": "IMG_2134_0.webp",
+        "cover": "blog-tanker-payback.png",
         "related": [
           "lizing-cisterny-dokumenty-i-raschet",
           "iz-chego-skladyvaetsya-cena-cisterny",
@@ -61,7 +61,8 @@
         "minutes": 5,
         "url": "/blog-okupaemost-cisterny.html",
         "date": "17 октября 2026",
-        "dateShort": "17 октября"
+        "dateShort": "17 октября",
+        "bento": 1
       },
       {
         "slug": "kak-vybrat-polupricep-cisternu-dlya-nefteproduktov",
@@ -81,7 +82,8 @@
         "minutes": 4,
         "url": "/blog-kak-vybrat-polupricep-cisternu-dlya-nefteproduktov.html",
         "date": "16 октября 2026",
-        "dateShort": "16 октября"
+        "dateShort": "16 октября",
+        "bento": 2
       },
       {
         "slug": "cisterna-dlya-pitevoy-vody-trebovaniya",
@@ -90,6 +92,7 @@
         "excerpt": "Какая внутренняя поверхность допустима, как мыть и дезинфицировать цистерну и какие документы держать под рукой.",
         "datetime": "2026-10-15",
         "cover": "IMG_4997.webp",
+        "coverIllustration": "drinking-water.webp",
         "related": [
           "myka-i-degazaciya-cisterny",
           "material-cisterny-stal-aluminiy-nerzhaveyka",
@@ -101,7 +104,8 @@
         "minutes": 4,
         "url": "/blog-cisterna-dlya-pitevoy-vody-trebovaniya.html",
         "date": "15 октября 2026",
-        "dateShort": "15 октября"
+        "dateShort": "15 октября",
+        "bento": 3
       },
       {
         "slug": "subsidiya-do-30-noyabrya",
@@ -115,9 +119,14 @@
         "url": "/blog-subsidiya-do-30-noyabrya.html",
         "date": "14 октября 2026",
         "dateShort": "14 октября",
-        "related": ["subsidiya-poshagovo", "cisterna-pod-tehzadanie", "lizing-kredit-ili-pokupka"],
+        "related": [
+          "subsidiya-poshagovo",
+          "cisterna-pod-tehzadanie",
+          "lizing-kredit-ili-pokupka"
+        ],
         "seoTitle": "Субсидия на технику до 30 ноября 2026",
-        "description": "Субсидия 10% стоимости техники, до 500 000 ₽ на единицу, при покупке цистерны в лизинг. Условия, сроки до 30 ноября 2026 и порядок оформления."
+        "description": "Субсидия 10% стоимости техники, до 500 000 ₽ на единицу, при покупке цистерны в лизинг. Условия, сроки до 30 ноября 2026 и порядок оформления.",
+        "bento": 4
       },
       {
         "slug": "lizing-cisterny-dokumenty-i-raschet",
@@ -126,7 +135,11 @@
         "excerpt": "Из чего состоит платёж, как сравнить предложения лизинговых компаний и какие документы подготовить заранее.",
         "datetime": "2026-10-13",
         "cover": "IMG_4525.webp",
-        "related": ["subsidiya-poshagovo", "lizing-kredit-ili-pokupka", "okupaemost-cisterny"],
+        "related": [
+          "subsidiya-poshagovo",
+          "lizing-kredit-ili-pokupka",
+          "okupaemost-cisterny"
+        ],
         "seoTitle": "Лизинг цистерны: документы, аванс и переплата",
         "description": "Как оформить лизинг цистерны: из чего состоит платёж, как посчитать переплату, какие документы нужны и на что смотреть в договоре. Связь с субсидией.",
         "rubric": "Гид по подбору",
@@ -607,7 +620,11 @@
         "url": "/blog-tipichnye-oshibki-ekspluatacii.html",
         "date": "10 июля 2026",
         "dateShort": "10 июля",
-        "related": ["grsi-i-arshin", "srok-sluzhby-i-modernizaciya", "subsidiya-do-30-noyabrya"],
+        "related": [
+          "grsi-i-arshin",
+          "srok-sluzhby-i-modernizaciya",
+          "subsidiya-do-30-noyabrya"
+        ],
         "seoTitle": "Ошибки эксплуатации цистерн и как их избежать",
         "description": "Перегруз осей, неполные секции, пропуск ТО, нарушение правил налива: типичные ошибки эксплуатации цистерн и способы их избежать."
       },
@@ -623,7 +640,11 @@
         "url": "/blog-priemka-tehniki-na-zavode.html",
         "date": "7 июля 2026",
         "dateShort": "7 июля",
-        "related": ["kak-stat-dilerom", "subsidiya-do-30-noyabrya", "cisterna-pod-tehzadanie"],
+        "related": [
+          "kak-stat-dilerom",
+          "subsidiya-do-30-noyabrya",
+          "cisterna-pod-tehzadanie"
+        ],
         "seoTitle": "Приёмка цистерны на заводе: что проверить",
         "description": "Чек-лист приёмки цистерны на заводе: внешний осмотр, оборудование, документы, акт приёмки. Как сохранить гарантию и права покупателя."
       },
@@ -639,7 +660,11 @@
         "url": "/blog-kontrol-kachestva-i-ispytaniya.html",
         "date": "30 июня 2026",
         "dateShort": "30 июня",
-        "related": ["put-zakaza", "kak-delaetsya-cisterna", "subsidiya-do-30-noyabrya"],
+        "related": [
+          "put-zakaza",
+          "kak-delaetsya-cisterna",
+          "subsidiya-do-30-noyabrya"
+        ],
         "seoTitle": "Контроль качества цистерны перед отгрузкой",
         "description": "Какие проверки проходит цистерна перед отгрузкой: сварные швы, герметичность, арматура, ходовая. Какие документы получает покупатель."
       },
@@ -655,7 +680,11 @@
         "url": "/blog-srok-sluzhby-i-modernizaciya.html",
         "date": "24 июня 2026",
         "dateShort": "24 июня",
-        "related": ["grsi-i-arshin", "tipichnye-oshibki-ekspluatacii", "subsidiya-do-30-noyabrya"],
+        "related": [
+          "grsi-i-arshin",
+          "tipichnye-oshibki-ekspluatacii",
+          "subsidiya-do-30-noyabrya"
+        ],
         "seoTitle": "Срок службы и модернизация цистерны",
         "description": "От чего зависит ресурс цистерны, какие узлы заменяют по износу, когда выгодна модернизация и когда лучше купить новую технику."
       },
@@ -778,6 +807,123 @@
           "shiny-magistralnye-ili-vnedorozhnye",
           "avtotoplivozapravschik-ustroystvo-i-vybor"
         ]
+      },
+      {
+        "datetime": "2026-11-16",
+        "date": "16 ноября 2026",
+        "dateShort": "16 ноября",
+        "slug": "video-kak-sdelana-cisterna",
+        "type": "video",
+        "video": "tank-blender",
+        "duration": "0:49",
+        "rubricId": "factory-rhythm",
+        "title": "Как сделана цистерна: видео",
+        "excerpt": "Цистерна в 3D: ролик создан в Blender.",
+        "description": "Видео о том, как сделана цистерна: устройство кузова в 3D-анимации завода «Энергомаш».",
+        "cover": "IMG_4492.webp",
+        "minutes": 1,
+        "related": [
+          "kak-delaetsya-cisterna",
+          "kontrol-kachestva-i-ispytaniya",
+          "priemka-tehniki-na-zavode"
+        ],
+        "rubric": "Заводской ритм",
+        "seoTitle": "Как сделана цистерна: видео",
+        "url": "/blog-video-kak-sdelana-cisterna.html"
+      },
+      {
+        "datetime": "2026-11-16",
+        "date": "16 ноября 2026",
+        "dateShort": "16 ноября",
+        "slug": "video-diskovye-tormoza",
+        "type": "video",
+        "video": "disc-brakes",
+        "duration": "0:59",
+        "rubricId": "engineering",
+        "title": "Дисковые тормоза: видео",
+        "excerpt": "Спуск, полная цистерна. Что вас остановит?",
+        "description": "Видео о дисковых тормозах на цистерне: что останавливает полную цистерну на спуске.",
+        "cover": "IMG_2140.webp",
+        "minutes": 1,
+        "related": [
+          "tormoza-barabannye-ili-diskovye",
+          "podveska-ressornaya-ili-pnevmaticheskaya",
+          "volnorezy-i-ustoychivost-cisterny"
+        ],
+        "rubric": "Инженерные решения",
+        "seoTitle": "Дисковые тормоза: видео",
+        "url": "/blog-video-diskovye-tormoza.html"
+      },
+      {
+        "datetime": "2026-11-16",
+        "date": "16 ноября 2026",
+        "dateShort": "16 ноября",
+        "slug": "video-neft-pri-tormozhenii",
+        "type": "video",
+        "video": "oil-braking",
+        "duration": "0:52",
+        "rubricId": "engineering",
+        "title": "Цистерна тормозит. А нефть внутри?",
+        "excerpt": "Что происходит с жидкостью в цистерне, когда водитель тормозит.",
+        "description": "Видео о том, как ведёт себя жидкость в цистерне при торможении и зачем нужны волнорезы.",
+        "cover": "IMG_4428.webp",
+        "minutes": 1,
+        "related": [
+          "volnorezy-i-ustoychivost-cisterny",
+          "tormoza-barabannye-ili-diskovye",
+          "osevye-nagruzki-i-dopustimaya-massa"
+        ],
+        "rubric": "Инженерные решения",
+        "seoTitle": "Цистерна тормозит. А нефть внутри?",
+        "url": "/blog-video-neft-pri-tormozhenii.html"
+      },
+      {
+        "datetime": "2026-11-16",
+        "date": "16 ноября 2026",
+        "dateShort": "16 ноября",
+        "slug": "foto-primer-fotoalbom",
+        "type": "photo",
+        "rubricId": "factory-rhythm",
+        "title": "Пример фотоальбома: техника на площадке",
+        "excerpt": "Пример записи-фотоальбома: снимки с подписями, просмотр во весь экран и листание. Настоящие фото и подписи добавим по мере поступления.",
+        "description": "Пример фотоальбома блога: снимки техники «Энергомаш» с просмотром во весь экран.",
+        "cover": "IMG_4530.webp",
+        "minutes": 1,
+        "example": true,
+        "photos": [
+          [
+            "IMG_4530.webp",
+            "Фото 1"
+          ],
+          [
+            "IMG_2119.webp",
+            "Фото 2"
+          ],
+          [
+            "IMG_4431.webp",
+            "Фото 3"
+          ],
+          [
+            "IMG_0550.webp",
+            "Фото 4"
+          ],
+          [
+            "IMG_2134.webp",
+            "Фото 5"
+          ],
+          [
+            "IMG_4496.webp",
+            "Фото 6"
+          ]
+        ],
+        "related": [
+          "kak-delaetsya-cisterna",
+          "priemka-tehniki-na-zavode",
+          "kontrol-kachestva-i-ispytaniya"
+        ],
+        "rubric": "Заводской ритм",
+        "seoTitle": "Пример фотоальбома: техника на площадке",
+        "url": "/blog-foto-primer-fotoalbom.html"
       }
     ],
     "bySlug": {
@@ -787,7 +933,7 @@
         "title": "Окупаемость цистерны: как посчитать до покупки",
         "excerpt": "Из чего состоит расчёт, пример с цифрами и параметры, которые сильнее всего меняют срок окупаемости.",
         "datetime": "2026-10-17",
-        "cover": "IMG_2134_0.webp",
+        "cover": "blog-tanker-payback.png",
         "related": [
           "lizing-cisterny-dokumenty-i-raschet",
           "iz-chego-skladyvaetsya-cena-cisterny",
@@ -799,7 +945,8 @@
         "minutes": 5,
         "url": "/blog-okupaemost-cisterny.html",
         "date": "17 октября 2026",
-        "dateShort": "17 октября"
+        "dateShort": "17 октября",
+        "bento": 1
       },
       "kak-vybrat-polupricep-cisternu-dlya-nefteproduktov": {
         "slug": "kak-vybrat-polupricep-cisternu-dlya-nefteproduktov",
@@ -819,7 +966,8 @@
         "minutes": 4,
         "url": "/blog-kak-vybrat-polupricep-cisternu-dlya-nefteproduktov.html",
         "date": "16 октября 2026",
-        "dateShort": "16 октября"
+        "dateShort": "16 октября",
+        "bento": 2
       },
       "cisterna-dlya-pitevoy-vody-trebovaniya": {
         "slug": "cisterna-dlya-pitevoy-vody-trebovaniya",
@@ -828,6 +976,7 @@
         "excerpt": "Какая внутренняя поверхность допустима, как мыть и дезинфицировать цистерну и какие документы держать под рукой.",
         "datetime": "2026-10-15",
         "cover": "IMG_4997.webp",
+        "coverIllustration": "drinking-water.webp",
         "related": [
           "myka-i-degazaciya-cisterny",
           "material-cisterny-stal-aluminiy-nerzhaveyka",
@@ -839,7 +988,8 @@
         "minutes": 4,
         "url": "/blog-cisterna-dlya-pitevoy-vody-trebovaniya.html",
         "date": "15 октября 2026",
-        "dateShort": "15 октября"
+        "dateShort": "15 октября",
+        "bento": 3
       },
       "subsidiya-do-30-noyabrya": {
         "slug": "subsidiya-do-30-noyabrya",
@@ -853,9 +1003,14 @@
         "url": "/blog-subsidiya-do-30-noyabrya.html",
         "date": "14 октября 2026",
         "dateShort": "14 октября",
-        "related": ["subsidiya-poshagovo", "cisterna-pod-tehzadanie", "lizing-kredit-ili-pokupka"],
+        "related": [
+          "subsidiya-poshagovo",
+          "cisterna-pod-tehzadanie",
+          "lizing-kredit-ili-pokupka"
+        ],
         "seoTitle": "Субсидия на технику до 30 ноября 2026",
-        "description": "Субсидия 10% стоимости техники, до 500 000 ₽ на единицу, при покупке цистерны в лизинг. Условия, сроки до 30 ноября 2026 и порядок оформления."
+        "description": "Субсидия 10% стоимости техники, до 500 000 ₽ на единицу, при покупке цистерны в лизинг. Условия, сроки до 30 ноября 2026 и порядок оформления.",
+        "bento": 4
       },
       "lizing-cisterny-dokumenty-i-raschet": {
         "slug": "lizing-cisterny-dokumenty-i-raschet",
@@ -864,7 +1019,11 @@
         "excerpt": "Из чего состоит платёж, как сравнить предложения лизинговых компаний и какие документы подготовить заранее.",
         "datetime": "2026-10-13",
         "cover": "IMG_4525.webp",
-        "related": ["subsidiya-poshagovo", "lizing-kredit-ili-pokupka", "okupaemost-cisterny"],
+        "related": [
+          "subsidiya-poshagovo",
+          "lizing-kredit-ili-pokupka",
+          "okupaemost-cisterny"
+        ],
         "seoTitle": "Лизинг цистерны: документы, аванс и переплата",
         "description": "Как оформить лизинг цистерны: из чего состоит платёж, как посчитать переплату, какие документы нужны и на что смотреть в договоре. Связь с субсидией.",
         "rubric": "Гид по подбору",
@@ -1345,7 +1504,11 @@
         "url": "/blog-tipichnye-oshibki-ekspluatacii.html",
         "date": "10 июля 2026",
         "dateShort": "10 июля",
-        "related": ["grsi-i-arshin", "srok-sluzhby-i-modernizaciya", "subsidiya-do-30-noyabrya"],
+        "related": [
+          "grsi-i-arshin",
+          "srok-sluzhby-i-modernizaciya",
+          "subsidiya-do-30-noyabrya"
+        ],
         "seoTitle": "Ошибки эксплуатации цистерн и как их избежать",
         "description": "Перегруз осей, неполные секции, пропуск ТО, нарушение правил налива: типичные ошибки эксплуатации цистерн и способы их избежать."
       },
@@ -1361,7 +1524,11 @@
         "url": "/blog-priemka-tehniki-na-zavode.html",
         "date": "7 июля 2026",
         "dateShort": "7 июля",
-        "related": ["kak-stat-dilerom", "subsidiya-do-30-noyabrya", "cisterna-pod-tehzadanie"],
+        "related": [
+          "kak-stat-dilerom",
+          "subsidiya-do-30-noyabrya",
+          "cisterna-pod-tehzadanie"
+        ],
         "seoTitle": "Приёмка цистерны на заводе: что проверить",
         "description": "Чек-лист приёмки цистерны на заводе: внешний осмотр, оборудование, документы, акт приёмки. Как сохранить гарантию и права покупателя."
       },
@@ -1377,7 +1544,11 @@
         "url": "/blog-kontrol-kachestva-i-ispytaniya.html",
         "date": "30 июня 2026",
         "dateShort": "30 июня",
-        "related": ["put-zakaza", "kak-delaetsya-cisterna", "subsidiya-do-30-noyabrya"],
+        "related": [
+          "put-zakaza",
+          "kak-delaetsya-cisterna",
+          "subsidiya-do-30-noyabrya"
+        ],
         "seoTitle": "Контроль качества цистерны перед отгрузкой",
         "description": "Какие проверки проходит цистерна перед отгрузкой: сварные швы, герметичность, арматура, ходовая. Какие документы получает покупатель."
       },
@@ -1393,7 +1564,11 @@
         "url": "/blog-srok-sluzhby-i-modernizaciya.html",
         "date": "24 июня 2026",
         "dateShort": "24 июня",
-        "related": ["grsi-i-arshin", "tipichnye-oshibki-ekspluatacii", "subsidiya-do-30-noyabrya"],
+        "related": [
+          "grsi-i-arshin",
+          "tipichnye-oshibki-ekspluatacii",
+          "subsidiya-do-30-noyabrya"
+        ],
         "seoTitle": "Срок службы и модернизация цистерны",
         "description": "От чего зависит ресурс цистерны, какие узлы заменяют по износу, когда выгодна модернизация и когда лучше купить новую технику."
       },
@@ -1516,6 +1691,123 @@
           "shiny-magistralnye-ili-vnedorozhnye",
           "avtotoplivozapravschik-ustroystvo-i-vybor"
         ]
+      },
+      "video-kak-sdelana-cisterna": {
+        "datetime": "2026-11-16",
+        "date": "16 ноября 2026",
+        "dateShort": "16 ноября",
+        "slug": "video-kak-sdelana-cisterna",
+        "type": "video",
+        "video": "tank-blender",
+        "duration": "0:49",
+        "rubricId": "factory-rhythm",
+        "title": "Как сделана цистерна: видео",
+        "excerpt": "Цистерна в 3D: ролик создан в Blender.",
+        "description": "Видео о том, как сделана цистерна: устройство кузова в 3D-анимации завода «Энергомаш».",
+        "cover": "IMG_4492.webp",
+        "minutes": 1,
+        "related": [
+          "kak-delaetsya-cisterna",
+          "kontrol-kachestva-i-ispytaniya",
+          "priemka-tehniki-na-zavode"
+        ],
+        "rubric": "Заводской ритм",
+        "seoTitle": "Как сделана цистерна: видео",
+        "url": "/blog-video-kak-sdelana-cisterna.html"
+      },
+      "video-diskovye-tormoza": {
+        "datetime": "2026-11-16",
+        "date": "16 ноября 2026",
+        "dateShort": "16 ноября",
+        "slug": "video-diskovye-tormoza",
+        "type": "video",
+        "video": "disc-brakes",
+        "duration": "0:59",
+        "rubricId": "engineering",
+        "title": "Дисковые тормоза: видео",
+        "excerpt": "Спуск, полная цистерна. Что вас остановит?",
+        "description": "Видео о дисковых тормозах на цистерне: что останавливает полную цистерну на спуске.",
+        "cover": "IMG_2140.webp",
+        "minutes": 1,
+        "related": [
+          "tormoza-barabannye-ili-diskovye",
+          "podveska-ressornaya-ili-pnevmaticheskaya",
+          "volnorezy-i-ustoychivost-cisterny"
+        ],
+        "rubric": "Инженерные решения",
+        "seoTitle": "Дисковые тормоза: видео",
+        "url": "/blog-video-diskovye-tormoza.html"
+      },
+      "video-neft-pri-tormozhenii": {
+        "datetime": "2026-11-16",
+        "date": "16 ноября 2026",
+        "dateShort": "16 ноября",
+        "slug": "video-neft-pri-tormozhenii",
+        "type": "video",
+        "video": "oil-braking",
+        "duration": "0:52",
+        "rubricId": "engineering",
+        "title": "Цистерна тормозит. А нефть внутри?",
+        "excerpt": "Что происходит с жидкостью в цистерне, когда водитель тормозит.",
+        "description": "Видео о том, как ведёт себя жидкость в цистерне при торможении и зачем нужны волнорезы.",
+        "cover": "IMG_4428.webp",
+        "minutes": 1,
+        "related": [
+          "volnorezy-i-ustoychivost-cisterny",
+          "tormoza-barabannye-ili-diskovye",
+          "osevye-nagruzki-i-dopustimaya-massa"
+        ],
+        "rubric": "Инженерные решения",
+        "seoTitle": "Цистерна тормозит. А нефть внутри?",
+        "url": "/blog-video-neft-pri-tormozhenii.html"
+      },
+      "foto-primer-fotoalbom": {
+        "datetime": "2026-11-16",
+        "date": "16 ноября 2026",
+        "dateShort": "16 ноября",
+        "slug": "foto-primer-fotoalbom",
+        "type": "photo",
+        "rubricId": "factory-rhythm",
+        "title": "Пример фотоальбома: техника на площадке",
+        "excerpt": "Пример записи-фотоальбома: снимки с подписями, просмотр во весь экран и листание. Настоящие фото и подписи добавим по мере поступления.",
+        "description": "Пример фотоальбома блога: снимки техники «Энергомаш» с просмотром во весь экран.",
+        "cover": "IMG_4530.webp",
+        "minutes": 1,
+        "example": true,
+        "photos": [
+          [
+            "IMG_4530.webp",
+            "Фото 1"
+          ],
+          [
+            "IMG_2119.webp",
+            "Фото 2"
+          ],
+          [
+            "IMG_4431.webp",
+            "Фото 3"
+          ],
+          [
+            "IMG_0550.webp",
+            "Фото 4"
+          ],
+          [
+            "IMG_2134.webp",
+            "Фото 5"
+          ],
+          [
+            "IMG_4496.webp",
+            "Фото 6"
+          ]
+        ],
+        "related": [
+          "kak-delaetsya-cisterna",
+          "priemka-tehniki-na-zavode",
+          "kontrol-kachestva-i-ispytaniya"
+        ],
+        "rubric": "Заводской ритм",
+        "seoTitle": "Пример фотоальбома: техника на площадке",
+        "url": "/blog-foto-primer-fotoalbom.html"
       }
     }
   }

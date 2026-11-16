@@ -36,13 +36,24 @@
         <h1 class="ip__title ip__title--long" data-split>{{ post.title }}</h1>
       </div>
       <div class="ip__head-side">
-        <p class="ap__meta"><time datetime="{{ post.datetime }}">{{ post.date }}</time><span>{{ post.minutes }} мин. чтения</span></p>
+        <p class="ap__meta"><time datetime="{{ post.datetime }}">{{ post.date }}</time>{% if post.type == "video" %}<span>Видео · {{ post.duration }}</span>{% elif post.type == "photo" %}<span>Фото · {{ post.photos | length }}</span>{% else %}<span>{{ post.minutes }} мин. чтения</span>{% endif %}</p>
       </div>
     </div>
   </header>
-  <figure class="ap__cover">
-    <img src="/src/assets/models/{{ post.cover }}" width="2400" height="1000" alt="" decoding="async" data-parallax="0.05" />
-  </figure>
+  {% if post.type == "video" %}
+    {# Видеозапись: плеер вместо обложки. Файлы src/assets/videos/<id>.mp4 и <id>.jpg #}
+    <figure class="ap__player">
+      <video class="ap__video" controls playsinline preload="metadata" poster="/src/assets/videos/{{ post.video }}.jpg" src="/src/assets/videos/{{ post.video }}.mp4"></video>
+    </figure>
+  {% elif post.coverIllustration %}
+    <figure class="ap__cover ap__cover--illustration">
+      <img src="/src/assets/images/blog/{{ post.coverIllustration }}" width="1122" height="1402" alt="" decoding="async" />
+    </figure>
+  {% else %}
+    <figure class="ap__cover">
+      <img src="/src/assets/models/{{ post.cover }}" width="2400" height="1000" alt="" decoding="async" data-parallax="0.05" />
+    </figure>
+  {% endif %}
 
   <div class="ap__sec">
     <aside class="ap__aside" aria-label="О статье">
@@ -54,8 +65,13 @@
     <div class="ap__main">
       <div class="prose">
         <p class="ip__note">{{ post.excerpt }}</p>
-        {% include "articles/" + slug + ".njk" %}
+        {# Текст записи: templates/articles/<slug>.njk (у фото- и видеозаписей он необязателен) #}
+        {% include "articles/" + slug + ".njk" ignore missing %}
       </div>
+      {% if post.type == "photo" %}
+        {% from "media.njk" import gallery %}
+        {{ gallery(post.photos, "photos") }}
+      {% endif %}
     </div>
   </div>
 
@@ -66,7 +82,7 @@
         {% set other = blog.bySlug[relatedSlug] %}
         <li>
           <a class="bl__card" href="{{ other.url }}">
-            <img class="bl__image" src="/src/assets/models/thumbs/{{ other.cover }}" width="1024" height="683" alt="" loading="lazy" decoding="async" />
+            <img class="bl__image" src="{% if other.type == "video" %}/src/assets/videos/{{ other.video }}.jpg{% elif other.coverIllustration %}/src/assets/images/blog/{{ other.coverIllustration }}{% else %}/src/assets/models/thumbs/{{ other.cover }}{% endif %}" width="1024" height="683" alt="" loading="lazy" decoding="async" />
             <span class="bl__meta">{{ other.dateShort }} · {{ other.rubric }}</span>
             <span class="bl__text">
               <span class="bl__title">{{ other.title }}</span>
@@ -78,3 +94,12 @@
   </section>
 
 </article>
+
+{# Просмотр фото во весь экран (modules/gallery.ts) #}
+<dialog class="gview" aria-label="Просмотр фото" data-gallery-dialog data-lenis-prevent>
+  <button class="gview__close" type="button" aria-label="Закрыть" data-gallery-close>&times;</button>
+  <button class="gview__arrow gview__arrow--prev" type="button" aria-label="Предыдущее фото" data-gallery-prev>&#8592;</button>
+  <img class="gview__img" src="" alt="" data-gallery-img />
+  <button class="gview__arrow gview__arrow--next" type="button" aria-label="Следующее фото" data-gallery-next>&#8594;</button>
+  <p class="gview__bar"><span data-gallery-caption></span><span class="gview__count" data-gallery-counter></span></p>
+</dialog>

@@ -7,6 +7,7 @@ import { startApp } from './modules/app'
 import { initAssistant, warmAssistant } from './modules/assistant'
 import { initBlogVideo } from './modules/blog-video'
 import { initCertificates } from './modules/certificates'
+import { initGallery } from './modules/gallery'
 import { initRequisites } from './modules/requisites'
 import { introFinished } from './modules/intro'
 import { initPhotobank, warmPhotobank } from './modules/photobank'
@@ -20,6 +21,7 @@ import { initTooltips } from './modules/tooltip'
 void startApp()
 initSectionFill()
 initCertificates()
+initGallery()
 initRequisites()
 
 warmAssistant()

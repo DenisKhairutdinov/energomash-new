@@ -205,6 +205,17 @@
     object-fit: cover;
   }
 
+  .ap__cover--illustration {
+    background: #f6ead9;
+  }
+
+  .ap__cover--illustration img {
+    inset: 50% auto auto 50%;
+    inline-size: min(100%, 46rem);
+    block-size: auto;
+    transform: translate(-50%, -48%);
+  }
+
   // Фото-вставка между секциями на всю ширину; вариант с цифрами на стекле
   .ip__band {
     position: relative;
@@ -1906,25 +1917,55 @@
   }
 
   // ---------- Блог: фильтр по рубрикам и сетка статей
+  // Панель выбора: две строки с подписями («Показать» тип, «Рубрика»), справа число найденного и «Сбросить»
   .bl__filter {
-    position: sticky;
-    inset-block-start: 0;
-    z-index: 20;
-    display: flex;
-    flex-wrap: wrap;
-    gap: 0.25rem;
-    padding: 1rem var(--edge);
+    display: grid;
+    gap: 0.5rem;
+    padding: 0.85rem var(--edge);
     background: var(--c-white);
   }
 
+  .bl__row {
+    display: grid;
+    grid-template-columns: 5.5rem minmax(0, 1fr) auto;
+    gap: 0.75rem;
+    align-items: center;
+  }
+
+  .bl__label {
+    font-size: var(--fs-xs);
+    font-weight: 600;
+    text-transform: uppercase;
+    letter-spacing: 0.08em;
+    color: rgb(14 14 15 / 65%);
+  }
+
+  .bl__types,
+  .bl__rubrics {
+    display: flex;
+    gap: 0.35rem;
+    min-inline-size: 0;
+  }
+
+  // Рубрик много: ряд листается вбок, а не переносится на несколько строк
+  .bl__rubrics {
+    padding-block-end: 0.25rem;
+    margin-block-end: -0.25rem;
+    overflow-x: auto;
+    scrollbar-width: thin;
+  }
+
   .bl__chip {
-    padding: 0.6rem 1rem;
+    flex: none;
+    padding: 0.5rem 0.95rem;
     font-size: var(--fs-s);
     font-weight: 500;
     color: var(--c-black);
+    white-space: nowrap;
     cursor: pointer;
     background: var(--c-light);
     border: 0;
+    border-radius: var(--radius-control);
     transition:
       color 0.25s,
       background-color 0.25s;
@@ -1935,13 +1976,483 @@
   }
 
   .bl__chip.is-active {
-    color: var(--site-fg);
-    background: var(--site-bg-3);
+    color: var(--c-white);
+    background: var(--c-black);
   }
 
   .bl__chip-n {
-    margin-inline-start: 0.4rem;
+    margin-inline-start: 0.45rem;
     font-size: var(--fs-xs);
+    opacity: 0.6;
+  }
+
+  .bl__tools {
+    display: flex;
+    gap: 1rem;
+    align-items: center;
+    justify-content: flex-end;
+  }
+
+  .bl__status {
+    display: flex;
+    gap: 0.75rem;
+    align-items: center;
+    justify-content: flex-end;
+    font-size: var(--fs-s);
+    color: rgb(14 14 15 / 70%);
+  }
+
+  // Переключатель порядка: две половины, подсветка плавно переезжает с «Новые» на «Старые»
+  .bl__sort {
+    position: relative;
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    padding: 0.2rem;
+    background: var(--c-light);
+    border-radius: var(--radius-control);
+  }
+
+  .bl__sort::before {
+    position: absolute;
+    inset-block: 0.2rem;
+    inset-inline-start: 0.2rem;
+    inline-size: calc(50% - 0.2rem);
+    background: var(--c-black);
+    border-radius: calc(var(--radius-control) - 0.1rem);
+    content: '';
+    transition: transform 0.35s var(--ease-out);
+  }
+
+  .bl__sort[data-sort-value='old']::before {
+    transform: translateX(100%);
+  }
+
+  .bl__sort-btn {
+    position: relative;
+    z-index: 1;
+    padding: 0.4rem 0.9rem;
+    font: inherit;
+    font-size: var(--fs-s);
+    font-weight: 500;
+    white-space: nowrap;
+    color: var(--c-black);
+    cursor: pointer;
+    background: none;
+    border: 0;
+    transition: color 0.3s var(--ease-out);
+  }
+
+  .bl__sort-btn.is-active {
+    color: var(--c-white);
+  }
+
+  .bl__sort-btn span {
+    margin-inline-end: 0.15rem;
+    color: var(--accent-hi);
+  }
+
+  // Список мягко гаснет на время смены фильтра или порядка
+  .bl__list {
+    transition: opacity 0.15s var(--ease-out), transform 0.15s var(--ease-out);
+  }
+
+  .bl__list.is-swapping {
+    opacity: 0;
+    transform: translateY(0.5rem);
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .bl__sort::before,
+    .bl__list {
+      transition: none;
+    }
+  }
+
+  .bl__reset {
+    padding: 0.35rem 0.8rem;
+    font: inherit;
+    font-size: var(--fs-xs);
+    font-weight: 600;
+    color: var(--accent-text);
+    cursor: pointer;
+    background: none;
+    border: 1px solid var(--accent-text);
+    border-radius: var(--radius-control);
+  }
+
+  .bl__reset[hidden] {
+    display: none;
+  }
+
+  // Заголовок подборки или списка: короткое слово и пояснение
+  @media (width < 900px) {
+    .bl__row {
+      grid-template-columns: minmax(0, 1fr);
+      gap: 0.35rem;
+    }
+
+    .bl__status {
+      justify-content: flex-start;
+    }
+  }
+
+  // Плашка типа в углу карточки: «Видео · 0:59» и «Фото · 6»
+  .bl__badge {
+    position: absolute;
+    inset-block-start: clamp(0.75rem, 1.4vw, 1.25rem);
+    inset-inline-end: clamp(0.75rem, 1.4vw, 1.25rem);
+    display: inline-flex;
+    gap: 0.45rem;
+    align-items: center;
+    padding: 0.5rem 0.8rem;
+    font-size: var(--fs-xs);
+    font-weight: 500;
+    color: var(--c-white);
+    background: rgb(14 14 15 / 74%);
+    border-radius: var(--radius-control);
+  }
+
+  .bl__play {
+    inline-size: 0;
+    block-size: 0;
+    border-block: 0.35rem solid transparent;
+    border-inline-start: 0.6rem solid var(--c-white);
+  }
+
+  // Запись-видео: плеер вместо обложки; вставки в тексте (картинка, видео, галерея) и просмотр фото
+  .ap__player {
+    margin: 0;
+    background: var(--c-black);
+  }
+
+  .ap__video {
+    display: block;
+    inline-size: 100%;
+    max-block-size: 72svh;
+    margin-inline: auto;
+    background: var(--c-black);
+  }
+
+  .mdia {
+    display: grid;
+    gap: 0.5rem;
+    margin: 1.5rem 0;
+  }
+
+  .mdia__open {
+    display: block;
+    padding: 0;
+    overflow: clip;
+    cursor: zoom-in;
+    background: var(--c-light);
+    border: 0;
+    border-radius: var(--radius-card);
+  }
+
+  .mdia__open img {
+    display: block;
+    inline-size: 100%;
+    block-size: auto;
+    aspect-ratio: 3 / 2;
+    object-fit: cover;
+    transition: transform 0.5s var(--ease-out);
+  }
+
+  .mdia__open:hover img,
+  .mdia__open:focus-visible img {
+    transform: scale(1.03);
+  }
+
+  .mdia__video {
+    display: block;
+    inline-size: 100%;
+    background: var(--c-black);
+    border-radius: var(--radius-card);
+  }
+
+  .mdia__caption {
+    font-size: var(--fs-s);
+    line-height: 1.45;
+    color: rgb(14 14 15 / 70%);
+  }
+
+  .mdia-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(15rem, 1fr));
+    gap: 0.75rem;
+  }
+
+  .mdia-grid .mdia {
+    margin: 0;
+  }
+
+  .gview {
+    inline-size: 100vw;
+    max-inline-size: none;
+    block-size: 100svh;
+    max-block-size: none;
+    padding: 0;
+    margin: 0;
+    overflow: hidden;
+    color: var(--c-white);
+    background: transparent;
+    border: 0;
+  }
+
+  .gview[open] {
+    display: grid;
+    grid-template-columns: auto minmax(0, 1fr) auto;
+    grid-template-rows: minmax(0, 1fr) auto;
+    align-items: center;
+  }
+
+  .gview::backdrop {
+    background: rgb(8 8 10 / 94%);
+  }
+
+  .gview__img {
+    grid-column: 2;
+    grid-row: 1;
+    inline-size: 100%;
+    max-block-size: calc(100svh - 5rem);
+    object-fit: contain;
+    justify-self: center;
+  }
+
+  .gview__bar {
+    display: flex;
+    grid-column: 1 / -1;
+    grid-row: 2;
+    gap: 1rem;
+    justify-content: space-between;
+    padding: 1rem var(--edge) 1.25rem;
+    font-size: var(--fs-s);
+  }
+
+  .gview__count {
+    color: rgb(255 255 255 / 65%);
+  }
+
+  .gview__close,
+  .gview__arrow {
+    inline-size: 3rem;
+    block-size: 3rem;
+    font-size: 1.6rem;
+    line-height: 1;
+    color: var(--c-white);
+    cursor: pointer;
+    background: rgb(255 255 255 / 12%);
+    border: 0;
+    border-radius: var(--radius-control);
+    transition: background-color 0.25s;
+  }
+
+  .gview__close:hover,
+  .gview__arrow:hover,
+  .gview__close:focus-visible,
+  .gview__arrow:focus-visible {
+    background: var(--accent);
+  }
+
+  .gview__close {
+    position: absolute;
+    inset-block-start: 1rem;
+    inset-inline-end: 1rem;
+    z-index: 2;
+  }
+
+  .gview__arrow {
+    margin-inline: 1rem;
+  }
+
+  .gview__arrow--prev {
+    grid-column: 1;
+    grid-row: 1;
+  }
+
+  .gview__arrow--next {
+    grid-column: 3;
+    grid-row: 1;
+  }
+
+  .gview__arrow[hidden] {
+    display: none;
+  }
+
+  // Подборка: слева высокая плита со статьёй, справа сетка 2×2 из видео (третья и четвёртая в ряду на широком экране)
+  // Шапка «Блога» на белом фоне страницы, без серой заливки
+  .bl .ip__head--plain {
+    background: var(--ink);
+  }
+
+  .blx {
+    display: grid;
+    gap: 0.25rem;
+
+    // Подборки идут одна за другой с тем же зазором, что между плитами
+    margin-block-end: 0.25rem;
+  }
+
+  .blx[hidden] {
+    display: none;
+  }
+
+  .blx__videos {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 0.25rem;
+    padding: 0;
+    margin: 0;
+    list-style: none;
+  }
+
+  .blx__videos > li:nth-child(n + 4):not(.blx__all, .blx__keep) {
+    display: none;
+  }
+
+  // Плита-ссылка (соцсети, рубрики): серая, с крупным названием и стрелкой в углу
+  .blx__link-tile {
+    position: relative;
+    display: grid;
+    gap: 0.6rem;
+    align-content: end;
+    block-size: 100%;
+    aspect-ratio: 4 / 3;
+    padding: clamp(1rem, 1.8vw, 1.75rem);
+    color: var(--c-black);
+    text-decoration: none;
+    background: var(--c-light);
+    transition:
+      background-color 0.3s var(--ease-out),
+      color 0.3s var(--ease-out);
+  }
+
+  .blx__link-tile::after {
+    position: absolute;
+    inset-block-start: clamp(1rem, 1.8vw, 1.75rem);
+    inset-inline-end: clamp(1rem, 1.8vw, 1.75rem);
+    font-size: 1.9rem;
+    font-weight: 600;
+    line-height: 1;
+    color: var(--accent-text);
+    content: '\2197';
+    transition:
+      color 0.3s var(--ease-out),
+      transform 0.35s var(--ease-out);
+  }
+
+  .blx__link-tile:hover,
+  .blx__link-tile:focus-visible {
+    color: var(--c-white);
+    background: var(--accent);
+  }
+
+  .blx__link-tile:hover::after,
+  .blx__link-tile:focus-visible::after {
+    color: var(--c-white);
+    transform: translate(0.2rem, -0.2rem);
+  }
+
+  .blx__link-title {
+    font-family: var(--font-display);
+    font-size: clamp(1.6rem, 1rem + 1.4vw, 2.6rem);
+    font-weight: 300;
+    line-height: 1;
+    text-transform: uppercase;
+  }
+
+  .blx__link-text {
+    max-inline-size: 22rem;
+    font-size: var(--fs-s);
+    line-height: 1.5;
+  }
+
+  .blx .blx__videos .bl__card {
+    block-size: 100%;
+    aspect-ratio: 4 / 3;
+  }
+
+  .blx .blx__feature {
+    aspect-ratio: 4 / 5;
+  }
+
+  .blx__feature .bl__title {
+    font-size: clamp(2rem, 1rem + 2.2vw, 3.75rem);
+  }
+
+  .blx__feature .bl__excerpt {
+    font-size: var(--fs-m);
+  }
+
+  .blx__more-link {
+    font-size: var(--fs-s);
+    font-weight: 600;
+    color: var(--accent-hi);
+  }
+
+  .blx__more-link::after {
+    margin-inline-start: 0.5rem;
+    content: '\2192';
+  }
+
+  .blx__all-card {
+    display: grid;
+    gap: 0.6rem;
+    align-content: center;
+    justify-items: start;
+    block-size: 100%;
+    aspect-ratio: 4 / 3;
+    padding: clamp(1rem, 1.8vw, 1.75rem);
+    color: var(--c-black);
+    text-decoration: none;
+    background: var(--c-light);
+    transition: background-color 0.3s var(--ease-out), color 0.3s var(--ease-out);
+  }
+
+  .blx__all-card:hover,
+  .blx__all-card:focus-visible {
+    color: var(--c-white);
+    background: var(--accent);
+  }
+
+  .blx__all-title {
+    font-family: var(--font-display);
+    font-size: clamp(1.6rem, 1rem + 1.4vw, 2.6rem);
+    font-weight: 300;
+    line-height: 1;
+    text-transform: uppercase;
+  }
+
+  .blx__all-text {
+    max-inline-size: 22rem;
+    font-size: var(--fs-s);
+    line-height: 1.5;
+  }
+
+  .bl__play--big {
+    border-block-width: 0.7rem;
+    border-inline-start: 1.2rem solid var(--accent-text);
+  }
+
+  .blx__all-card:hover .bl__play--big,
+  .blx__all-card:focus-visible .bl__play--big {
+    border-inline-start-color: var(--c-white);
+  }
+
+  @media (width >= 900px) {
+    .blx {
+      grid-template-columns: minmax(0, 5fr) minmax(0, 7fr);
+    }
+
+    .blx .blx__feature {
+      aspect-ratio: auto;
+      min-block-size: 100%;
+    }
+
+    // Зеркальная подборка: сетка слева, высокая статья справа
+    .blx.blx--mirror {
+      grid-template-columns: minmax(0, 7fr) minmax(0, 5fr);
+    }
   }
 
   .bl__list {
@@ -1989,23 +2500,219 @@
     block-size: 100%;
     object-fit: cover;
     transform: scale(1.06);
-    transition:
-      transform 0.5s var(--ease-out),
-      filter 0.6s var(--ease-out);
+    transition: transform 0.5s var(--ease-out);
   }
 
-  // Фото карточек блога и «Читайте также» чёрно-белые, при наведении возвращается цвет
-  .bl .bl__image,
-  .ap__related .bl__image {
-    filter: grayscale(1);
+  .blx--blueprints .blx__videos {
+    // Положение линий в оригиналах: 616/1086 и 382/1086.
+    --blueprint-rule: #ba623f;
+    --video-gap: 0.25rem;
+    --upper-rule: calc((100% - var(--video-gap)) * 0.2836);
+    --lower-rule: calc((100% + var(--video-gap)) * 0.5 + (100% - var(--video-gap)) * 0.1759);
+
+    position: relative;
+    grid-auto-rows: 1fr;
+    gap: var(--video-gap);
   }
 
-  .bl .bl__card:hover .bl__image,
-  .bl .bl__card:focus-visible .bl__image,
-  .ap__related .bl__card:hover .bl__image,
-  .ap__related .bl__card:focus-visible .bl__image {
-    filter: none;
+  .blx--blueprints .blx__videos::before,
+  .blx--blueprints .blx__all::before,
+  .blx--blueprints .blx__videos::after {
+    position: absolute;
+    z-index: 1;
+    pointer-events: none;
+    content: '';
+    background: var(--blueprint-rule);
   }
+
+  .blx--blueprints .blx__all::before,
+  .blx--blueprints .blx__videos::before {
+    inset-block-start: var(--upper-rule);
+    inset-inline-start: calc(50% - var(--video-gap) / 2);
+    inline-size: var(--video-gap);
+    block-size: 1px;
+  }
+
+  .blx--blueprints .blx__videos::after {
+    inset-block: var(--upper-rule) calc(100% - var(--lower-rule) - 1px);
+    inset-inline-end: 0;
+    inline-size: 1px;
+  }
+
+  .blx--blueprints .blx__all::before {
+    inset-block-start: var(--lower-rule);
+  }
+
+  .blx--blueprints .blx__video-archive::before {
+    position: absolute;
+    inset-block-start: 35.18%;
+    inset-inline: 0;
+    block-size: 1px;
+    pointer-events: none;
+    content: '';
+    background: var(--blueprint-rule);
+  }
+
+
+  .blx--blueprints .blx__videos .bl__image {
+    transform: none;
+  }
+
+  @media (width >= 900px) {
+    .blx--blueprints .blx__feature {
+      container-type: inline-size;
+    }
+
+    .blx--blueprints .blx__feature .bl__image {
+      // Совмещаем линию статьи (805/1402) с линией нижнего видео (382/1086).
+      --tile-width: calc(100cqw + 2 * clamp(1rem, 1.8vw, 1.75rem));
+      --art-height: max(118%, calc(var(--tile-width) * 1402 / 1122));
+      --lower-line: calc(67.59% + 0.037rem);
+
+      inset-block-start: calc(var(--lower-line) - var(--art-height) * 805 / 1402);
+      block-size: var(--art-height);
+      transform: none;
+    }
+  }
+
+  .blx--sheet {
+    --sheet-ink: #ba623f;
+    --sheet-gap: 0.25rem;
+    --sheet-top: calc((100% - var(--sheet-gap)) * 0.2);
+    --sheet-bottom: calc((100% - var(--sheet-gap)) * 0.7 + var(--sheet-gap));
+    --sheet-stroke: linear-gradient(var(--sheet-ink), var(--sheet-ink));
+
+    gap: var(--sheet-gap);
+  }
+
+  @media (width < 600px) {
+    .blx--sheet {
+      --sheet-top: calc((100% - var(--sheet-gap)) * 0.15);
+      --sheet-bottom: calc((100% - var(--sheet-gap)) * 0.65 + var(--sheet-gap));
+    }
+  }
+
+  .blx--sheet .blx__videos {
+    position: relative;
+    grid-auto-rows: 1fr;
+    gap: var(--sheet-gap);
+  }
+
+  .blx--sheet .blx__videos::after {
+    position: absolute;
+    inset: 0;
+    pointer-events: none;
+    content: '';
+    background:
+      var(--sheet-stroke) left 0 top var(--sheet-top) / 100% 1px no-repeat,
+      var(--sheet-stroke) right 0 top var(--sheet-top) / 1px calc(var(--sheet-bottom) - var(--sheet-top)) no-repeat,
+      var(--sheet-stroke) left 0 top var(--sheet-bottom) / 100% 1px no-repeat;
+  }
+
+  .blx--sheet .blx__feature::before {
+    position: absolute;
+    inset-block-start: var(--sheet-bottom);
+    inset-inline: 0;
+    z-index: -1;
+    block-size: 1px;
+    content: '';
+    background: var(--sheet-ink);
+  }
+
+  .blx__sheet-art {
+    position: absolute;
+    inset: 0;
+    z-index: -2;
+    background-color: #f7eadb;
+    background-image: var(--sheet-art);
+    background-repeat: no-repeat;
+    background-position: var(--sheet-x, 0%) var(--sheet-y, 0%);
+    background-size: 200% 200%;
+  }
+
+  .blx--contacts .blx__sheet-link {
+    --sheet-art: url('/src/assets/images/blog/contacts.webp');
+  }
+
+  .blx__social-mark {
+    position: absolute;
+    inset-block-start: var(--mark-y);
+    inset-inline-start: var(--mark-x);
+    display: grid;
+    place-items: center;
+    inline-size: var(--mark-size);
+    aspect-ratio: 1;
+    background: #f6e6d3;
+    border-radius: 50%;
+    transform: translate(-50%, -50%);
+  }
+
+  .blx__social-mark img {
+    inline-size: 72%;
+    block-size: auto;
+    opacity: 0.78;
+  }
+
+  .blx__social-mark--vk {
+    --mark-x: 65%;
+    --mark-y: 21%;
+    --mark-size: 13%;
+  }
+
+  .blx__social-mark--max {
+    --mark-x: 38.5%;
+    --mark-y: 32%;
+    --mark-size: 26%;
+  }
+
+  .blx--topics .blx__sheet-link {
+    --sheet-art: url('/src/assets/images/blog/topics.webp');
+  }
+
+  .blx__feature,
+  .blx__sheet-art--gallery {
+    --sheet-art: url('/src/assets/images/blog/features.webp');
+  }
+
+  .blx--contacts li:nth-child(even),
+  .blx__sheet-link[data-cover='selection-guide'],
+  .blx__sheet-link[data-cover='transport-safety'],
+  .blx__sheet-art--gallery {
+    --sheet-x: 100%;
+  }
+
+  .blx--contacts li:nth-child(n + 3),
+  .blx__sheet-link[data-cover='service-guide'],
+  .blx__sheet-link[data-cover='transport-safety'],
+  .blx__sheet-art--feature-4,
+  .blx__sheet-art--gallery {
+    --sheet-y: 100%;
+  }
+
+  .blx__sheet-link .bl__text {
+    overflow-wrap: anywhere;
+  }
+
+  .blx__sheet-link .bl__title {
+    font-size: clamp(1.05rem, 0.7rem + 1.6vw, 2.6rem);
+  }
+
+  .blx__sheet-link:is(:hover, :focus-visible) .bl__title {
+    text-decoration: underline;
+    text-underline-offset: 0.15em;
+  }
+
+  @media (width >= 900px) {
+    .blx--sheet .blx__videos::after {
+      inset-inline-start: calc(-1 * var(--sheet-gap));
+    }
+
+    .blx--sheet.blx--mirror .blx__videos::after {
+      inset-inline: 0 calc(-1 * var(--sheet-gap));
+    }
+  }
+
+  // Фото карточек блога и «Читайте также» сразу цветные, без эффектов при наведении
 
   .bl__meta {
     position: absolute;
