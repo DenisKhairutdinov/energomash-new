@@ -336,6 +336,43 @@
     white-space: nowrap;
   }
 
+  // Логотип партнёра на заднем фоне плашки за названием, одноцветный: на тёмной плашке белый, у выбранной светлой чёрный
+  .leasing .opt__label {
+    position: relative;
+    overflow: hidden;
+    text-align: center;
+  }
+
+  .leasing .opt__name {
+    position: relative;
+    z-index: 1;
+  }
+
+  .leasing .opt__logo {
+    position: absolute;
+    inset-block: 0.3rem;
+    inset-inline: 0.75rem;
+    inline-size: calc(100% - 1.5rem);
+    block-size: calc(100% - 0.6rem);
+    object-fit: contain;
+    object-position: center;
+    pointer-events: none;
+    filter: brightness(0);
+    opacity: 0.4;
+    transition:
+      filter 0.25s,
+      opacity 0.25s;
+  }
+
+  .leasing .opt:hover .opt__logo {
+    opacity: 0.55;
+  }
+
+  .leasing .opt__input:checked + .opt__label .opt__logo {
+    filter: brightness(0) invert(1);
+    opacity: 0.4;
+  }
+
   // Знак рубля мельче цифр только в платеже в месяц (его создаёт leasing.ts)
   .leasing__payment .money__sign {
     font-size: 0.6em;
@@ -393,6 +430,7 @@
     align-items: start;
     padding: clamp(1.25rem, 3svh, 2rem) clamp(1.1rem, 1.8vw, 1.75rem);
     background: var(--ink-3);
+    border-radius: var(--radius-card);
   }
 
   .leasing .slider__label {

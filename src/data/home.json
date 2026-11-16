@@ -278,6 +278,7 @@
         {
           "id": "baltlease",
           "name": "Балтийский лизинг",
+          "logo": "baltlease.webp",
           "advance": 0,
           "term": 60,
           "rate": 10
@@ -285,6 +286,7 @@
         {
           "id": "vtb",
           "name": "ВТБ Лизинг",
+          "logo": "vtb.webp",
           "advance": 0,
           "term": 60,
           "rate": 10
@@ -292,6 +294,7 @@
         {
           "id": "alfa",
           "name": "Альфа-Лизинг",
+          "logo": "alfa.webp",
           "advance": 0,
           "term": 60,
           "rate": 10
@@ -299,6 +302,7 @@
         {
           "id": "europlan",
           "name": "Европлан",
+          "logo": "europlan.webp",
           "advance": 0,
           "term": 60,
           "rate": 10
@@ -306,6 +310,7 @@
         {
           "id": "sber",
           "name": "СберЛизинг",
+          "logo": "sber.webp",
           "advance": 0,
           "term": 60,
           "rate": 10
@@ -313,6 +318,7 @@
         {
           "id": "sovcombank",
           "name": "Совкомбанк Лизинг",
+          "logo": "sovcombank.webp",
           "advance": 0,
           "term": 60,
           "rate": 10
@@ -320,6 +326,7 @@
         {
           "id": "interleasing",
           "name": "Интерлизинг",
+          "logo": "interleasing.webp",
           "advance": 0,
           "term": 60,
           "rate": 10

@@ -90,7 +90,7 @@
     font-family: var(--font-display);
     font-size: clamp(1.25rem, 1rem + 0.6vw, 1.75rem);
     font-weight: 400;
-    color: var(--c-white);
+    color: var(--paper);
     text-transform: uppercase;
     text-decoration: none;
     transition:
@@ -109,6 +109,39 @@
   .ip__jump a:focus-visible {
     color: var(--accent-text);
     transform: translateX(0.35rem);
+  }
+
+  // Плитки-ссылки на другие страницы (не якоря): стрелка вправо, отступ от блока выше
+  .ip .ip__jump--links {
+    margin-block-start: 1.5rem;
+  }
+
+  // Заголовок географии с длинным названием: колонка шире, чтобы строки, заданные вручную, не обрезались и не рвались (подпись остаётся узкой)
+  .ip .geography__head {
+    max-inline-size: 36rem;
+  }
+
+  .ip .geography__title {
+    white-space: nowrap;
+  }
+
+  // Длинный заголовок занимает больше места: карта начинается ниже подписи и легенды и не касается их
+  .ip .geography__stage {
+    margin-block-start: clamp(7rem, 17svh, 12rem);
+  }
+
+  // Плитки-переходы в блоке географии: правый нижний угол, на одном уровне с цифрами «Регионов» и «Единиц техники»
+  .ip .geography__links {
+    position: absolute;
+    inset-block-end: calc(var(--sec-pad-y) * 2.5);
+    inset-inline-end: var(--edge);
+    z-index: 2;
+    flex-wrap: nowrap;
+    margin: 0;
+  }
+
+  .ip__jump--links a::after {
+    content: '\2192';
   }
 
   // Шапка с фото сбоку: слева текст на светло-сером, справа (или слева у split-r) снимок до края экрана на всю высоту шапки
@@ -320,6 +353,7 @@
     max-inline-size: 36rem;
     font-size: var(--fs-m);
     line-height: 1.55;
+    text-wrap: pretty;
   }
 
   .ip__head-main {
@@ -334,7 +368,7 @@
     justify-items: start;
   }
 
-  // ---------- Секции: колонка заголовка и содержимое. Фон: белый, светло-серый (чередуются), тёмный у `soft`
+  // ---------- Секции: колонка заголовка и содержимое. Фон сцены один на все блоки (без заливки сцен)
   .ip__sec {
     --tile: var(--c-light);
 
@@ -344,10 +378,9 @@
     background: var(--ink);
   }
 
+  // Фон сцен не чередуется: везде один цвет, различаются только плитки (заливку плиток задаёт data-fill, см. ниже)
   .ip__sec:nth-of-type(even) {
     --tile: var(--c-white);
-
-    background: var(--ink-soft);
   }
 
   .ip__sec--soft,
@@ -618,6 +651,43 @@
     color: var(--c-white);
   }
 
+  // «О компании», «Что выпускаем»: стрелка в углу плитки-ссылки показывает, что плитка ведёт в раздел
+  :is(.ip--company, .ip--services) a.ip__tile {
+    position: relative;
+    padding-inline-end: 3.25rem;
+  }
+
+  // «Сервис и запчасти»: плитки-ссылки и плитки с цифрами всегда с серой заливкой, независимо от чередования блоков
+  .ip--services a.ip__tile,
+  .ip--services .ip__fact {
+    background: var(--c-light);
+  }
+
+  .ip--services a.ip__tile:hover,
+  .ip--services a.ip__tile:focus-visible {
+    background: var(--accent);
+  }
+
+  :is(.ip--company, .ip--services) a.ip__tile::after {
+    position: absolute;
+    inset-block-start: clamp(1.1rem, 2.4svh, 1.75rem);
+    inset-inline-end: clamp(1.1rem, 1.8vw, 1.75rem);
+    font-size: 1.9rem;
+    font-weight: 600;
+    line-height: 1;
+    color: var(--accent-text);
+    content: '\2197';
+    transition:
+      color 0.3s var(--ease-out),
+      transform 0.35s var(--ease-out);
+  }
+
+  :is(.ip--company, .ip--services) a.ip__tile:hover::after,
+  :is(.ip--company, .ip--services) a.ip__tile:focus-visible::after {
+    color: var(--c-white);
+    transform: translate(0.2rem, -0.2rem);
+  }
+
   .ip__tile-num {
     font-family: var(--font-display);
     font-size: clamp(2.5rem, 1rem + 3vw, 4.5rem);
@@ -627,6 +697,16 @@
 
     /* stylelint-disable-next-line property-no-vendor-prefix */
     -webkit-text-stroke: 1.5px var(--c-black);
+  }
+
+  // Шаги: когда плитка «дошла», номер получает акцентный контур
+  .ip__tiles--steps .ip__tile-num {
+    transition: -webkit-text-stroke-color 0.8s var(--ease-out);
+  }
+
+  .ip__tiles--steps .is-step .ip__tile-num {
+    /* stylelint-disable-next-line property-no-vendor-prefix */
+    -webkit-text-stroke-color: var(--accent);
   }
 
   a.ip__tile:hover .ip__tile-num,
@@ -691,6 +771,405 @@
     line-height: 1.4;
   }
 
+  // ---------- Доска вакансий («Вакансии»): серая доска, на ней белые карточки-объявления:
+  // число открытых мест, специальность, кнопка отклика; в углу карточки акцентная точка-«булавка»
+  .ip__vac {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(15rem, 1fr));
+    gap: 0.75rem;
+    padding: clamp(0.75rem, 1.4vw, 1.25rem);
+    margin: 0;
+    list-style: none;
+    background: var(--c-light);
+    border-radius: var(--radius-card);
+  }
+
+  .ip__vac-card {
+    position: relative;
+    display: grid;
+    gap: 1.25rem;
+    align-content: space-between;
+    min-block-size: clamp(12rem, 26svh, 16rem);
+    padding: clamp(1.1rem, 2.4svh, 1.75rem);
+    color: var(--c-black);
+    background: var(--c-white);
+    border-radius: var(--radius-card);
+  }
+
+  .ip__vac-card::before {
+    position: absolute;
+    inset-block-start: 1rem;
+    inset-inline-end: 1rem;
+    inline-size: 0.6rem;
+    block-size: 0.6rem;
+    background: var(--accent);
+    border-radius: 50%;
+    content: '';
+  }
+
+  .ip__vac-title {
+    font-family: var(--font-display);
+    font-size: clamp(1.4rem, 1rem + 0.9vw, 2rem);
+    font-weight: 300;
+    line-height: 1.05;
+    text-transform: uppercase;
+  }
+
+  .ip__vac-place {
+    margin-block-start: 0.35rem;
+    font-size: var(--fs-m);
+    color: rgb(14 14 15 / 75%);
+  }
+
+  .ip__vac-count {
+    display: grid;
+    gap: 0.4rem;
+    justify-items: start;
+    font-size: var(--fs-m);
+  }
+
+  .ip__vac-caption {
+    font-size: var(--fs-xs);
+    font-weight: 500;
+    color: rgb(14 14 15 / 75%);
+    text-transform: uppercase;
+    letter-spacing: 0.08em;
+  }
+
+  .ip__vac-num {
+    font-family: var(--font-display);
+    font-size: clamp(2.5rem, 1rem + 3vw, 4.5rem);
+    font-weight: 300;
+    font-variant-numeric: tabular-nums;
+    line-height: 0.9;
+    color: var(--accent-text);
+  }
+
+  .ip__vac-apply {
+    justify-self: start;
+    padding: 0.55rem 1.1rem;
+    font-family: inherit;
+    cursor: pointer;
+    background: none;
+    font-size: var(--fs-s);
+    color: inherit;
+    text-decoration: none;
+    border: 1px solid var(--line);
+    border-radius: var(--radius-control);
+    transition:
+      color 0.25s,
+      border-color 0.25s;
+  }
+
+  .ip__vac-apply::after {
+    margin-inline-start: 0.5rem;
+    color: var(--accent-text);
+    content: '\2192';
+  }
+
+  .ip__vac-apply:hover,
+  .ip__vac-apply:focus-visible {
+    border-color: var(--accent);
+  }
+
+  // «О компании»: две широкие плитки с цифрой: больше воздуха, цифра крупнее, подпись внизу в узкой колонке
+  :is(.ip--company, .ip--services) .ip__fact {
+    align-content: space-between;
+    gap: 1.25rem;
+    padding: clamp(1.5rem, 3.4svh, 2.5rem);
+    min-block-size: clamp(9rem, 22svh, 13rem);
+  }
+
+  :is(.ip--company, .ip--services) .ip__fact-value {
+    font-size: clamp(3rem, 1rem + 4vw, 6rem);
+    white-space: nowrap;
+  }
+
+  :is(.ip--company, .ip--services) .ip__fact-label {
+    max-inline-size: 18rem;
+    font-size: var(--fs-l);
+  }
+
+  // ---------- Страница «Доставка и оплата»: тексты, цифры, плитки и вопросы стоят на одной ширине колонки
+  .ip--terms .prose {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 1.1rem clamp(2rem, 4vw, 4rem);
+    max-inline-size: none;
+  }
+
+  // Единственный абзац не растягиваем на всю колонку: строка остаётся читаемой
+  .ip--terms .prose > :only-child {
+    grid-column: 1 / -1;
+    max-inline-size: 60rem;
+  }
+
+  .ip--terms .prose strong {
+    font-weight: 600;
+    color: var(--accent-text);
+  }
+
+  // Тёмная шапка внутренних страниц (Условия, Доставка и оплата, Лизинг, Субсидии, Доработки, Руководство): ряд плиток-ссылок на разделы
+  // стоит напротив заголовка (справа), под лидом; на узких экранах столбиком
+  .ip .ip__head--dark {
+    padding-block-end: clamp(2.5rem, 7svh, 4.5rem);
+  }
+
+  .ip .ip__head--dark .ip__head-in {
+    gap: clamp(1.75rem, 4svh, 2.75rem) var(--col-gap);
+  }
+
+  .ip .ip__head--dark .ip__head-main,
+  .ip .ip__head--dark .ip__head-side {
+    grid-column: 1 / -1;
+  }
+
+  .ip .ip__head--dark .ip__head-side {
+    display: grid;
+    gap: clamp(1.25rem, 3svh, 2rem);
+  }
+
+  .ip .ip__head--dark .ip__lead {
+    max-inline-size: 44rem;
+  }
+
+  // Скрытый ряд плиток (на странице один раздел) не показываем
+  .ip .ip__jump[hidden] {
+    display: none;
+  }
+
+  .ip .ip__jump {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.5rem;
+    margin: 0;
+  }
+
+  .ip .ip__jump a {
+    gap: 0.5rem;
+    padding: 0.55rem 1.1rem;
+    font-size: var(--fs-s);
+    letter-spacing: 0.04em;
+    border: 1px solid var(--line);
+    border-radius: var(--radius-control);
+    transition:
+      color 0.25s,
+      border-color 0.25s,
+      background-color 0.25s;
+  }
+
+  .ip .ip__jump a:hover,
+  .ip .ip__jump a:focus-visible {
+    border-color: var(--accent);
+    transform: none;
+  }
+
+  // Шапка «Лизинг»: ряд плиток-ссылок на разделы стоит напротив заголовка (справа от него), под лидом
+  .ip--leasing .ip__head--dark .ip__head-side {
+    display: grid;
+    gap: clamp(1.25rem, 3svh, 2rem);
+  }
+
+  .ip--leasing .ip__jump {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.5rem;
+    margin: 0;
+  }
+
+  .ip--leasing .ip__jump a {
+    gap: 0.5rem;
+    padding: 0.55rem 1.1rem;
+    font-size: var(--fs-s);
+    letter-spacing: 0.04em;
+    border: 1px solid var(--line);
+    transition:
+      color 0.25s,
+      border-color 0.25s,
+      background-color 0.25s;
+  }
+
+  .ip--leasing .ip__jump a:hover,
+  .ip--leasing .ip__jump a:focus-visible {
+    border-color: var(--accent);
+    transform: none;
+  }
+
+  // Лид и плитки в шапке «Лизинга» компактные, чтобы правая колонка не выглядела крупнее заголовка
+  .ip--leasing .ip__head--dark .ip__head-side {
+    gap: clamp(0.75rem, 1.6svh, 1.1rem);
+  }
+
+  .ip--leasing .ip__head--dark .ip__lead {
+    max-inline-size: 34rem;
+    font-size: var(--fs-m);
+    line-height: 1.5;
+  }
+
+  .ip--leasing .ip__jump {
+    gap: 0.4rem;
+  }
+
+  .ip--leasing .ip__jump a {
+    gap: 0.4rem;
+    padding: 0.5rem 1rem;
+    font-size: var(--fs-s);
+  }
+
+  @media (width >= 900px) {
+    .ip--leasing .ip__head--dark .ip__head-main {
+      grid-column: 1 / 7;
+    }
+
+    .ip--leasing .ip__head--dark .ip__head-side {
+      grid-column: 7 / -1;
+    }
+  }
+
+  @media (width >= 900px) {
+    .ip .ip__head--dark .ip__head-main {
+      grid-column: 1 / 8;
+    }
+
+    .ip .ip__head--dark .ip__head-side {
+      grid-column: 8 / -1;
+    }
+
+    .ip .ip__head--dark .ip__title {
+      font-size: clamp(2.5rem, 1rem + 5vw, 7.5rem);
+    }
+
+    // Главный заголовок страницы отделён от заголовков блоков ниже: сдвинут правее и стоит по центру высоты правого блока (лид и плитки)
+    .ip .ip__head--dark .ip__head-in {
+      align-items: center;
+    }
+
+    .ip .ip__head--dark .ip__head-main {
+      padding-inline-start: clamp(1.5rem, 4vw, 4.5rem);
+    }
+
+    // «Отзывы»: лид и плитки шапки начинаются на одной вертикали с содержимым блоков ниже
+    .ip.ip--reviews .ip__head--dark .ip__head-in {
+      grid-template-columns: calc(var(--side-x) - var(--edge)) minmax(0, 1fr);
+      column-gap: 0;
+    }
+
+    .ip.ip--reviews .ip__head--dark .ip__head-main {
+      grid-column: 1;
+    }
+
+    .ip.ip--reviews .ip__head--dark .ip__head-side {
+      grid-column: 2;
+      padding-inline-start: var(--col-gap);
+    }
+  }
+
+  // «Вопросы»: тот же стиль, что у плиток с номерами в «Доставке», «Стоимости» и «Приёмке»
+  .ip--terms .ip__faq {
+    gap: 0.25rem;
+    counter-reset: terms-q;
+  }
+
+  .ip--terms .faq__item {
+    counter-increment: terms-q;
+  }
+
+  // Фон строки вопроса следует чередованию разделов (--tile)
+  // Вопросы залиты серым всегда: правило держится и без скрипта (по самому блоку с вопросами), data-fill его только дублирует
+  .ip .ip__sec:has(.ip__faq) {
+    --tile: var(--c-light);
+  }
+
+  .ip .ip__sec:has(.ip__faq) .faq__item,
+  .ip .ip__sec:has(.ip__faq) .faq__item:hover,
+  .ip .ip__sec:has(.ip__faq) .faq__item[open] {
+    color: var(--c-black);
+    background: var(--c-light);
+  }
+
+  .ip .ip__sec:has(.ip__faq) .faq__answer {
+    color: rgb(14 14 15 / 80%);
+  }
+
+  .ip--terms .faq__question {
+    justify-content: flex-start;
+  }
+
+  .ip--terms .faq__question::before {
+    flex: none;
+    inline-size: 2.6em;
+    font-family: var(--font-display);
+    font-size: clamp(2rem, 1rem + 2vw, 3.25rem);
+    font-weight: 300;
+    line-height: 0.85;
+    color: transparent;
+    content: counter(terms-q, decimal-leading-zero);
+
+    /* stylelint-disable-next-line property-no-vendor-prefix */
+    -webkit-text-stroke: 1.5px var(--c-black);
+  }
+
+  .ip--terms .faq__text {
+    font-size: clamp(1.4rem, 1rem + 0.9vw, 2rem);
+    font-weight: 300;
+    line-height: 1.05;
+    text-transform: uppercase;
+  }
+
+  .ip--terms .faq__mark {
+    margin-inline-start: auto;
+  }
+
+  .ip--terms .faq__answer {
+    padding-inline-start: calc(clamp(1.1rem, 1.8vw, 1.75rem) + 2.6em + 1.5rem);
+  }
+
+  // Чередование заливки плиток по блокам на всех внутренних страницах (фон самих сцен не меняется): у блока «Вопросы» плитки залиты серым,
+  // у соседнего блока без заливки, и так далее (data-fill ставит modules/section-fill.ts: от «Вопросов», а если их нет, от последнего блока)
+  .ip .ip__sec[data-fill='filled'] {
+    --tile: var(--c-light);
+  }
+
+  .ip .ip__sec[data-fill='plain'] {
+    --tile: var(--c-white);
+  }
+
+  .ip.is-filling :is(.ip__tile, .ip__fact, .faq__item) {
+    transition: none;
+  }
+
+  .ip--terms .ip__facts {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  // Красивые переносы: заголовки и подписи плиток выравниваются по длине строк (без одиноких слов), текст плиток и вводные абзацы без «сирот»
+  .ip__fact-label,
+  .ip__tile-title,
+  .ip__tile-meta,
+  .ip__tile-text {
+    text-wrap: balance;
+  }
+
+  .ip__lead,
+  .ip__note {
+    text-wrap: pretty;
+  }
+
+  // «Субсидии»: четыре показателя в две колонки (суммы и даты вроде «500 000 ₽» и «30 ноября 2026» склеены и не рвутся)
+  .ip--subsidies .ip__facts,
+  :is(.ip--company, .ip--services) .ip__facts {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .ip--subsidies .ip__fact-value {
+    font-size: clamp(2.25rem, 1rem + 2.8vw, 4.25rem);
+  }
+
+  // Абзацы без одинокого слова на последней строке
+  .ip--subsidies .prose p,
+  .ip--subsidies .prose li {
+    text-wrap: pretty;
+  }
+
   // Список «название, значение»
   .ip__dl {
     display: grid;
@@ -732,6 +1211,534 @@
     font-size: clamp(1.4rem, 1rem + 1vw, 2.2rem);
     font-weight: 400;
     line-height: 1.1;
+  }
+
+  // ---------- Реквизиты: одна компактная карточка, строки можно копировать, всю карточку скопировать, скачать и переслать
+  .req {
+    display: grid;
+    gap: 0.75rem;
+  }
+
+  .req__bar {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.5rem;
+    align-items: center;
+  }
+
+  .req__btn {
+    padding: 0.6rem 1.15rem;
+    font: inherit;
+    font-size: var(--fs-s);
+    color: var(--c-black);
+    text-decoration: none;
+    cursor: pointer;
+    background: var(--c-white);
+    border: 1px solid var(--line);
+    border-radius: var(--radius-control);
+    transition: border-color 0.25s;
+  }
+
+  .req__btn:hover,
+  .req__btn:focus-visible {
+    border-color: var(--accent);
+  }
+
+  // Шапка «Реквизитов» компактная: один заголовок на левом крае карточки, без лида и плиток
+  .ip.ip--requisites .ip__head--dark {
+    min-block-size: 0;
+    padding-block-end: clamp(1rem, 3svh, 2rem);
+  }
+
+  .ip.ip--requisites .ip__head--dark .ip__head-main {
+    padding-inline-start: 0;
+  }
+
+  .req-sec {
+    padding: clamp(0.5rem, 2svh, 1.5rem) var(--edge) calc(var(--sec-pad-y) * 2);
+  }
+
+  .req__sr {
+    position: absolute;
+    inline-size: 1px;
+    block-size: 1px;
+    overflow: hidden;
+    clip-path: inset(50%);
+    white-space: nowrap;
+  }
+
+  .req__hint {
+    margin-inline-start: auto;
+    font-size: var(--fs-xs);
+    color: rgb(14 14 15 / 65%);
+  }
+
+  // Заголовок группы и кнопка «Скопировать блок» в одну строку
+  .req__head {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.5rem 1rem;
+    align-items: center;
+    justify-content: space-between;
+  }
+
+  .req__btn--small {
+    padding: 0.4rem 0.9rem;
+    font-size: var(--fs-xs);
+  }
+
+  .req__status {
+    font-size: var(--fs-s);
+    color: var(--accent-text);
+  }
+
+  .req__grid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 0.75rem;
+    align-items: start;
+  }
+
+  .req__group {
+    display: grid;
+    gap: 0.5rem;
+    align-content: start;
+    padding: clamp(1rem, 1.8vw, 1.5rem);
+    color: var(--c-black);
+    background: var(--c-light);
+    border-radius: var(--radius-card);
+  }
+
+  // Две колонки: слева «Организация» на всю высоту, справа друг под другом банк и адреса
+  .req__group:first-child {
+    grid-row: span 2;
+    grid-template-rows: auto 1fr;
+    align-self: stretch;
+  }
+
+  // Строки левой карточки распределены по всей высоте: нижний край совпадает с правой колонкой, пустого хвоста нет
+  .req__group:first-child .req__list {
+    align-content: space-between;
+  }
+
+  .req__title {
+    font-family: var(--font-display);
+    font-size: clamp(1.4rem, 1rem + 0.9vw, 2rem);
+    font-weight: 300;
+    text-transform: uppercase;
+  }
+
+  .req__list {
+    display: grid;
+    padding: 0;
+    margin: 0;
+    list-style: none;
+  }
+
+  .req__row {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) auto;
+    column-gap: 0.75rem;
+    align-items: start;
+    padding-block: 0.6rem;
+    border-block-start: 1px solid var(--line);
+  }
+
+  .req__label {
+    grid-column: 1;
+    font-size: var(--fs-xs);
+    text-transform: uppercase;
+    letter-spacing: 0.08em;
+    color: rgb(14 14 15 / 65%);
+  }
+
+  .req__value {
+    grid-column: 1;
+    font-size: var(--fs-m);
+    line-height: 1.4;
+    overflow-wrap: anywhere;
+    user-select: all;
+  }
+
+  .req__copy {
+    grid-row: 1 / span 2;
+    grid-column: 2;
+    display: grid;
+    place-items: center;
+    inline-size: 2.25rem;
+    block-size: 2.25rem;
+    padding: 0;
+    color: var(--c-black);
+    cursor: pointer;
+    background: var(--c-white);
+    border: 1px solid var(--line);
+    border-radius: var(--radius-control);
+    transition:
+      color 0.25s,
+      border-color 0.25s,
+      background-color 0.25s;
+  }
+
+  .req__copy:hover,
+  .req__copy:focus-visible {
+    border-color: var(--accent);
+  }
+
+  .req__copy[data-done] {
+    color: var(--c-white);
+    background: var(--accent);
+    border-color: var(--accent);
+  }
+
+  // ---------- Отзывы: виджет Яндекс Карт и карточки отзывов клиентов
+  .ip__yandex {
+    min-block-size: 12rem;
+    overflow: clip;
+    background: var(--c-light);
+    border-radius: var(--radius-card);
+  }
+
+  // Виджет слева (его ширина около 760 px) и серая плитка справа: ряд на всю ширину, как у карточек отзывов ниже
+  .ip__yandex-row {
+    display: grid;
+    grid-template-columns: minmax(0, 48rem) minmax(0, 1fr);
+    gap: 0.75rem;
+    align-items: start;
+  }
+
+  .ip__yandex-side {
+    display: grid;
+    gap: 1rem;
+    align-content: start;
+    padding: clamp(1.25rem, 2.4vw, 1.75rem);
+    color: var(--c-black);
+    background: var(--c-light);
+    border-radius: var(--radius-card);
+  }
+
+  .ip__yandex-side-title {
+    font-family: var(--font-display);
+    font-size: clamp(1.4rem, 1rem + 0.9vw, 2rem);
+    font-weight: 300;
+    line-height: 1.05;
+    text-transform: uppercase;
+  }
+
+  .ip__yandex-side-text {
+    font-size: var(--fs-m);
+    line-height: 1.55;
+    color: rgb(14 14 15 / 75%);
+  }
+
+  .ip__yandex-side-link {
+    justify-self: start;
+    padding: 0.55rem 1.1rem;
+    font-size: var(--fs-s);
+    color: inherit;
+    text-decoration: none;
+    background: var(--c-white);
+    border: 1px solid var(--line);
+    border-radius: var(--radius-control);
+  }
+
+  .ip__yandex-side-link::after {
+    margin-inline-start: 0.5rem;
+    color: var(--accent-text);
+    content: '\2192';
+  }
+
+  // Готовый виджет Яндекса имеет собственную ширину (около 760 px): серого поля вокруг не делаем
+  .ip__yandex:not(.ip__yandex--soon) {
+    min-block-size: 0;
+    overflow: visible;
+    background: none;
+  }
+
+  .ip__yandex-frame {
+    display: block;
+    inline-size: 100%;
+    max-inline-size: 48rem;
+    block-size: clamp(30rem, 70svh, 50rem);
+    border: 1px solid var(--line);
+    border-radius: var(--radius-card);
+  }
+
+  .ip__yandex--soon {
+    display: grid;
+    place-items: center;
+    padding: clamp(1.5rem, 4vw, 3rem);
+  }
+
+  .ip__yandex-note {
+    max-inline-size: 32rem;
+    font-size: var(--fs-m);
+    text-align: center;
+    color: rgb(14 14 15 / 75%);
+  }
+
+  .ip__reviews {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(19rem, 1fr));
+    gap: 0.75rem;
+    padding: 0;
+    margin: 0;
+    list-style: none;
+  }
+
+  .ip__review {
+    position: relative;
+    display: grid;
+    gap: 1.5rem;
+    align-content: space-between;
+    min-block-size: 13rem;
+    padding: clamp(1.25rem, 2.4vw, 1.75rem);
+    color: var(--c-black);
+    background: var(--c-light);
+    border-radius: var(--radius-card);
+  }
+
+  .ip__review::before {
+    font-family: var(--font-display);
+    font-size: 5rem;
+    line-height: 0.6;
+    color: var(--accent-text);
+    content: '\201C';
+  }
+
+  // Отзыв с фото техники: снимок сверху на всю ширину карточки, кавычка поверх уходит
+  .ip__review.has-photo {
+    display: flex;
+    flex-direction: column;
+    gap: 1rem;
+    padding-block-start: 0;
+    overflow: clip;
+  }
+
+  // Текст растягивается, поэтому подписи в карточках одного ряда стоят на одной линии внизу
+  .ip__review.has-photo .ip__review-text {
+    flex: 1;
+  }
+
+  .ip__review.has-photo::before {
+    display: none;
+  }
+
+  .ip__review-photo {
+    display: block;
+    inline-size: calc(100% + 2 * clamp(1.25rem, 2.4vw, 1.75rem));
+    max-inline-size: none;
+    aspect-ratio: 4 / 3;
+    margin-inline: calc(-1 * clamp(1.25rem, 2.4vw, 1.75rem));
+    object-fit: cover;
+  }
+
+  .ip__review-tag {
+    position: absolute;
+    inset-block-start: 0.75rem;
+    inset-inline-start: 0.75rem;
+    padding: 0.2rem 0.6rem;
+    font-size: var(--fs-xs);
+    font-weight: 500;
+    color: var(--c-white);
+    text-transform: uppercase;
+    letter-spacing: 0.08em;
+    background: var(--c-black);
+    border-radius: var(--radius-control);
+  }
+
+  .ip__review-text {
+    font-size: var(--fs-m);
+    line-height: 1.55;
+  }
+
+  .ip__review.is-soon .ip__review-text,
+  .ip__review.is-soon .ip__review-author {
+    color: rgb(14 14 15 / 55%);
+  }
+
+  .ip__review-author {
+    display: grid;
+    gap: 0.15rem;
+    font-size: var(--fs-s);
+  }
+
+  .ip__review-company {
+    font-weight: 600;
+  }
+
+  .ip__review-place {
+    color: rgb(14 14 15 / 65%);
+  }
+
+  .ip__review-author strong {
+    font-family: var(--font-display);
+    font-size: var(--fs-l);
+    font-weight: 400;
+    text-transform: uppercase;
+  }
+
+  // ---------- Сертификаты («Сертификаты и документы»): группы, карточки со сканами, окно просмотра
+  .ip__cert-group {
+    margin-block: 1.5rem 0.75rem;
+    font-family: var(--font-display);
+    font-size: clamp(1.4rem, 1rem + 0.9vw, 2rem);
+    font-weight: 300;
+    text-transform: uppercase;
+  }
+
+  .ip__cert-group:first-child {
+    margin-block-start: 0;
+  }
+
+  .ip__certs {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(13rem, 1fr));
+    gap: 0.75rem;
+    padding: 0;
+    margin: 0;
+    list-style: none;
+  }
+
+  .ip__cert {
+    display: grid;
+    gap: 0.5rem;
+    align-content: start;
+    padding: 0.75rem;
+    color: var(--c-black);
+    background: var(--tile);
+    border-radius: var(--radius-card);
+  }
+
+  .ip__cert-open {
+    display: grid;
+    gap: 0.6rem;
+    align-content: start;
+    padding: 0;
+    font: inherit;
+    color: inherit;
+    text-align: start;
+    cursor: pointer;
+    background: none;
+    border: 0;
+  }
+
+  .ip__cert-thumb {
+    display: block;
+    aspect-ratio: 3 / 4;
+    overflow: clip;
+    background: var(--c-white);
+    border: 1px solid var(--line);
+    border-radius: calc(var(--radius-card) / 2);
+  }
+
+  .ip__cert-thumb img {
+    display: block;
+    inline-size: 100%;
+    block-size: 100%;
+    object-fit: contain;
+    transition: transform 0.4s var(--ease-out);
+  }
+
+  .ip__cert-open:hover .ip__cert-thumb img,
+  .ip__cert-open:focus-visible .ip__cert-thumb img {
+    transform: scale(1.03);
+  }
+
+  .ip__cert-title {
+    font-family: var(--font-display);
+    font-size: var(--fs-l);
+    line-height: 1.1;
+    text-transform: uppercase;
+  }
+
+  .ip__cert-meta {
+    font-size: var(--fs-s);
+    color: rgb(14 14 15 / 75%);
+  }
+
+  .ip__cert-file {
+    justify-self: start;
+    font-size: var(--fs-s);
+    font-weight: 600;
+    color: var(--accent-text);
+    text-decoration: none;
+  }
+
+  .ip__cert-file::after {
+    margin-inline-start: 0.4rem;
+    content: '\2193';
+  }
+
+  .certview {
+    max-inline-size: min(92vw, 56rem);
+    max-block-size: 94svh;
+    padding: 0;
+    margin: auto;
+    overflow: auto;
+    color: var(--c-black);
+    background: var(--c-white);
+    border: 0;
+    border-radius: var(--radius-card);
+  }
+
+  .certview::backdrop {
+    background: rgb(14 14 15 / 72%);
+  }
+
+  .certview__close {
+    position: absolute;
+    inset-block-start: 0.75rem;
+    inset-inline-end: 0.75rem;
+    inline-size: 2.5rem;
+    block-size: 2.5rem;
+    font-size: 1.75rem;
+    line-height: 1;
+    color: var(--c-white);
+    cursor: pointer;
+    background: var(--c-black);
+    border: 0;
+    border-radius: var(--radius-control);
+  }
+
+  .certview__img {
+    display: block;
+    inline-size: 100%;
+    max-block-size: 78svh;
+    object-fit: contain;
+    background: var(--c-light);
+  }
+
+  .certview__bar {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.75rem 1.5rem;
+    align-items: center;
+    justify-content: space-between;
+    padding: 1rem 1.25rem;
+  }
+
+  .certview__title {
+    font-family: var(--font-display);
+    font-size: var(--fs-l);
+    text-transform: uppercase;
+  }
+
+  .certview__meta {
+    font-size: var(--fs-s);
+    color: rgb(14 14 15 / 75%);
+  }
+
+  .certview__file {
+    padding: 0.55rem 1.1rem;
+    font-size: var(--fs-s);
+    color: inherit;
+    text-decoration: none;
+    border: 1px solid var(--line);
+    border-radius: var(--radius-control);
+  }
+
+  .certview__file[hidden] {
+    display: none;
   }
 
   // Фото-плитка в тексте
@@ -1281,6 +2288,11 @@
       grid-template-columns: repeat(2, minmax(0, 1fr));
     }
 
+    // Нечётное число плиток: последняя занимает всю строку, пустой клетки не остаётся
+    .ip__tiles--fill > li:last-child:nth-child(odd) {
+      grid-column: 1 / -1;
+    }
+
     .ip__facts {
       grid-template-columns: repeat(2, minmax(0, 1fr));
     }
@@ -1314,6 +2326,21 @@
 
     .ip__tiles--3 {
       grid-template-columns: repeat(3, minmax(0, 1fr));
+    }
+
+    // Три колонки, пять плиток: сетка из шести долей, в первом ряду три плитки по две доли,
+    // во втором две равные плитки по три доли (пустой клетки нет)
+    .ip__tiles--3.ip__tiles--fill {
+      grid-template-columns: repeat(6, minmax(0, 1fr));
+    }
+
+    .ip__tiles--3.ip__tiles--fill > li {
+      grid-column: span 2;
+    }
+
+    .ip__tiles--3.ip__tiles--fill > li:last-child:nth-child(3n + 2),
+    .ip__tiles--3.ip__tiles--fill > li:nth-last-child(2):nth-child(3n + 1) {
+      grid-column: span 3;
     }
 
     .ip__tiles--4 {
@@ -1448,7 +2475,7 @@
     max-inline-size: 34rem;
     font-size: var(--fs-m);
     line-height: 1.5;
-    color: var(--c-gray);
+    color: rgb(14 14 15 / 75%);
     transition: color 0.35s var(--ease-out);
   }
 

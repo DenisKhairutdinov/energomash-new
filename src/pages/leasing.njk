@@ -4,15 +4,16 @@
 {% set pageDescription = "Лизинг цистерн «Энергомаш»: калькулятор платежа, партнёры, субсидия 10% стоимости до 500 000 ₽. Преимущества лизинга перед кредитом и порядок оформления." %}
 {% set currentPage = "terms/leasing" %}
 {% set pageClass = "inner" %}
+{% set hideRequest = true %}
 {% block content %}
 {% from "ip.njk" import head, sec, cta, crumbs, faq %}
-<article class="ip">
+<article class="ip ip--leasing">
   {{ crumbs([["Условия", "/terms.html"], ["Лизинг", "/leasing.html"]]) }}
   {{ head("Лизинг", "Лизинг помогает купить спецтехнику без залога и снизить налог на прибыль. Посчитайте платёж в калькуляторе и выберите лизинговую компанию.", '<a href="/terms.html">Условия</a>', false, "IMG_4613.webp", "dark") }}
 
   {% include "leasing.njk" %}
 
-  {% call sec("Преимущества лизинга", "leasing-pros", "Чем лизинг выгоднее кредита при покупке цистерны.", true) %}
+  {% call sec("Преимущества лизинга", "leasing-pros", "Чем лизинг выгоднее кредита при покупке цистерны.", true, "Преимущества") %}
     <ul class="ip__tiles ip__tiles--2">
       <li class="ip__tile"><h3 class="ip__tile-title">Без залога</h3><p class="ip__tile-text">Транспортное средство принадлежит лизинговой компании до последнего платежа, поэтому залог не требуется.</p></li>
       <li class="ip__tile"><h3 class="ip__tile-title">Налог на прибыль</h3><p class="ip__tile-text">Платежи по лизинговому договору относятся к себестоимости и снижают налог на прибыль.</p></li>
@@ -35,7 +36,7 @@
     </div>
   {% endcall %}
 
-  {% call sec("Что учесть при выборе условий", "leasing-terms", "Пять параметров, которые меняют итоговую переплату.", true) %}
+  {% call sec("Что учесть при выборе условий", "leasing-terms", "Пять параметров, которые меняют итоговую переплату.", true, "Условия") %}
     <ul class="ip__tiles ip__tiles--3">
       <li class="ip__tile"><h3 class="ip__tile-title">Аванс</h3><p class="ip__tile-text">Чем выше аванс, тем ниже ежемесячный платёж и общая переплата.</p></li>
       <li class="ip__tile"><h3 class="ip__tile-title">Срок</h3><p class="ip__tile-text">Длинный срок уменьшает платёж, но увеличивает итоговую стоимость.</p></li>

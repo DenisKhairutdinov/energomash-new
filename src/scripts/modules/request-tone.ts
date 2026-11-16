@@ -35,7 +35,8 @@ const previousBackground = (): string => {
  * форма переключается на серую тему, чтобы границы секций читались.
  */
 export const initRequestTone = (): void => {
-  const request = document.querySelector<HTMLElement>('.request')
+  // Только форма перед футером; форма внутри страницы («Доработки и опции») сама стоит между секциями
+  const request = document.querySelector<HTMLElement>('.page > .request')
 
   if (!request || document.body.classList.contains('page--home')) {
     return

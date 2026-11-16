@@ -979,8 +979,8 @@
         visibility 0s;
     }
 
-    // Первое появление шапки на странице : части выезжают сверху по очереди
-    :root {
+    // Первое появление шапки за сессию: части выезжают сверху по очереди (при переходах между страницами не повторяется)
+    :root:not([data-header-seen]) {
       .header__logo,
       .menu__link,
       .header__phone,
@@ -1007,7 +1007,7 @@
     }
 
     @for $i from 1 through 8 {
-      :root .menu__item:nth-child(#{$i}) .menu__link {
+      :root:not([data-header-seen]) .menu__item:nth-child(#{$i}) .menu__link {
         animation-delay: #{0.12 + ($i - 1) * 0.05}s;
       }
     }

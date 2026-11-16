@@ -28,10 +28,10 @@ const BLOCKS = [
   // Внутренние страницы: плитки, цифры, строки списков, выноски, плашки в шапке и в призыве, фильтр и карточки блога
   '.ip__head-in',
   '.ip__cta-in',
-  '.ip__tile',
+  // Плитки-шаги (.ip__tiles--steps) появляются по очереди отдельной анимацией, см. initSteps
+  '.ip__tiles:not(.ip__tiles--steps) > .ip__tile',
   '.ip__fact',
   '.ip__num',
-  '.mf__step',
   '.mf__shot',
   '.ip__dl > div',
   '.ip .callout',
@@ -102,6 +102,111 @@ const revealOnView = (
 
   return () => {
     observer.disconnect()
+  }
+}
+
+const STEP_GAP = 0.55
+const STEP_DURATION = 0.95
+
+/**
+ * Шаги («Как проверить документы при получении»): плитки появляются по очереди, как будто идёшь по шагам.
+ * Каждая плитка слегка поднимается и проявляется, номер шага в этот момент получает акцентный контур (`is-step`).
+ * Запускается, когда ряд вошёл в окно; если он уже выше окна (переход по якорю), показывается сразу и без движения.
+ */
+const initSteps = (context: gsap.Context): (() => void) => {
+  const observers: IntersectionObserver[] = []
+
+  for (const list of document.querySelectorAll<HTMLElement>('.ip__tiles--steps, .mf__steps')) {
+    const items = [...list.children].filter((child): child is HTMLElement => child instanceof HTMLElement)
+
+    if (!list.classList.contains('mf__steps')) {
+      gsap.set(items, { y: 24, autoAlpha: 0 })
+    }
+
+    const showAll = (): void => {
+      gsap.set(items, { clearProps: 'transform,opacity,visibility' })
+
+      for (const item of items) {
+        item.classList.add('is-step')
+      }
+    }
+
+    // Длинный список («Этапы изготовления»): появление привязано к прокрутке (scrub): шаг проявляется и поднимается
+    // ровно настолько, насколько прокручена страница, и так же плавно возвращается при прокрутке назад
+    if (list.classList.contains('mf__steps')) {
+      for (const item of items) {
+        gsap.fromTo(
+          item,
+          { y: 70, autoAlpha: 0 },
+          {
+            y: 0,
+            autoAlpha: 1,
+            ease: 'none',
+            scrollTrigger: {
+              trigger: item,
+              start: 'top 92%',
+              end: 'top 48%',
+              scrub: 1,
+            },
+          },
+        )
+      }
+
+      continue
+    }
+
+    const observer = new IntersectionObserver(
+      (entries) => {
+        const entry = entries.find((candidate) => candidate.target === list)
+
+        if (!entry) {
+          return
+        }
+
+        if (entry.isIntersecting) {
+          context.add(() => {
+            const timeline = gsap.timeline()
+
+            for (const [index, item] of items.entries()) {
+              timeline.to(
+                item,
+                {
+                  y: 0,
+                  autoAlpha: 1,
+                  duration: STEP_DURATION,
+                  ease: 'power2.out',
+                  clearProps: 'transform,opacity,visibility',
+                },
+                index * STEP_GAP,
+              )
+              timeline.call(
+                () => {
+                  item.classList.add('is-step')
+                },
+                [],
+                index * STEP_GAP + 0.3,
+              )
+            }
+          })
+        } else if (entry.boundingClientRect.bottom <= 0) {
+          context.add(showAll)
+        } else {
+          return
+        }
+
+        observer.disconnect()
+      },
+      { rootMargin: '0px 0px -12% 0px' },
+    )
+
+    observer.observe(list)
+    observers.push(observer)
+  }
+
+  return () => {
+    for (const observer of observers) {
+      observer.disconnect()
+    }
   }
 }
 
@@ -189,6 +294,8 @@ export const initReveal = (): void => {
         },
       ),
     ]
+
+    stop.push(initSteps(context))
 
     // Параллакс фонов: слой движется чуть медленнее страницы
     for (const element of gsap.utils.toArray<HTMLElement>('[data-parallax]')) {

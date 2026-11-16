@@ -1,0 +1,123 @@
+// Подсказки-карточки у ссылок на другие страницы и у терминов с пояснением (скрипт modules/tooltip.ts, тексты терминов в glossary.ts): серая карточка (цвет плиток сайта) с коротким описанием и переходом.
+@layer sections {
+  .tip {
+    position: fixed;
+    z-index: 90;
+    visibility: hidden;
+    inline-size: min(21rem, calc(100vw - 1rem));
+    padding: 1rem 1.1rem 1.1rem;
+    color: var(--c-black);
+    background: var(--c-light);
+    border: 1px solid rgb(0 0 0 / 8%);
+    border-radius: var(--radius-card);
+    box-shadow: 0 0.75rem 2rem rgb(0 0 0 / 16%);
+    opacity: 0;
+    transform: translateY(0.5rem) scale(0.97);
+    transform-origin: top center;
+    transition:
+      opacity 0.2s,
+      transform 0.35s var(--ease-out),
+      visibility 0s 0.35s;
+  }
+
+  // «Мостики» над и под карточкой закрывают зазор между словом и карточкой: курсор, идущий к карточке, не теряет подсказку
+  .tip::before,
+  .tip::after {
+    position: absolute;
+    inset-inline: -0.5rem;
+    block-size: 1rem;
+    content: '';
+  }
+
+  .tip::before {
+    inset-block-start: -1rem;
+  }
+
+  .tip::after {
+    inset-block-end: -1rem;
+  }
+
+  .tip[data-open] {
+    visibility: visible;
+    opacity: 1;
+    transform: none;
+    transition:
+      opacity 0.2s,
+      transform 0.35s var(--ease-out),
+      visibility 0s;
+  }
+
+  // Термин с пояснением: пунктирное подчёркивание акцентом, при наведении или фокусе показывается карточка
+  .term {
+    text-decoration: underline dotted var(--accent-text) 2px;
+    text-underline-offset: 0.22em;
+    cursor: help;
+    outline-offset: 3px;
+  }
+
+  .term:hover,
+  .term:focus-visible {
+    color: var(--accent-text);
+  }
+
+  // Карточка с логотипом: картинка на всю ширину карточки, над кнопкой перехода
+  .tip__image {
+    display: block;
+    inline-size: 100%;
+    block-size: auto;
+    margin: 0 0 0.6rem;
+  }
+
+  .tip__image[hidden],
+  .tip__title[hidden],
+  .tip__text[hidden] {
+    display: none;
+  }
+
+  .tip__title {
+    margin: 0 0 0.4rem;
+    font-family: var(--font-display);
+    font-size: var(--fs-m);
+    line-height: 1.15;
+    text-transform: uppercase;
+  }
+
+  .tip__text {
+    margin: 0 0 0.9rem;
+    font-size: var(--fs-s);
+    line-height: 1.5;
+    color: rgb(14 14 15 / 75%);
+  }
+
+  .tip__go {
+    display: inline-flex;
+    gap: 0.5rem;
+    align-items: baseline;
+    font-size: var(--fs-s);
+    font-weight: 600;
+    color: var(--accent-text);
+    text-decoration: none;
+  }
+
+  .tip__go[hidden] {
+    display: none;
+  }
+
+  .tip__go::after {
+    content: '\2192';
+    transition: transform 0.3s var(--ease-out);
+  }
+
+  .tip__go:hover::after,
+  .tip__go:focus-visible::after {
+    transform: translateX(0.3rem);
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .tip,
+    .tip[data-open] {
+      transform: none;
+      transition: none;
+    }
+  }
+}

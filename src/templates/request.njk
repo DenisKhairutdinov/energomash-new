@@ -4,6 +4,8 @@
   <div class="request__photo">
     <div class="request__intro">
       <h2 class="section-title request__title" id="request-title" data-split>Расскажите<br />о задаче</h2>
+      {# requestPlain = true: без подписи и контактов (страница «Доработки и опции») #}
+      {% if not requestPlain %}
       <div class="request__contact">
         <p class="request__lead">Какой груз возите, на каком шасси и в каком регионе работаете. Подберём модель и пришлём предложение с ценой и сроками.</p>
         <ul class="request__contacts">
@@ -11,6 +13,7 @@
           <li><a class="request__mail" href="mailto:{{ home.contacts.email }}">{{ home.contacts.email }}</a></li>
         </ul>
       </div>
+      {% endif %}
     </div>
   </div>
   <div class="request__panel">

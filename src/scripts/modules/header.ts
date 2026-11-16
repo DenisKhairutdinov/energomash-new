@@ -61,7 +61,19 @@ const initMenuMarker = (header: HTMLElement): void => {
     place(rest)
   })
 
+  // Пока страница грузится, пластина встаёт на место мгновенно: иначе при каждом переходе по меню она «ехала» слева на свой пункт
+  marker.style.transition = 'none'
   place(rest)
+
+  const settle = (): void => {
+    // Небольшая пауза, чтобы мгновенная расстановка успела отрисоваться без анимации
+    window.setTimeout(() => {
+      marker.style.removeProperty('transition')
+    }, 60)
+  }
+
+  // Запасной срок: если событие load уже прошло или не придёт, плавность всё равно включится
+  window.setTimeout(settle, 1200)
 
   // Ширина пунктов меняется, когда подгружается шрифт: без повторного замера пластина остаётся по старой ширине и наезжает на соседа
   void document.fonts.ready.then(() => {
@@ -69,6 +81,7 @@ const initMenuMarker = (header: HTMLElement): void => {
   })
   window.addEventListener('load', () => {
     place(rest)
+    settle()
   })
 }
 
@@ -129,6 +142,65 @@ const initHeaderTone = (header: HTMLElement): void => {
     return alpha === 0 ? null : { luma: lumaOf(red, green, blue), alpha: alpha / 255 }
   }
 
+  const GRID_WIDTH = 64
+
+  interface LumaGrid {
+    columns: number
+    rows: number
+    values: Float32Array
+  }
+
+  const grids = new WeakMap<HTMLImageElement, LumaGrid | null>()
+
+  /**
+   * Сетка яркости картинки (до 64 клеток по ширине), считается один раз на картинку на процессорном холсте.
+   * Раньше при каждом замере (а они идут во время прокрутки) пиксели читались заново из картинки и холста на видеокарте,
+   * и один замер занимал около 50 мс: это были микро-подвисания при прокрутке. Теперь при прокрутке пиксели не читаются.
+   */
+  const gridOf = (image: HTMLImageElement): LumaGrid | null => {
+    const cached = grids.get(image)
+
+    if (cached !== undefined) {
+      return cached
+    }
+
+    let grid: LumaGrid | null = null
+
+    try {
+      const columns = Math.max(1, Math.min(GRID_WIDTH, image.naturalWidth))
+      const rows = Math.max(1, Math.round((columns * image.naturalHeight) / image.naturalWidth))
+      const canvas = document.createElement('canvas')
+
+      canvas.width = columns
+      canvas.height = rows
+
+      const context = canvas.getContext('2d', { willReadFrequently: true })
+
+      if (context) {
+        context.drawImage(image, 0, 0, columns, rows)
+
+        const { data } = context.getImageData(0, 0, columns, rows)
+        const values = new Float32Array(columns * rows)
+
+        for (let index = 0; index < values.length; index += 1) {
+          values[index] = lumaOf(
+            data[index * 4] ?? 0,
+            data[index * 4 + 1] ?? 0,
+            data[index * 4 + 2] ?? 0,
+          )
+        }
+
+        grid = { columns, rows, values }
+      }
+    } catch {
+      grid = null
+    }
+
+    grids.set(image, grid)
+
+    return grid
+  }
+
   /** Средняя яркость части картинки, которая лежит под лентой. */
   const photoLuma = (
     source: HTMLImageElement | HTMLVideoElement,
@@ -170,6 +242,37 @@ const initHeaderTone = (header: HTMLElement): void => {
       return null
     }
 
+    if (!(source instanceof HTMLVideoElement)) {
+      const grid = gridOf(source)
+
+      if (!grid) {
+        return null
+      }
+
+      const firstColumn = Math.min(grid.columns - 1, Math.floor((fromX / naturalWidth) * grid.columns))
+      const lastColumn = Math.min(
+        grid.columns - 1,
+        Math.max(firstColumn, Math.ceil(((fromX + width) / naturalWidth) * grid.columns) - 1),
+      )
+      const firstRow = Math.min(grid.rows - 1, Math.floor((fromY / naturalHeight) * grid.rows))
+      const lastRow = Math.min(
+        grid.rows - 1,
+        Math.max(firstRow, Math.ceil(((fromY + height) / naturalHeight) * grid.rows) - 1),
+      )
+      let sum = 0
+      let count = 0
+
+      for (let row = firstRow; row <= lastRow; row += 1) {
+        for (let column = firstColumn; column <= lastColumn; column += 1) {
+          sum += grid.values[row * grid.columns + column] ?? 0
+          count += 1
+        }
+      }
+
+      return count === 0 ? null : sum / count
+    }
+
+    // Видео: кадр меняется, поэтому читается напрямую (видео под шапкой бывает редко)
     try {
       photoContext.clearRect(0, 0, PROBE_WIDTH, PROBE_HEIGHT)
       photoContext.drawImage(source, fromX, fromY, width, height, 0, 0, PROBE_WIDTH, PROBE_HEIGHT)
@@ -319,6 +422,31 @@ const initHeaderTone = (header: HTMLElement): void => {
   }).observe(document.documentElement, { attributes: true, attributeFilter: ['data-theme'] })
 
   update()
+
+  // Сетки яркости картинок считаются заранее, по одной и с паузами (сначала картинка декодируется вне основного потока):
+  // иначе первый замер над каждой картинкой при прокрутке занимал 50–70 мс и давал разовый фриз
+  const warmGrids = async (): Promise<void> => {
+    for (const image of document.images) {
+      if (image.closest('dialog') || !image.complete || image.naturalWidth === 0) {
+        continue
+      }
+
+      try {
+        await image.decode()
+        gridOf(image)
+      } catch {
+        continue
+      }
+
+      await new Promise((resolve) => {
+        window.setTimeout(resolve, 80)
+      })
+    }
+  }
+
+  window.setTimeout(() => {
+    void warmGrids()
+  }, 2500)
 }
 
 /** Шапка: после прокрутки стекло меняет тон под фон (`is-solid`), при движении вниз шапка прячется целиком (`is-hidden`) и возвращается при движении вверх. */

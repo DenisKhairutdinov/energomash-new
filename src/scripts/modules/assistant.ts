@@ -2,7 +2,10 @@ import portrait from '../../assets/assistant-engineer.png'
 import modelUrl from '../../assets/assistant-model.glb?url'
 import { mountAssistantModel } from './assistant-model'
 import { mountAssistantChat } from './assistant-chat'
+import Lenis from 'lenis'
+import { gsap } from 'gsap'
 import { runWhenIdle } from './preload'
+import { getLenis } from './smooth'
 
 /** Прогрев во время интро: файл модели и код three качаются заранее, сама сцена строится после интро. */
 export function warmAssistant(): void {
@@ -50,8 +53,28 @@ export function initAssistant(): void {
   const close = root.querySelector<HTMLButtonElement>('.assistant__close')
   if (!launcher || !dialog || !close) return
 
+  // Переписка прокручивается с той же инерцией, что и страница: отдельный Lenis с теми же настройками,
+  // пока окно открыто. Если плавный скролл страницы выключен (уменьшить движение, слабая машина), остаётся обычный.
+  const log = root.querySelector<HTMLElement>('.assistant__log')
+  let logScroll: Lenis | undefined
+  const tickLog = (time: number): void => {
+    logScroll?.raf(time * 1000)
+  }
+  const startLogScroll = (): void => {
+    if (!log || logScroll || !getLenis()) return
+    logScroll = new Lenis({ wrapper: log, content: log, lerp: 0.085, smoothWheel: true })
+    gsap.ticker.add(tickLog)
+  }
+  const stopLogScroll = (): void => {
+    if (!logScroll) return
+    gsap.ticker.remove(tickLog)
+    logScroll.destroy()
+    logScroll = undefined
+  }
+
   launcher.addEventListener('click', () => {
     dialog.showModal()
+    startLogScroll()
   })
   close.addEventListener('click', () => {
     dialog.close()
@@ -68,6 +91,7 @@ export function initAssistant(): void {
       dialog.close()
   })
   dialog.addEventListener('close', () => {
+    stopLogScroll()
     launcher.focus()
   })
 

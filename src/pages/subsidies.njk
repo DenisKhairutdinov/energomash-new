@@ -6,7 +6,7 @@
 {% set pageClass = "inner" %}
 {% block content %}
 {% from "ip.njk" import head, sec, cta, crumbs, faq %}
-<article class="ip">
+<article class="ip ip--subsidies">
   {{ crumbs([["Условия", "/terms.html"], ["Субсидии", "/subsidies.html"]]) }}
   {{ head("Субсидии", "Государство компенсирует 10% стоимости техники, но не больше 500 000 ₽ на единицу. Субсидия действует только при покупке в лизинг.", '<a href="/terms.html">Условия</a>', false, "IMG_0550.webp", "dark") }}
 
@@ -18,7 +18,7 @@
       <li class="ip__fact"><span class="ip__fact-value">30 ноября 2026</span><span class="ip__fact-label">срок текущего приёма заявок</span></li>
     </ul>
     <div class="prose">
-      <p>Правила программы описаны в <a href="{{ home.leasing.subsidyDoc }}" target="_blank" rel="noopener noreferrer">постановлении Правительства №649</a>. Условия могут меняться, поэтому актуальные требования сверяйте с текстом документа и с менеджером лизинговой компании.</p>
+      <p>Правила программы описаны в <a href="{{ home.leasing.subsidyDoc }}" data-term="pp649" target="_blank" rel="noopener noreferrer">постановлении Правительства №649</a>. Условия могут меняться, поэтому актуальные требования сверяйте с текстом документа и с менеджером лизинговой компании.</p>
     </div>
   {% endcall %}
 

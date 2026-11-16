@@ -32,10 +32,10 @@
 {% endmacro %}
 
 {# Секция: колонка заголовка слева, содержимое справа. Фоны чередуются сами (белый, светло-серый); soft=true делает секцию тёмной (для особо важного). #}
-{% macro sec(title, id, note="", soft=false) %}
+{% macro sec(title, id, note="", soft=false, jump="") %}
   <section class="ip__sec{{ ' ip__sec--soft' if soft }}" aria-labelledby="{{ id }}">
     <div class="ip__side">
-      <h2 class="section-title ip__h2" id="{{ id }}" data-split>{{ title | safe }}</h2>
+      <h2 class="section-title ip__h2" id="{{ id }}"{% if jump %} data-jump-label="{{ jump }}"{% endif %} data-split>{{ title | safe }}</h2>
       {% if note %}<p class="ip__note">{{ note | safe }}</p>{% endif %}
     </div>
     <div class="ip__body">{{ caller() }}</div>

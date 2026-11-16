@@ -3,7 +3,7 @@
 {# регионы и цифры в ней — данные-заглушки. Скрипт: scripts/modules/geography.ts #}
 <section class="geography" aria-labelledby="geography-title" data-geography data-chapter="География">
   <div class="geography__head">
-    <h2 class="section-title geography__title" id="geography-title" data-split>География<br />поставок</h2>
+    <h2 class="section-title geography__title" id="geography-title" data-split>{{ geographyTitle | default("География<br />поставок") | safe }}</h2>
     <div class="geography__info">
       <p class="geography__lead">
         Техника «Энергомаш» работает от Урала до Дальнего Востока. Наведите на регион, чтобы увидеть детали.
@@ -30,7 +30,14 @@
       <dt>Единиц техники</dt>
     </div>
   </dl>
-  </div><div class="geography__stage" data-geography-stage>
+  </div>
+  {% if geographyLinks %}
+    <nav class="ip__jump ip__jump--links geography__links" aria-label="Контакты и реквизиты">
+      <a href="/contacts.html">Контакты и форма связи</a>
+      <a href="/company-details.html">Реквизиты для договоров</a>
+    </nav>
+  {% endif %}
+  <div class="geography__stage" data-geography-stage>
     {% include "geography-map.njk" %}
     <div class="geography__tooltip" role="status" hidden data-geography-tooltip>
       <span class="geography__tooltip-label mono" data-geography-tooltip-label></span>

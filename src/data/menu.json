@@ -139,9 +139,9 @@
             "url": "/manufacture.html"
           },
           {
-            "id": "guide",
-            "title": "Как выбрать цистерну",
-            "url": "/guide.html"
+            "id": "reviews",
+            "title": "Отзывы",
+            "url": "/reviews.html"
           },
           {
             "id": "shipments",
@@ -194,6 +194,11 @@
             "id": "selection-guide",
             "title": "Гид по подбору",
             "url": "/blog.html?rubric=selection-guide"
+          },
+          {
+            "id": "guide",
+            "title": "Как выбрать цистерну",
+            "url": "/guide.html"
           },
           {
             "id": "service-guide",

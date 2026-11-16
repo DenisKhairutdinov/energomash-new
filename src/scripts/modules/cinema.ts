@@ -221,19 +221,36 @@ export const initCinema = (): void => {
     // Цвет фото зависит от положения кадра в окне ленты: кадр у левого края цветной, чем дальше от него (в любую сторону), тем серее;
     // при прокрутке цвет плавно переходит от уходящего кадра к следующему
     const items = [...track.querySelectorAll<HTMLElement>('.shipments__link')]
+    const images = items.map((link) => link.querySelector<HTMLElement>('.shipments__image'))
+    const applied: string[] = []
     const tint = (): void => {
+      // Сначала все замеры, потом все записи: раньше чтение и запись чередовались, и браузер пересчитывал раскладку на каждой карточке
+      // при каждом тике прокрутки (микро-фризы). Значение пишется только если оно изменилось (шаг 0.01), дальние карточки не трогаются
       const left = viewport.getBoundingClientRect().left
+      const boxes = items.map((link) => link.getBoundingClientRect())
 
-      for (const link of items) {
-        const box = link.getBoundingClientRect()
-        const gray = Math.min(Math.abs(box.left - left) / Math.max(box.width, 1), 1)
-        const image = link.querySelector<HTMLElement>('.shipments__image')
+      for (const [index, link] of items.entries()) {
+        const box = boxes[index]
 
-        if (image) {
-          image.style.filter = `grayscale(${gray.toFixed(3)})`
+        if (!box) {
+          continue
         }
 
-        link.style.setProperty('--dim', (10 + 34 * gray).toFixed(1))
+        const gray = Math.min(Math.abs(box.left - left) / Math.max(box.width, 1), 1).toFixed(2)
+
+        if (applied[index] === gray) {
+          continue
+        }
+
+        applied[index] = gray
+
+        const image = images[index]
+
+        if (image) {
+          image.style.filter = `grayscale(${gray})`
+        }
+
+        link.style.setProperty('--dim', (10 + 34 * Number(gray)).toFixed(1))
       }
     }
 

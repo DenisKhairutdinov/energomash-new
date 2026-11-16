@@ -18,6 +18,27 @@ export const initHero = (ready: Promise<void>): void => {
 
   gsap.registerPlugin(ScrollTrigger)
 
+  // Дрейф облаков стоит на паузе, пока страница прокручивается и пока герой не виден: иначе постоянно анимируемый слой
+  // и размытие стеклянной шапки поверх него пересчитываются на каждом кадре прокрутки (подтормаживание на стыке 1 и 2 сцен)
+  let scrollTimer = 0
+
+  window.addEventListener(
+    'scroll',
+    () => {
+      hero.classList.add('is-scrolling')
+      window.clearTimeout(scrollTimer)
+      scrollTimer = window.setTimeout(() => {
+        hero.classList.remove('is-scrolling')
+      }, 200)
+    },
+    { passive: true },
+  )
+  new IntersectionObserver((entries) => {
+    for (const entry of entries) {
+      hero.classList.toggle('is-offscreen', !entry.isIntersecting)
+    }
+  }).observe(hero)
+
   const title = hero.querySelector<HTMLElement>('[data-hero-title]')
   const lines = gsap.utils.toArray<HTMLElement>('[data-hero-line]', hero)
   const sides = gsap.utils.toArray<HTMLElement>('[data-hero-side]', hero)

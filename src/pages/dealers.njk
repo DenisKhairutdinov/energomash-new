@@ -5,10 +5,10 @@
 {% set currentPage = "terms/dealers" %}
 {% set pageClass = "inner" %}
 {% block content %}
-{% from "ip.njk" import head, sec, cta, crumbs, faq, band %}
+{% from "ip.njk" import head, sec, cta, crumbs, faq %}
 <article class="ip">
   {{ crumbs([["Условия", "/terms.html"], ["Дилерам", "/dealers.html"]]) }}
-  {{ head("Дилерам", "Завод принимает заявки от компаний, которые хотят продавать технику «Энергомаш» в своём регионе. Условия обсуждаем индивидуально.", '<a href="/terms.html">Условия</a>', false, "IMG_2494.webp", "split-r") }}
+  {{ head("Дилерам", "Завод принимает заявки от компаний, которые хотят продавать технику «Энергомаш» в своём регионе. Условия обсуждаем индивидуально.", '<a href="/terms.html">Условия</a>', false, "", "dark") }}
 
   {% call sec("Кому подходит программа", "dealers-who", "У кого есть выход на покупателей спецтехники.") %}
     <ul class="ip__tiles ip__tiles--3">
@@ -17,8 +17,6 @@
       <li class="ip__tile"><h3 class="ip__tile-title">Поставщики оборудования</h3><p class="ip__tile-text">Региональные поставщики для нефтяной, коммунальной и сельскохозяйственной сфер.</p></li>
     </ul>
   {% endcall %}
-
-  {{ band("IMG_0619.webp") }}
 
   {% call sec("Что получает дилер", "dealers-get", "Поддержка завода на всех этапах.", true) %}
     <ul class="ip__tiles ip__tiles--2">

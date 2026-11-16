@@ -6,24 +6,9 @@
 {% set pageClass = "inner" %}
 {% block content %}
 {% from "ip.njk" import head, sec, cta, crumbs, band, faq %}
-<article class="ip">
+<article class="ip ip--manufacture">
   {{ crumbs([["О заводе", "/about.html"], ["Производство", "/manufacture.html"]]) }}
-  <header class="ip__head ip__head--plain mf__head">
-    <div class="ip__head-in">
-      <div class="ip__head-main">
-        <p class="ip__kicker"><a href="/about.html">О заводе</a></p>
-        <h1 class="ip__title" data-split>Производство</h1>
-      </div>
-      <div class="ip__head-side">
-        <p class="ip__lead">Цистерны изготавливают в Челябинской области: от раскроя металла и сварки до испытаний и оформления документов.</p>
-      </div>
-    </div>
-  </header>
-  <div class="mf__strip">
-    <figure class="mf__shot mf__shot--a"><img src="/src/assets/models/thumbs/IMG_4216.webp" width="1200" height="1500" alt="" decoding="async" /></figure>
-    <figure class="mf__shot mf__shot--b"><img src="/src/assets/models/thumbs/IMG_4262.webp" width="1200" height="1500" alt="" loading="lazy" decoding="async" /></figure>
-    <figure class="mf__shot mf__shot--c"><img src="/src/assets/models/thumbs/IMG_4431.webp" width="1200" height="1500" alt="" loading="lazy" decoding="async" /></figure>
-  </div>
+  {{ head("Производство", "Цистерны изготавливают в Челябинской области: от раскроя металла и сварки до испытаний и оформления документов.", '<a href="/about.html">О заводе</a>', false, "", "dark") }}
 
   {% call sec("Где производим", "man-where", "Производственная площадка в Челябинской области.") %}
     <dl class="ip__dl ip__dl--2 ip__dl--big">
@@ -35,7 +20,7 @@
 
   <section class="mf__process" aria-labelledby="man-steps">
     <div class="mf__process-head">
-      <h2 class="section-title ip__h2" id="man-steps" data-split>Этапы<br />изготовления</h2>
+      <h2 class="section-title ip__h2" id="man-steps" data-jump-label="Этапы изготовления" data-split>Этапы<br />изготовления</h2>
       <p class="ip__note">Из чего состоит производство цистерны. Подробнее: <a href="/blog-kak-delaetsya-cisterna.html">«Как делается цистерна: этапы изготовления»</a>.</p>
     </div>
     <ol class="mf__steps">
@@ -47,8 +32,6 @@
       <li class="mf__step"><span class="mf__num" aria-hidden="true">06</span><h3 class="mf__step-title">Монтаж и сборка</h3><p class="mf__step-text">Устанавливают арматуру, оборудование налива и слива, собирают с рамой или шасси.</p></li>
     </ol>
   </section>
-
-  {{ band("IMG_2798.webp") }}
 
   {% call sec("Контроль качества", "man-quality", "Проверки перед отгрузкой.") %}
     <ul class="ip__tiles ip__tiles--2">

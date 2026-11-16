@@ -1,0 +1,22 @@
+{
+  "certificates": {
+    "_note": "Сертификаты: группы (title) и карточки (items). Поля карточки: title, number, valid (срок действия), preview (миниатюра, WebP), scan (крупный скан для окна просмотра, если нет, берётся preview), file (PDF для скачивания), soon (true: скан ещё не загружен, показывается подпись «Скан скоро появится»). Файлы лежат в public/docs/certificates и доступны как /docs/certificates/имя. Сейчас все карточки заглушки (2026-11-12): заменить реальными сканами",
+    "groups": [
+      {
+        "title": "Соответствие техники",
+        "items": [
+          { "title": "ОТТС", "soon": true, "preview": "/docs/certificates/placeholder.svg" },
+          { "title": "Сертификат ТР ТС 018/2011", "soon": true, "preview": "/docs/certificates/placeholder.svg" },
+          { "title": "Сертификат ТР ТС 032/2013", "soon": true, "preview": "/docs/certificates/placeholder.svg" }
+        ]
+      },
+      {
+        "title": "Допуск и измерения",
+        "items": [
+          { "title": "Допуск ДОПОГ, категория FL", "soon": true, "preview": "/docs/certificates/placeholder.svg" },
+          { "title": "ГРСИ", "soon": true, "preview": "/docs/certificates/placeholder.svg" }
+        ]
+      }
+    ]
+  }
+}

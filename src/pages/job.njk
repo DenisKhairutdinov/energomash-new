@@ -6,36 +6,111 @@
 {% set pageClass = "inner" %}
 {% block content %}
 {% from "ip.njk" import head, sec, cta, crumbs, faq %}
+{% from "plural.njk" import plural %}
+{% from "icons.njk" import icon %}
 <article class="ip">
   {{ crumbs([["О заводе", "/about.html"], ["Вакансии", "/job.html"]]) }}
-  {{ head("Вакансии", "Завод принимает резюме специалистов производства, инженеров, менеджеров и сотрудников сервиса. Площадки и офисы: Челябинская область, Челябинск, Набережные Челны.", '<a href="/about.html">О заводе</a>', false, "20210424_161506.webp", "split-r") }}
+  {{ head("Вакансии", "Завод принимает резюме специалистов производства, инженеров, менеджеров и сотрудников сервиса. Площадки и офисы: Челябинская область, Челябинск, Набережные Челны.", '<a href="/about.html">О заводе</a>', false, "", "dark") }}
 
-  {% call sec("О работе у нас", "job-about", "Производитель техники для опасных грузов.") %}
+  {# Доска вакансий: данные в src/data/vacancies.json (title, place, count). Нет count: показываем «Уточняйте по телефону», count 0: строку не выводим #}
+  {% call sec("Открытые вакансии", "job-board", "Специальности и число открытых мест.") %}
+    <ul class="ip__vac">
+      {% for item in vacancies.items %}
+        {% if item.count != 0 %}
+          <li class="ip__vac-card">
+            <p class="ip__vac-count">
+              <span class="ip__vac-caption">Открытых мест</span>
+              {% if item.count %}<span class="ip__vac-num">{{ item.count }}</span>{% else %}<span class="ip__vac-label">Уточняйте по телефону</span>{% endif %}
+            </p>
+            <div class="ip__vac-main">
+              <h3 class="ip__vac-title">{{ item.title }}</h3>
+              {% if item.place %}<p class="ip__vac-place">{{ item.place }}</p>{% endif %}
+            </div>
+            <button class="ip__vac-apply" type="button" data-vacancy-open data-vacancy-title="{{ item.title }}">Откликнуться</button>
+          </li>
+        {% endif %}
+      {% endfor %}
+    </ul>
+  {% endcall %}
+
+  {% call sec("О работе у нас", "job-about", "Официальное оформление.") %}
     <div class="prose">
-      <p>«Энергомаш» разрабатывает и изготавливает специальную технику для транспортировки опасных грузов. Продукция востребована в любом городе и регионе: цистерны доставляют ГСМ на городские сети автозаправок, перевозят нефть в местах нефтедобычи и переработки. Сферы применения техники очень обширны.</p>
-      <p>У предприятия производственные площадки в Челябинской области и офисы в Челябинске и Набережных Челнах. Резюме принимаем и без открытых вакансий: контакты ниже.</p>
+      <p>«Энергомаш» разрабатывает и изготавливает специальную технику для перевозки опасных грузов. Наши цистерны доставляют ГСМ на городские сети автозаправок и работают на нефтедобыче и переработке. На заводе заняты специалисты производства, инженеры, менеджеры и сотрудники сервиса.</p>
+      <p>Всех сотрудников оформляем официально, по Трудовому кодексу РФ. Работать можно на производстве в Мисяше или в офисах в Челябинске и Набережных Челнах. Резюме принимаем и без открытых вакансий: оставьте отклик в любой карточке выше.</p>
     </div>
   {% endcall %}
 
   {% call sec("Где работаем", "job-where", "Площадки и офисы.", true) %}
-    <dl class="ip__dl ip__dl--2 ip__dl--big">
+    <dl class="ip__dl ip__dl--big">
       <div><dt>Производство</dt><dd>Челябинская область, Мисяш</dd></div>
       <div><dt>Офис в Челябинске</dt><dd>ул. Кирова, 159, офис 1709</dd></div>
       <div><dt>Офис в Набережных Челнах</dt><dd>проспект Хасана Туфана, 12, офис 1910</dd></div>
     </dl>
   {% endcall %}
 
-  {% call sec("Как откликнуться", "job-apply", "Отправьте резюме или позвоните.") %}
-    <div class="prose">
-      <p>Актуальные вакансии уточняйте по телефону <a href="tel:88001012200">8 (800) 101-22-00</a>. Резюме отправляйте на <a href="mailto:1@bik55.ru">1@bik55.ru</a> с темой «Вакансия» и укажите желаемую должность и город.</p>
-    </div>
-    {{ faq([
-      ["Где можно работать?", "На производственной площадке в Челябинской области и в офисах в Челябинске и Набережных Челнах."],
-      ["Какие специалисты нужны заводу?", "Квалифицированные специалисты производства, инженеры, менеджеры и сотрудники сервиса. Актуальный список уточняйте по телефону."],
-      ["Можно ли отправить резюме без открытой вакансии?", "Да, отправьте резюме на почту. Мы свяжемся, когда появится подходящая позиция."]
-    ], "job-faq") }}
-  {% endcall %}
-
   {{ cta("Хотите<br />работать у нас", "Отправьте резюме или позвоните, расскажем об открытых позициях.", "Позвонить мне") }}
 </article>
+
+{# Окно отклика на вакансию: открывается кнопками «Откликнуться» на доске (data-vacancy-open), разметку полей проверяет modules/modal.ts #}
+<dialog class="modal theme-dark" aria-labelledby="vacancy-modal-title" data-vacancy-modal data-lenis-prevent>
+  <div class="modal__panel">
+    <button class="modal__close" type="button" aria-label="Закрыть окно" data-modal-close>
+      {{ icon("close") }}
+    </button>
+    <div class="modal__aside">
+      <img class="modal__photo" src="/src/assets/models/thumbs/IMG_4530.webp" width="1600" height="1067" alt="" loading="lazy" decoding="async" />
+      <div class="modal__aside-in">
+        <h2 class="modal__title" id="vacancy-modal-title">Отклик на вакансию</h2>
+        <p class="modal__model" data-vacancy-row>
+          Специальность: <strong data-vacancy-name></strong>
+        </p>
+        <p class="modal__text">Оставьте контакты, мы свяжемся с вами и расскажем об условиях.</p>
+      </div>
+    </div>
+    <form class="modal__form" action="#" method="post" novalidate data-request-form>
+      <input type="hidden" name="kind" value="vacancy" />
+      <input type="hidden" name="position" value="" />
+      <label class="field">
+        <span class="field__label">Имя <span aria-hidden="true">*</span></span>
+        <input class="field__control" type="text" name="name" autocomplete="name" required aria-describedby="vacancy-name-error" />
+        <span class="field__error" id="vacancy-name-error" hidden data-error="name">Укажите имя</span>
+      </label>
+      <label class="field">
+        <span class="field__label">Номер телефона <span aria-hidden="true">*</span></span>
+        <input class="field__control" type="tel" name="phone" inputmode="tel" autocomplete="tel" placeholder="+7 (___) ___-__-__" required aria-describedby="vacancy-phone-error" />
+        <span class="field__error" id="vacancy-phone-error" hidden data-error="phone">Укажите телефон, чтобы мы могли связаться</span>
+      </label>
+      <fieldset class="request__group">
+        <legend class="request__legend">Мессенджер <span aria-hidden="true">*</span></legend>
+        <div class="opts">
+          {% for messenger in ["Telegram", "WhatsApp", "Max"] %}
+            <label class="opt">
+              <input class="opt__input" type="radio" name="messenger" value="{{ messenger }}" required />
+              <span class="opt__label">{{ messenger }}</span>
+            </label>
+          {% endfor %}
+        </div>
+        <span class="field__error" hidden data-error="messenger">Выберите мессенджер для связи</span>
+      </fieldset>
+      <label class="field">
+        <span class="field__label">Возраст <span aria-hidden="true">*</span></span>
+        <input class="field__control" type="number" name="age" inputmode="numeric" min="16" max="80" required aria-describedby="vacancy-age-error" />
+        <span class="field__error" id="vacancy-age-error" hidden data-error="age">Укажите возраст числом, от 16 лет</span>
+      </label>
+      <label class="field">
+        <span class="field__label">Город проживания <span aria-hidden="true">*</span></span>
+        <input class="field__control" type="text" name="city" autocomplete="address-level2" required aria-describedby="vacancy-city-error" />
+        <span class="field__error" id="vacancy-city-error" hidden data-error="city">Укажите город</span>
+      </label>
+      <label class="check">
+        <input class="check__input" type="checkbox" name="consent" required />
+        <span class="check__box" aria-hidden="true">{{ icon("check") }}</span>
+        <span class="check__text">Согласен на <a href="/privacy.html" target="_blank" rel="noopener">обработку персональных данных</a></span>
+      </label>
+      <span class="field__error" hidden data-error="consent">Нужно согласие на обработку данных</span>
+      <button class="button button--accent" type="submit">Отправить отклик</button>
+      <p class="modal__done" hidden data-form-done role="status">Отклик отправлен. Мы свяжемся с вами в ближайшее рабочее время.</p>
+    </form>
+  </div>
+</dialog>
 {% endblock %}

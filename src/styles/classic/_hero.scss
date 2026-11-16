@@ -55,6 +55,11 @@
   }
 }
 
+.hero.is-scrolling .hero__clouds,
+.hero.is-offscreen .hero__clouds {
+  animation-play-state: paused;
+}
+
 @keyframes hero-clouds-drift {
   to {
     transform: translateX(-50vw);

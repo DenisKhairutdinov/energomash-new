@@ -53,8 +53,37 @@ const initForm = (form: HTMLFormElement): void => {
     setHidden(form.querySelector('[data-error="consent"]'), isConsentGiven)
     form.querySelector('[name="phone"]')?.setAttribute('aria-invalid', String(!isPhoneValid))
 
-    if (!isPhoneValid || !isConsentGiven) {
-      form.querySelector<HTMLElement>(isPhoneValid ? '[name="consent"]' : '[name="phone"]')?.focus()
+    // Остальные обязательные поля (окно отклика на вакансию): правила задают атрибуты required, min, max у самого поля
+    let firstInvalid: HTMLElement | null = null
+
+    for (const message of form.querySelectorAll<HTMLElement>('[data-error]')) {
+      const name = message.dataset['error'] ?? ''
+
+      if (name === 'phone' || name === 'consent') {
+        continue
+      }
+
+      const control = form.elements.namedItem(name)
+      const field = control instanceof RadioNodeList ? control[0] : control
+      const isValid = field instanceof HTMLInputElement ? field.checkValidity() : true
+
+      message.hidden = isValid
+
+      if (field instanceof HTMLElement) {
+        field.setAttribute('aria-invalid', String(!isValid))
+
+        if (!isValid) {
+          firstInvalid ??= field
+        }
+      }
+    }
+
+    if (!isPhoneValid || !isConsentGiven || firstInvalid) {
+      const target =
+        firstInvalid ??
+        form.querySelector<HTMLElement>(isPhoneValid ? '[name="consent"]' : '[name="phone"]')
+
+      target?.focus()
 
       return
     }
@@ -65,12 +94,65 @@ const initForm = (form: HTMLFormElement): void => {
   })
 }
 
+/** Окно отклика на вакансию («Вакансии»): кнопки `data-vacancy-open` подставляют специальность и открывают окно. */
+const initVacancyModal = (): void => {
+  const dialog = document.querySelector<HTMLDialogElement>('[data-vacancy-modal]')
+
+  if (!dialog) {
+    return
+  }
+
+  const positionField = dialog.querySelector<HTMLInputElement>('[name="position"]')
+  const positionName = dialog.querySelector('[data-vacancy-name]')
+
+  document.addEventListener('click', (event) => {
+    if (!(event.target instanceof Element)) {
+      return
+    }
+
+    const opener = event.target.closest<HTMLElement>('[data-vacancy-open]')
+
+    if (!opener) {
+      return
+    }
+
+    const position = opener.dataset['vacancyTitle'] ?? ''
+
+    if (positionField) {
+      positionField.value = position
+    }
+
+    if (positionName) {
+      positionName.textContent = position
+    }
+
+    setHidden(dialog.querySelector('[data-form-done]'), true)
+    getLenis()?.stop()
+    dialog.showModal()
+  })
+
+  dialog.addEventListener('close', () => {
+    getLenis()?.start()
+  })
+
+  dialog.addEventListener('click', (event) => {
+    const isClose =
+      event.target instanceof Element && event.target.closest('[data-modal-close]') !== null
+
+    if (isClose || event.target === dialog) {
+      dialog.close()
+    }
+  })
+}
+
 export const initModal = (): void => {
   const dialog = document.querySelector<HTMLDialogElement>('[data-modal]')
 
   for (const form of document.querySelectorAll<HTMLFormElement>('[data-request-form]')) {
     initForm(form)
   }
+
+  initVacancyModal()
 
   if (!dialog) {
     return

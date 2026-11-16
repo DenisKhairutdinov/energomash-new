@@ -9,15 +9,17 @@ export const initJump = (): void => {
     return
   }
 
-  const headings = document.querySelectorAll<HTMLElement>('.ip__sec h2[id]')
+  const headings = document.querySelectorAll<HTMLElement>('.ip__sec h2[id], .mf__process h2[id]')
 
   for (const heading of headings) {
     const link = document.createElement('a')
 
     link.href = `#${heading.id}`
-    link.textContent = heading.textContent.replaceAll(/\s+/g, ' ').trim()
+    link.textContent =
+      heading.dataset['jumpLabel'] ?? heading.textContent.replaceAll(/\s+/g, ' ').trim()
     nav.append(link)
   }
 
-  nav.hidden = headings.length === 0
+  // Один раздел на странице: плитка-переход не нужна
+  nav.hidden = headings.length < 2
 }

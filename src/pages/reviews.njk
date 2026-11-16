@@ -1,0 +1,49 @@
+{% extends "layout.njk" %}
+{% set pagePath = "/reviews.html" %}
+{% set pageTitle = "Отзывы о заводе «Энергомаш»" %}
+{% set pageDescription = "Отзывы покупателей о цистернах и автоцистернах завода «Энергомаш». Раздел наполняется: пока можно посмотреть отгрузки и написать нам." %}
+{% set currentPage = "about/reviews" %}
+{% set pageClass = "inner" %}
+{% block content %}
+{% from "ip.njk" import head, sec, cta, crumbs %}
+<article class="ip ip--reviews">
+  {{ crumbs([["О заводе", "/about.html"], ["Отзывы", "/reviews.html"]]) }}
+  {{ head("Отзывы", "Что говорят о технике «Энергомаш» те, кто её купил и эксплуатирует.", '<a href="/about.html">О заводе</a>', false, "", "dark") }}
+
+  {# Отзывы с Яндекса: виджет Яндекс Карт по orgId из src/data/reviews.json (пока пусто, показывается заглушка) #}
+  {% call sec("Отзывы на Яндексе", "reviews-yandex", "Рейтинг и свежие отзывы из Яндекс Карт.") %}
+    {% if reviews.yandex.orgId %}
+      <div class="ip__yandex-row">
+        <div class="ip__yandex">
+          <iframe class="ip__yandex-frame" src="https://yandex.ru/maps-reviews-widget/{{ reviews.yandex.orgId }}?comments" title="Отзывы об «Энергомаш» на Яндекс Картах" loading="lazy"></iframe>
+        </div>
+        {% if reviews.yandex.url %}
+          <aside class="ip__yandex-side">
+            <p class="ip__yandex-side-title">Мы на Яндекс Картах</p>
+            <p class="ip__yandex-side-text">Читайте отзывы покупателей и оставляйте свой: он появится в карточке завода.</p>
+            <a class="ip__yandex-side-link" href="{{ reviews.yandex.url }}" target="_blank" rel="noopener">Все отзывы на Яндексе</a>
+          </aside>
+        {% endif %}
+      </div>
+    {% else %}
+      <div class="ip__yandex ip__yandex--soon"><p class="ip__yandex-note">Здесь появятся отзывы с Яндекс Карт: рейтинг компании и свежие отзывы покупателей.</p></div>
+    {% endif %}
+  {% endcall %}
+
+  {# Отзывы клиентов: размещаем сами, данные в src/data/reviews.json #}
+  {% call sec("Отзывы клиентов", "reviews-clients", "Что говорят о технике те, кто её купил.") %}
+    <ul class="ip__reviews">
+      {% for item in reviews.items %}
+        <li class="ip__review{{ ' is-soon' if item.soon }}{{ ' has-photo' if item.photo }}">
+          {% if item.photo %}<img class="ip__review-photo" src="{{ item.photo }}" width="720" height="540" alt="Техника «Энергомаш»" loading="lazy" decoding="async" />{% endif %}
+          {% if item.example %}<span class="ip__review-tag">Пример</span>{% endif %}
+          <p class="ip__review-text">{% if item.soon %}Здесь будет отзыв клиента.{% else %}{{ item.text }}{% endif %}</p>
+          <p class="ip__review-author"><strong>{{ item.author }}</strong>{% if item.company %}<span class="ip__review-company">{{ item.company }}</span>{% endif %}{% if item.place or item.date %}<span class="ip__review-place">{% if item.place %}Поставка: {{ item.place }}{% endif %}{% if item.place and item.date %} · {% endif %}{{ item.date }}</span>{% endif %}</p>
+        </li>
+      {% endfor %}
+    </ul>
+  {% endcall %}
+
+  {{ cta() }}
+</article>
+{% endblock %}
