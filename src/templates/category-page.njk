@@ -1,16 +1,8 @@
 {% set categoryPhotos = {"benzovozy": "IMG_0356.webp", "neftevozy": "DSC03243.webp", "vodovozy": "DSC03243_0.webp", "vakuumnye-cisterny": "IMG_0234.webp", "avtotoplivozapravschiki": "IMG_0603.webp", "cisterny-dlya-pitevoy-vody": "IMG_0387.webp", "avtocisterny-dlya-sbora-nefti": "IMG_0602_0.webp", "kommunalnye-vakuumnye-mashiny": "IMG_0055.webp"} %}
 {# Страница раздела по типу техники. Данные: src/data/categories.json (category), счётчик моделей берётся из фильтров каталога. Шапка, описание, сценарии применения, на что смотреть при выборе, вопросы, статьи и призыв. #}
 {% from "ip.njk" import head, sec, cta, crumbs, faq %}
-{% set purposeCount = 0 %}
-{% for filter in catalog.filters %}
-  {% if filter.name == "purpose" %}
-    {% for option in filter.options %}
-      {% if option.value == category.purpose %}{% set purposeCount = option.count %}{% endif %}
-    {% endfor %}
-  {% endif %}
-{% endfor %}
 <article class="ip">
-  {{ crumbs([["Каталог", "/catalog.html"], [category.h1, "/" + category.slug + ".html"]]) }}
+  {{ crumbs([["Каталог", "/catalog-new.html"], [category.h1, "/" + category.slug + ".html"]]) }}
   <script type="application/ld+json">
     {
       "@context": "https://schema.org",
@@ -27,7 +19,7 @@
   {% call sec("О технике", "land-about", "Для чего она нужна и какие бывают модели.") %}
     <div class="prose">
       {% for paragraph in category.intro %}<p>{{ paragraph | safe }}</p>{% endfor %}
-      <p>В каталоге по этому назначению {{ purposeCount }} моделей. <a href="/catalog.html?type={{ category.type }}&amp;purpose={{ category.purpose }}">Открыть подборку в каталоге</a> или посмотреть <a href="/catalog.html?type={{ category.type }}&amp;purpose={{ category.purpose }}&amp;in-stock=1">технику в наличии</a>.</p>
+      <p>В каталоге по этому назначению {{ purposeCount }} моделей. <a href="/catalog-new.html?type={{ category.type }}&amp;purpose={{ category.purpose }}">Открыть подборку в каталоге</a> или посмотреть <a href="/catalog-new.html?type={{ category.type }}&amp;purpose={{ category.purpose }}&amp;in-stock=1">технику в наличии</a>.</p>
     </div>
   {% endcall %}
 

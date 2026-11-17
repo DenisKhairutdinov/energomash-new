@@ -13,6 +13,8 @@
     </button>
     <p class="new-catalog__filter-hint" data-new-filter-hint aria-hidden="true">Подберите модель<br />по параметрам</p>
     <form class="cfilter new-catalog__filters" id="new-catalog-filter" action="/catalog-new.html" aria-label="Фильтры каталога" data-new-filter data-lenis-prevent inert>
+      <input type="hidden" name="q" value="" />
+      <input type="hidden" name="in-stock" value="" />
       <fieldset class="cfilter__block new-catalog__types">
         <legend class="cfilter__label">Подкатегории</legend>
         <div class="cfilter__options new-product__config-options--switch" style="--switch-count: {{ catalog.types.length }}">
@@ -55,7 +57,7 @@
       {% for card in category.cards %}
         {% set modelName = category.modelPrefix + "-" + card.designation %}
         {% set modelHref = "/product-new.html?id=" + card.id %}
-        <li class="ccard" data-new-card data-type="{{ collection.type }}" data-purpose="{{ category.purpose }}" data-volume="{{ card.volume }}"{% if card.sections %} data-sections="{{ card.sections }}"{% endif %} id="{{ card.id }}"{% if collection.type == 'chassis' %} hidden{% endif %}>
+        <li class="ccard" data-new-card data-type="{{ collection.type }}" data-purpose="{{ category.purpose }}" data-volume="{{ card.volume }}" data-search-text="{{ catalogIndex.byId[card.id].aliases | escape }} {{ category.typeLabel | escape }} {{ catalogIndex.byId[card.id].model | escape }}" data-in-stock="{{ '1' if catalogIndex.byId[card.id].inStock else '0' }}"{% if card.sections %} data-sections="{{ card.sections }}"{% endif %} id="{{ card.id }}"{% if collection.type == 'chassis' %} hidden{% endif %}>
           <article class="ccard__inner" aria-labelledby="title-{{ card.id }}">
             <a class="ccard__media" href="{{ modelHref }}" tabindex="-1" aria-hidden="true">
               {% if card.photos.length %}<img class="ccard__image is-loaded" src="/src/assets/models/thumbs/{{ card.photos[0] }}" alt="{{ category.typeLabel }} {{ modelName }}" width="800" height="520" loading="lazy" decoding="async" />{% else %}<span class="drawing drawing--{% if collection.type == 'chassis' %}chassis{% else %}ppc{% endif %} ccard__drawing"></span><span class="ccard__soon">Фото скоро появится</span>{% endif %}

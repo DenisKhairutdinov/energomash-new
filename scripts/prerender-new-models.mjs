@@ -1,12 +1,11 @@
+import { initialName } from './catalog-model-name.mjs'
 // Одна готовая модель вместо HTML всех моделей и настройки скрытых конфигураторов.
 // В dev и для сохранённых ссылок продолжает работать product-new.html?id=.
 import { mkdirSync, readdirSync, readFileSync, writeFileSync } from 'node:fs'
 import { join } from 'node:path'
-import { semitrailerModel } from '../src/scripts/modules/semitrailer-model.ts'
-import { refuelerModel } from '../src/scripts/modules/refueler-model.ts'
-import { oilGatheringModel } from '../src/scripts/modules/oil-gathering-model.ts'
 
 const dist = process.argv[2] ?? 'dist'
+const { site } = JSON.parse(readFileSync('src/data/site.json', 'utf8'))
 const template = readFileSync(join(dist, 'product-new.html'), 'utf8')
 const articlePattern = /<article\b[^>]*\bdata-new-product="([^"]+)"[^>]*>[\s\S]*?<\/article>/g
 const articles = [...template.matchAll(articlePattern)]
@@ -31,44 +30,20 @@ const escape = (value) =>
     .replaceAll('<', '&lt;')
     .replaceAll('>', '&gt;')
     .replaceAll('"', '&quot;')
-const initialName = (card, category) => {
-  const selected = Object.fromEntries(
-    card.briefCharacteristics.items.map((item) => [
-      item.id,
-      String(item.id === 'ssuHeight' ? `${card.availableSsuMm[0]} мм` : item.values[0]),
-    ]),
-  )
-  const config = {
-    prefix: category.modelPrefix,
-    volume: String(card.volume),
-    sections: String(card.sections ?? ''),
-    openingRear: selected.openingRear ?? '',
-    hydraulicLift: selected.hydraulicLift ?? '',
-    uvtLocation: selected.uvtLocation ?? '',
-    suspension: selected.suspension ?? '',
-    axleCount: selected.axleCount ?? '',
-    axle: selected.axles ?? selected.axle ?? '',
-    ssuHeight: selected.ssuHeight ?? '',
-    shape: selected.crossSection ?? selected.shape ?? '',
-    insulated: selected.insulated ?? '',
-  }
-  return (
-    oilGatheringModel(config) ??
-    (['АЦН', 'АЦВ'].includes(config.prefix)
-      ? `${config.prefix}-${config.volume}${config.insulated === 'Пенополиуретан 100 мм' ? 'Т' : ''}`
-      : undefined) ??
-    refuelerModel(config) ??
-    semitrailerModel(config) ??
-    `${category.modelPrefix}-${card.designation}`
-  )
-}
+const jsonLd = (value) =>
+  `<script type="application/ld+json">${JSON.stringify(value).replaceAll('<', '\\u003c')}</script>`
 
 mkdirSync(join(dist, 'models'), { recursive: true })
 let totalBytes = 0
 for (const [article, id] of articles) {
   const entry = cards.get(id)
   if (!entry) throw new Error(`prerender-new-models: нет данных для ${id}`)
-  const name = escape(initialName(entry.card, entry.category))
+  const { card, category } = entry
+  const model = initialName(card, category)
+  const name = escape(model)
+  const url = `${site.url}/models/${encodeURIComponent(id)}.html`
+  const title = `${model} — ${site.name}`
+  const description = `${category.typeLabel} ${model}: ${card.volume} м³${card.sections ? `, секций: ${card.sections}` : ''}. Фото и характеристики. Запросите КП завода «${site.name}».`
   let selected = article
     .replace(/^(<article\b[^>]*?)\s+hidden(?=[\s>])/, '$1')
     .replace('data-new-product=', `data-new-product-id="${id}" data-new-product=`)
@@ -83,9 +58,60 @@ for (const [article, id] of articles) {
       (_, start, end) => `${start}${name}${end}`,
     )
   }
+  // URL фотографии берём из собранного HTML: Vite уже заменил исходный путь на хешированный.
+  const photo = /<img\b[^>]*\bdata-gallery-photo\b[^>]*\bsrc="([^"]+)"/.exec(selected)?.[1]
+  const image = new URL(photo ?? site.ogImage, site.url).href
+  const schema = [
+    {
+      '@context': 'https://schema.org',
+      '@type': 'Product',
+      name: model,
+      description,
+      category: category.typeLabel,
+      sku: id,
+      url,
+      ...(photo ? { image } : {}),
+      brand: { '@type': 'Brand', name: site.name },
+      manufacturer: { '@type': 'Organization', name: site.legalName, url: site.url },
+      additionalProperty: [
+        { '@type': 'PropertyValue', name: 'Объём', value: card.volume, unitText: 'м³' },
+        ...(card.sections
+          ? [{ '@type': 'PropertyValue', name: 'Количество секций', value: card.sections }]
+          : []),
+      ],
+    },
+    {
+      '@context': 'https://schema.org',
+      '@type': 'BreadcrumbList',
+      itemListElement: [
+        { '@type': 'ListItem', position: 1, name: 'Главная', item: `${site.url}/` },
+        { '@type': 'ListItem', position: 2, name: 'Каталог', item: `${site.url}/catalog-new.html` },
+        { '@type': 'ListItem', position: 3, name: model, item: url },
+      ],
+    },
+  ]
   const html = template
     .replace(articlePattern, (_, articleId) => (articleId === id ? selected : ''))
-    .replace(/<title>[\s\S]*?<\/title>/, () => `<title>${name} — Энергомаш</title>`)
+    .replace(/<meta name="robots"[^>]*>\s*/, '')
+    .replace(/<title>[\s\S]*?<\/title>/, () => `<title>${escape(title)}</title>`)
+    .replace(
+      /<meta name="description" content="[^"]*"\s*\/>/,
+      () =>
+        `<meta name="description" content="${escape(description)}" />\n    <link rel="canonical" href="${url}" />\n    <meta property="og:url" content="${url}" />`,
+    )
+    .replace(
+      /<meta property="og:title" content="[^"]*"\s*\/>/,
+      () => `<meta property="og:title" content="${escape(title)}" />`,
+    )
+    .replace(
+      /<meta property="og:description" content="[^"]*"\s*\/>/,
+      () => `<meta property="og:description" content="${escape(description)}" />`,
+    )
+    .replace(
+      /<meta property="og:image" content="[^"]*"\s*\/>/,
+      () => `<meta property="og:image" content="${escape(image)}" />`,
+    )
+    .replace('</head>', () => `${schema.map(jsonLd).join('\n    ')}\n  </head>`)
     .replace(/(<p\b[^>]*\bdata-new-product-missing)([^>]*>)/, '$1 hidden$2')
   writeFileSync(join(dist, 'models', `${id}.html`), html)
   totalBytes += Buffer.byteLength(html)

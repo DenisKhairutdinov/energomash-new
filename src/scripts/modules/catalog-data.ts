@@ -18,7 +18,11 @@ const fetchOnce = <Data>(path: string): Promise<Data> => {
       }
 
       return response.json()
-    })()
+    })().catch((error: unknown) => {
+      // Сбой сети не должен блокировать повторную попытку до перезагрузки страницы.
+      requests.delete(path)
+      throw error
+    })
     requests.set(path, request)
   }
 
@@ -37,15 +41,3 @@ export const modelUrl = (id: string): string =>
 /** Модели и позиции склада со всеми параметрами фильтра (около 0,8 МБ). */
 export const loadCatalog = (): Promise<{ items: unknown[] }> =>
   fetchOnce<{ items: unknown[] }>('data/catalog.json')
-
-// Фотографии техники: в данных только имена файлов, а адреса знает сборка (Vite кладёт файлы в dist с хешем).
-// Берутся лёгкие превью из папки thumbs: исходники по 4–5 тысяч пикселей браузер раскодировал бы целиком ради рамки в тысячу
-const PHOTO_DIR = '/src/assets/models/thumbs/'
-const photoUrls = import.meta.glob<string>('/src/assets/models/thumbs/*.webp', {
-  eager: true,
-  query: '?url',
-  import: 'default',
-})
-
-/** Адрес превью по имени файла из данных; undefined, если файла нет в сборке. */
-export const photoUrl = (name: string): string | undefined => photoUrls[`${PHOTO_DIR}${name}`]

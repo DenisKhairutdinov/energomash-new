@@ -4,8 +4,12 @@ import nunjucks from '@vituum/vite-plugin-nunjucks'
 import browserslist from 'browserslist'
 import { browserslistToTargets } from 'lightningcss'
 import { nbspPlugin } from './vite-plugins/nbsp'
+import { linkedAssets } from './vite-plugins/linked-assets'
+import { cpSync } from 'node:fs'
+import { resolve } from 'node:path'
 
 const targets = browserslistToTargets(browserslist())
+let outputDirectory = 'dist'
 
 export default defineConfig({
   plugins: [
@@ -25,17 +29,41 @@ export default defineConfig({
       },
     }),
     nbspPlugin(),
+    linkedAssets(),
+    {
+      name: 'current-catalog-public-files',
+      configResolved(config) {
+        outputDirectory = resolve(config.root, config.build.outDir)
+      },
+      writeBundle() {
+        cpSync('public', outputDirectory, {
+          recursive: true,
+          filter: (path) => resolve(path) !== resolve('public/data/catalog.json'),
+        })
+      },
+    },
   ],
   css: {
     transformer: 'lightningcss',
     lightningcss: { targets },
   },
   build: {
+    copyPublicDir: false,
+    rolldownOptions: {
+      input: [
+        './src/pages/**/*.njk',
+        '!./src/pages/catalog.njk',
+        '!./src/pages/product.njk',
+        './src/styles/main.scss',
+        './src/scripts/main.ts',
+      ],
+    },
     cssMinify: 'lightningcss',
     target: 'baseline-widely-available',
     sourcemap: true,
   },
   server: {
     open: true,
+    proxy: { '/api': 'http://127.0.0.1:8787' },
   },
 })

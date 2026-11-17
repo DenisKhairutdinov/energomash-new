@@ -1,4 +1,5 @@
 import { getLenis } from './smooth'
+import { submitRequest } from './request-api'
 
 interface ModalKind {
   title: string
@@ -30,7 +31,10 @@ const KINDS: Record<string, ModalKind> = {
 
 const PHONE_MIN_DIGITS = 10
 
-const hasPhone = (value: string): boolean => value.replaceAll(/\D/g, '').length >= PHONE_MIN_DIGITS
+const hasPhone = (value: string): boolean => {
+  const digits = value.replaceAll(/\D/g, '').length
+  return digits >= PHONE_MIN_DIGITS && digits <= 15
+}
 
 const setHidden = (element: Element | null, isHidden: boolean): void => {
   if (element instanceof HTMLElement) {
@@ -38,10 +42,32 @@ const setHidden = (element: Element | null, isHidden: boolean): void => {
   }
 }
 
-/** Проверка и отправка формы заявки. Отправки на сервер пока нет: показываем подтверждение. */
+/** Подтверждение показываем только после сохранения заявки сервером. */
 const initForm = (form: HTMLFormElement): void => {
-  form.addEventListener('submit', (event) => {
+  for (const [index, message] of [
+    ...form.querySelectorAll<HTMLElement>('[data-error]'),
+  ].entries()) {
+    message.id ||= `form-${String([...document.forms].indexOf(form))}-error-${String(index)}`
+    for (const field of form.querySelectorAll<HTMLInputElement>('input')) {
+      if (field.name !== message.dataset['error']) continue
+      const descriptions = new Set(
+        (field.getAttribute('aria-describedby') ?? '').split(' ').filter(Boolean),
+      )
+      descriptions.add(message.id)
+      field.setAttribute('aria-describedby', [...descriptions].join(' '))
+    }
+  }
+  let sending = false
+  const status = document.createElement('p')
+  status.className = 'field__error'
+  status.setAttribute('role', 'alert')
+  status.hidden = true
+  form.append(status)
+  form.addEventListener('submit', async (event) => {
     event.preventDefault()
+    if (sending) return
+    status.hidden = true
+    setHidden(form.querySelector('[data-form-done]'), true)
 
     const data = new FormData(form)
     const phoneValue = data.get('phone')
@@ -52,6 +78,7 @@ const initForm = (form: HTMLFormElement): void => {
     setHidden(form.querySelector('[data-error="phone"]'), isPhoneValid)
     setHidden(form.querySelector('[data-error="consent"]'), isConsentGiven)
     form.querySelector('[name="phone"]')?.setAttribute('aria-invalid', String(!isPhoneValid))
+    form.querySelector('[name="consent"]')?.setAttribute('aria-invalid', String(!isConsentGiven))
 
     // Остальные обязательные поля (окно отклика на вакансию): правила задают атрибуты required, min, max у самого поля
     let firstInvalid: HTMLElement | null = null
@@ -88,9 +115,37 @@ const initForm = (form: HTMLFormElement): void => {
       return
     }
 
-    // TODO: подключить отправку заявки, когда появится бэкенд
-    setHidden(form.querySelector('[data-form-done]'), false)
-    form.reset()
+    sending = true
+    form.setAttribute('aria-busy', 'true')
+    const buttons = [...form.querySelectorAll<HTMLButtonElement>('button[type="submit"]')]
+    for (const button of buttons) button.disabled = true
+    try {
+      data.set('page', location.pathname)
+      const id = await submitRequest(data)
+      const done = form.querySelector<HTMLElement>('[data-form-done]')
+      if (done) {
+        done.textContent = `Заявка принята. Номер: ${id}.`
+        done.hidden = false
+      }
+      // Скрытые поля модели и комплектации нужны и при повторной заявке.
+      const context = [...form.querySelectorAll<HTMLInputElement>('input[type="hidden"]')].map(
+        (input) => [input, input.value] as const,
+      )
+      form.reset()
+      for (const [input, value] of context) input.value = value
+      for (const field of form.querySelectorAll('[aria-invalid]'))
+        field.removeAttribute('aria-invalid')
+    } catch (error) {
+      status.textContent =
+        error instanceof Error && !['TimeoutError', 'TypeError'].includes(error.name)
+          ? error.message
+          : 'Не удалось связаться с сервером. Данные сохранены в форме. Повторите отправку или позвоните нам.'
+      status.hidden = false
+    } finally {
+      sending = false
+      form.removeAttribute('aria-busy')
+      for (const button of buttons) button.disabled = false
+    }
   })
 }
 

@@ -6,11 +6,14 @@ set -e
 export MSYS_NO_PATHCONV=1
 export MSYS2_ARG_CONV_EXCL='*'
 BASE=/energomash-new/
-npm run sitemap
 npm run typecheck
+npm run product:documents
+npm run sitemap
 npx vite build --base=$BASE
 npm run prerender
 node scripts/prefix-base.mjs $BASE dist
+npm run seo:check -- $BASE
+npm run links:check -- $BASE
 touch dist/.nojekyll
 REV=$(git rev-parse --short HEAD)
 TMP=$(mktemp -d)

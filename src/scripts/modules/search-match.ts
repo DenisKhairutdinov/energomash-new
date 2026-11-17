@@ -4,6 +4,8 @@
 export interface Searchable {
   model: string
   code: string | null
+  aliases?: string
+  typeLabel?: string
 }
 
 export const normalizeSearch = (value: string): string =>
@@ -27,7 +29,9 @@ const haystackOf = (item: Searchable): string => {
   let haystack = haystacks.get(item)
 
   if (haystack === undefined) {
-    haystack = normalizeSearch(`${item.model} ${item.code ?? ''}`)
+    haystack = normalizeSearch(
+      `${item.model} ${item.code ?? ''} ${item.aliases ?? ''} ${item.typeLabel ?? ''}`,
+    )
     haystacks.set(item, haystack)
   }
 

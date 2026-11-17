@@ -1,0 +1,9 @@
+old_path,new_path,http_status,activation
+/about,/about.html,301,review_before_production
+/contacts,/contacts.html,301,review_before_production
+/rekvizity,/company-details.html,301,review_before_production
+/leasing,/leasing.html,301,review_before_production
+/garantiyaiservis,/services.html,301,review_before_production
+/dostavkaioplata,/delivery.html,301,review_before_production
+/vakansii,/job.html,301,review_before_production
+/privacy-policy,/privacy.html,301,review_before_production

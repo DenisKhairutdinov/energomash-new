@@ -1,5 +1,13 @@
 {# Блог (страница списка): шапка с фото, фильтр по рубрикам (modules/blog.ts, адрес blog.html?rubric=…), сетка статей в стык, первая крупная. Данные: src/data/blog.json. #}
 {% from "plural.njk" import plural %}
+{% set articleCount = 0 %}
+{% set videoCount = 0 %}
+{% set photoCount = 0 %}
+{% for post in blog.posts %}
+  {% if post.type == "video" %}{% set videoCount = videoCount + 1 %}
+  {% elif post.type == "photo" %}{% set photoCount = photoCount + 1 %}
+  {% else %}{% set articleCount = articleCount + 1 %}{% endif %}
+{% endfor %}
 <div class="ip bl" data-blog>
   <script type="application/ld+json">
     {
@@ -30,13 +38,13 @@
     <div class="bl__row">
       <span class="bl__label" id="bl-types-label">Показать</span>
       <div class="bl__types" role="group" aria-labelledby="bl-types-label">
-        <button class="bl__chip bl__chip--type is-active" type="button" data-type="all">Всё<span class="bl__chip-n"></span></button>
-        <button class="bl__chip bl__chip--type" type="button" data-type="article">Статьи<span class="bl__chip-n"></span></button>
-        <button class="bl__chip bl__chip--type" type="button" data-type="video">Видео<span class="bl__chip-n"></span></button>
-        <button class="bl__chip bl__chip--type" type="button" data-type="photo">Фото<span class="bl__chip-n"></span></button>
+        <button class="bl__chip bl__chip--type is-active" type="button" data-type="all">Всё<span class="bl__chip-n">{{ blog.posts | length }}</span></button>
+        <button class="bl__chip bl__chip--type" type="button" data-type="article">Статьи<span class="bl__chip-n">{{ articleCount }}</span></button>
+        <button class="bl__chip bl__chip--type" type="button" data-type="video">Видео<span class="bl__chip-n">{{ videoCount }}</span></button>
+        <button class="bl__chip bl__chip--type" type="button" data-type="photo">Фото<span class="bl__chip-n">{{ photoCount }}</span></button>
       </div>
       <div class="bl__tools">
-        <p class="bl__status" role="status" aria-live="polite"><span data-blog-count></span><button class="bl__reset" type="button" hidden data-blog-reset>Сбросить</button></p>
+        <p class="bl__status" role="status" aria-live="polite"><span data-blog-count>{{ blog.posts | length }} {{ plural(blog.posts | length, "материал", "материала", "материалов") }}</span><button class="bl__reset" type="button" hidden data-blog-reset>Сбросить</button></p>
         <div class="bl__sort" role="group" aria-label="Порядок" data-sort-group data-sort-value="new">
           <button class="bl__sort-btn is-active" type="button" data-sort="new" title="Сначала новые"><span aria-hidden="true">↓</span> Новые</button>
           <button class="bl__sort-btn" type="button" data-sort="old" title="Сначала старые"><span aria-hidden="true">↑</span> Старые</button>

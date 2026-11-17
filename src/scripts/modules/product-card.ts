@@ -1,4 +1,5 @@
-import { modelUrl, photoUrl } from './catalog-data'
+import { modelUrl } from './catalog-data'
+import { photoUrl } from './catalog-photos'
 
 const STOCK_IN = 'in'
 const STOCK_BADGE = 'В наличии'

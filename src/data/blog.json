@@ -50,6 +50,7 @@
         "excerpt": "Из чего состоит расчёт, пример с цифрами и параметры, которые сильнее всего меняют срок окупаемости.",
         "datetime": "2026-10-17",
         "cover": "blog-tanker-payback.png",
+      "coverPath": "/src/assets/models/thumbs/blog-tanker-payback.png",
         "related": [
           "lizing-cisterny-dokumenty-i-raschet",
           "iz-chego-skladyvaetsya-cena-cisterny",
@@ -934,6 +935,7 @@
         "excerpt": "Из чего состоит расчёт, пример с цифрами и параметры, которые сильнее всего меняют срок окупаемости.",
         "datetime": "2026-10-17",
         "cover": "blog-tanker-payback.png",
+      "coverPath": "/src/assets/models/thumbs/blog-tanker-payback.png",
         "related": [
           "lizing-cisterny-dokumenty-i-raschet",
           "iz-chego-skladyvaetsya-cena-cisterny",

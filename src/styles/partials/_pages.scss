@@ -1981,6 +1981,8 @@
   }
 
   .bl__chip-n {
+    display: inline-block;
+    inline-size: 2ch;
     margin-inline-start: 0.45rem;
     font-size: var(--fs-xs);
     opacity: 0.6;
@@ -2053,7 +2055,9 @@
 
   // Список мягко гаснет на время смены фильтра или порядка
   .bl__list {
-    transition: opacity 0.15s var(--ease-out), transform 0.15s var(--ease-out);
+    transition:
+      opacity 0.15s var(--ease-out),
+      transform 0.15s var(--ease-out);
   }
 
   .bl__list.is-swapping {
@@ -2092,6 +2096,15 @@
     }
 
     .bl__status {
+      justify-content: flex-start;
+    }
+
+    .bl__types,
+    .bl__tools {
+      flex-wrap: wrap;
+    }
+
+    .bl__tools {
       justify-content: flex-start;
     }
   }
@@ -2406,7 +2419,9 @@
     color: var(--c-black);
     text-decoration: none;
     background: var(--c-light);
-    transition: background-color 0.3s var(--ease-out), color 0.3s var(--ease-out);
+    transition:
+      background-color 0.3s var(--ease-out),
+      color 0.3s var(--ease-out);
   }
 
   .blx__all-card:hover,
@@ -2553,7 +2568,6 @@
     background: var(--blueprint-rule);
   }
 
-
   .blx--blueprints .blx__videos .bl__image {
     transform: none;
   }
@@ -2605,7 +2619,8 @@
     content: '';
     background:
       var(--sheet-stroke) left 0 top var(--sheet-top) / 100% 1px no-repeat,
-      var(--sheet-stroke) right 0 top var(--sheet-top) / 1px calc(var(--sheet-bottom) - var(--sheet-top)) no-repeat,
+      var(--sheet-stroke) right 0 top var(--sheet-top) / 1px
+        calc(var(--sheet-bottom) - var(--sheet-top)) no-repeat,
       var(--sheet-stroke) left 0 top var(--sheet-bottom) / 100% 1px no-repeat;
   }
 
@@ -2824,11 +2839,11 @@
     margin-block-start: 1rem;
     font-size: var(--fs-s);
     line-height: 1.55;
-    color: var(--c-gray);
+    color: var(--paper-65);
   }
 
   .ct__note a {
-    color: var(--c-white);
+    color: var(--accent-text);
   }
 
   .ct__map {

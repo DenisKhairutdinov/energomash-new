@@ -9,7 +9,7 @@
       {% for item in home.stock %}
         <article class="stock__panel{{ ' stock__panel--ppctv' if 'ППЦТВ-' in item.model }}{{ ' is-active' if loop.first }}" data-stock-panel>
           <img class="stock__image" src="/src/assets/models/{{ item.photo }}" width="2400" height="1600" alt="{{ item.type }} {{ item.model }}" loading="lazy" decoding="async" />
-          <a class="stock__trigger" data-stock-trigger href="/product.html?id={{ item.id }}" aria-label="{{ item.type }}, {{ item.model }} — открыть модель">
+          <a class="stock__trigger" data-stock-trigger href="{% if catalogIndex.legacyMap[item.id] %}/product-new.html?id={{ catalogIndex.legacyMap[item.id] }}{% else %}/catalog-new.html{% endif %}" aria-label="{{ item.type }}, {{ item.model }} — открыть модель">
             <span class="stock__number">0{{ loop.index }}</span>
             <span class="stock__spine">{{ item.model }}</span>
             <span class="stock__expand" aria-hidden="true">+</span>

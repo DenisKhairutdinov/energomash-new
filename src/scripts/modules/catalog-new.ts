@@ -1,6 +1,7 @@
-﻿import { semitrailerModel } from './semitrailer-model'
+import { semitrailerModel } from './semitrailer-model'
 
 import { refuelerModel } from './refueler-model'
+import { isSearchMatch, parseQuery } from './search-match'
 import { oilGatheringModel } from './oil-gathering-model'
 
 export const initNewCatalog = (): void => {
@@ -8,6 +9,9 @@ export const initNewCatalog = (): void => {
   const form = root?.querySelector<HTMLFormElement>('[data-new-filter]')
   if (!root || !form) return
   const cards = [...root.querySelectorAll<HTMLElement>('[data-new-card]')]
+  const searchItems = new Map(
+    cards.map((card) => [card, { model: card.dataset['searchText'] ?? '', code: null }]),
+  )
   // Размер скрываемых деталей меняется только при загрузке и изменении ширины.
   // При наведении двигаем готовый слой, не анимируем раскладку карточки.
   const detailsObserver = new ResizeObserver((entries) => {
@@ -125,8 +129,12 @@ export const initNewCatalog = (): void => {
     const from = field('volume-from')?.value ?? '',
       to = field('volume-to')?.value ?? ''
     const volume = Number(card.dataset['volume'])
+    const tokens = parseQuery(field('q')?.value ?? '')
+    const searching = tokens.length > 0
     return (
-      card.dataset['type'] === type() &&
+      (searching || card.dataset['type'] === type()) &&
+      (!tokens.length || isSearchMatch(searchItems.get(card)!, tokens)) &&
+      (field('in-stock')?.value !== '1' || card.dataset['inStock'] === '1') &&
       (!purposes.length || purposes.includes(card.dataset['purpose'] ?? '')) &&
       (ignoreSections || !sections.length || sections.includes(card.dataset['sections'] ?? '')) &&
       (!from || volume >= Number(from)) &&
@@ -186,13 +194,24 @@ export const initNewCatalog = (): void => {
         !inputs.some((input) =>
           input.name === 'purpose' || input.type === 'checkbox'
             ? input.checked
-            : input.type === 'text' && !!input.value,
+            : ['text', 'search', 'hidden'].includes(input.type) && !!input.value,
         )
     if (saveUrl) {
       const url = new URL(location.href)
-      for (const name of ['type', 'purpose', 'sections', 'volume-from', 'volume-to', 'volume'])
+      for (const name of [
+        'type',
+        'purpose',
+        'sections',
+        'volume-from',
+        'volume-to',
+        'volume',
+        'q',
+        'in-stock',
+      ])
         url.searchParams.delete(name)
       if (type() !== 'semitrailer') url.searchParams.set('type', type())
+      if (field('q')?.value.trim()) url.searchParams.set('q', field('q')!.value.trim())
+      if (field('in-stock')?.value === '1') url.searchParams.set('in-stock', '1')
       for (const name of ['purpose', 'sections'])
         if (values(name).length) url.searchParams.set(name, values(name).join(','))
       for (const name of ['volume-from', 'volume-to']) {
@@ -208,10 +227,14 @@ export const initNewCatalog = (): void => {
   form.addEventListener('input', (event) => {
     if (event.target instanceof HTMLInputElement && event.target.type === 'text') {
       event.target.value = event.target.value.replace(/\D/g, '').slice(0, 3)
-      render()
     }
+    render()
   })
-  form.addEventListener('change', () => {
+  form.addEventListener('change', (event) => {
+    if (event.target instanceof HTMLInputElement && event.target.name === 'type') {
+      const query = field('q')
+      if (query) query.value = ''
+    }
     const [minVolume, maxVolume] = volumeLimits()
     for (const input of inputs.filter((input) => input.type === 'text'))
       if (input.value)
@@ -226,7 +249,7 @@ export const initNewCatalog = (): void => {
     event.preventDefault()
     for (const input of inputs) {
       input.checked = input.defaultChecked
-      if (input.type === 'text') input.value = ''
+      if (['text', 'search', 'hidden'].includes(input.type)) input.value = ''
       input.disabled = false
     }
     render()
@@ -239,6 +262,8 @@ export const initNewCatalog = (): void => {
           input.value === (params.get('type') === 'chassis' ? 'chassis' : 'semitrailer')
       else if (input.name === 'purpose')
         input.checked = input.value === params.get('purpose')?.split(',')[0]
+      else if (input.name === 'q') input.value = params.get('q') ?? ''
+      else if (input.name === 'in-stock') input.value = params.get('in-stock') === '1' ? '1' : ''
       else if (input.type === 'checkbox')
         input.checked = (params.get(input.name)?.split(',') ?? []).includes(input.value)
       else

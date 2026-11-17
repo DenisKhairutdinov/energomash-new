@@ -1,4 +1,4 @@
-import { loadCatalog, modelUrl } from './catalog-data'
+import { loadCurrentCatalog, currentModelUrl } from './current-catalog'
 import { isSearchMatch, parseQuery, searchRank, type Searchable } from './search-match'
 
 const FORM_SELECTOR = '[data-search]'
@@ -15,7 +15,7 @@ interface SearchItem extends Searchable {
 }
 
 // Модели и позиции склада: файл один на страницу (catalog-data.ts), повторно не грузится
-const load = async (): Promise<SearchItem[]> => (await loadCatalog()).items as SearchItem[]
+const load = async (): Promise<SearchItem[]> => (await loadCurrentCatalog()).items
 
 const createNode = <Tag extends keyof HTMLElementTagNameMap>(
   tag: Tag,
@@ -80,7 +80,7 @@ export const initSearch = (): void => {
         const link = createNode('a', 'search__item')
         const row = createNode('span', 'search__row')
 
-        link.href = modelUrl(item.id)
+        link.href = currentModelUrl(item.id)
         link.id = `search-result-${String(index)}`
         link.setAttribute('role', 'option')
         row.append(createNode('span', 'search__name', item.model))
@@ -120,7 +120,20 @@ export const initSearch = (): void => {
       return
     }
 
-    const items = await load()
+    let items: SearchItem[]
+    try {
+      items = await load()
+    } catch {
+      if (input.value.trim() !== query) return
+      results.replaceChildren(
+        createNode('p', 'search__empty', 'Не удалось загрузить каталог. Повторите поиск.'),
+      )
+      results.hidden = false
+      input.setAttribute('aria-expanded', 'true')
+      links = []
+      setActive(-1)
+      return
+    }
 
     // Пока грузились данные, человек мог продолжить вводить: показываем только актуальный запрос
     if (input.value.trim() !== query) {
@@ -145,7 +158,7 @@ export const initSearch = (): void => {
 
   // Данные подгружаются заранее, как только человек встал в поле: к первой букве они уже готовы
   input.addEventListener('focus', () => {
-    void load()
+    void load().catch(() => undefined)
 
     if (input.value.trim() !== '' && results.hidden) {
       void search()

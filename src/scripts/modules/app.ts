@@ -1,29 +1,19 @@
 import { ScrollTrigger } from 'gsap/ScrollTrigger'
 
-import { initBlog } from './blog'
-import { initCatalog } from './catalog'
-import { initNewCatalog, initNewProduct } from './catalog-new'
-import { initNewCatalogReveal } from './catalog-new-reveal'
 import { initCinema } from './cinema'
-import { initContactsMap } from './contacts-map'
-import { initGeography } from './geography'
 import { initGridOverlay } from './grid-overlay'
 import { initHeader } from './header'
 import { initHero } from './hero'
 import { initIntro } from './intro'
-import { initLeasing } from './leasing'
 import { initModal } from './modal'
 import { initPerformance } from './perf'
-import { preloadDuringIntro } from './preload'
 import { initPicker } from './picker'
 import { initJump } from './jump'
-import { initProduct } from './product'
 import { initRequestTone } from './request-tone'
 import { initReveal } from './reveal'
 import { initSearch } from './search'
 import { initSlider } from './slider'
 import { initText } from './text'
-import { initVariants } from './variants'
 import { initTheme } from './theme'
 import { initWow } from './wow'
 
@@ -35,21 +25,36 @@ export const startApp = (): Promise<void> => {
   initTheme()
   initModal()
   initPicker()
-  initCatalog()
-  initNewCatalog()
-  initNewCatalogReveal()
-  initNewProduct()
-  initBlog()
-  void initProduct()
+  // Каталог и конфигураторы нужны только на соответствующих страницах.
+  if (document.querySelector('[data-new-catalog], [data-new-product]')) {
+    void import('./catalog-new').then(({ initNewCatalog, initNewProduct }) => {
+      initNewCatalog()
+      initNewProduct()
+    })
+  }
+  if (document.querySelector('[data-new-catalog]')) {
+    void import('./catalog-new-reveal').then(({ initNewCatalogReveal }) => initNewCatalogReveal())
+  }
+  if (document.querySelector('[data-blog]')) {
+    void import('./blog').then(({ initBlog }) => initBlog())
+  }
   initSearch()
   initSlider()
-  initLeasing()
-  initGeography()
+  if (document.querySelector('[data-leasing]')) {
+    void import('./leasing').then(({ initLeasing }) => initLeasing())
+  }
+  if (document.querySelector('[data-geography]')) {
+    void import('./geography').then(({ initGeography }) => initGeography())
+  }
 
   initJump()
   initRequestTone()
-  initContactsMap()
-  initVariants()
+  if (document.querySelector('[data-contacts-map]')) {
+    void import('./contacts-map').then(({ initContactsMap }) => initContactsMap())
+  }
+  if (document.querySelector('[data-vsec]')) {
+    void import('./variants').then(({ initVariants }) => initVariants())
+  }
   initText()
   initReveal()
   initWow()
@@ -58,8 +63,6 @@ export const startApp = (): Promise<void> => {
 
   initHero(introDone)
   initCinema()
-  // Пока играет интро, сайт догружается
-  preloadDuringIntro()
 
   // Фото меняют высоту секций после загрузки: пересчитываем позиции триггеров
   window.addEventListener('load', () => {

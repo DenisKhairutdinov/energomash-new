@@ -3,6 +3,8 @@
  * Заявка собирается пошагово; отправка в почту и Max подключается на втором этапе (нужен сервер).
  */
 
+import { submitRequest } from './request-api'
+
 type Part = string | { href: string; text: string }
 type Reply = Part[]
 type Step = 'name' | 'phone' | 'topic' | 'consent' | 'confirm'
@@ -58,7 +60,7 @@ export function mountAssistantChat(root: HTMLElement, base: string): void {
     return ['Оформим заявку. Как вас зовут?']
   }
 
-  const answerRequest = (text: string): Reply => {
+  const answerRequest = async (text: string): Promise<Reply> => {
     if (has(text.toLowerCase(), 'отмена', 'отменить', 'стоп')) {
       step = null
       return ['Хорошо, заявку отменил. Спрашивайте о технике и сайте.']
@@ -82,7 +84,9 @@ export function mountAssistantChat(root: HTMLElement, base: string): void {
         draft.topic = text.slice(0, 400)
         step = 'consent'
         return [
-          'Для связи нужно согласие на обработку персональных данных (имя и телефон). Даёте согласие? Ответьте «да» или «нет».',
+          'Ознакомьтесь с ',
+          link('privacy.html', 'политикой обработки персональных данных'),
+          '. Даёте согласие на обработку имени и телефона для связи? Ответьте «да» или «нет».',
         ]
       case 'consent':
         if (isYes(text)) {
@@ -98,9 +102,23 @@ export function mountAssistantChat(root: HTMLElement, base: string): void {
       case 'confirm':
         step = null
         if (isYes(text)) {
-          return [
-            `Отправка заявок на сайте пока не подключена, поэтому ваша заявка не ушла. Чтобы не потерять время, позвоните ${PHONE} или напишите на ${EMAIL}: назовите запрос «${draft.topic}».`,
-          ]
+          const data = new FormData()
+          for (const [key, value] of Object.entries({
+            kind: 'assistant',
+            name: draft.name,
+            phone: draft.phone,
+            comment: draft.topic,
+            consent: 'on',
+            page: location.pathname,
+          }))
+            data.set(key, value)
+          try {
+            const id = await submitRequest(data)
+            return [`Заявка принята. Номер: ${id}.`]
+          } catch {
+            step = 'confirm'
+            return [`Заявка не отправлена. Напишите «да», чтобы повторить, или позвоните ${PHONE}.`]
+          }
         }
         return ['Заявку не отправляю. Если захотите, начнём заново.']
       default:
@@ -169,19 +187,19 @@ export function mountAssistantChat(root: HTMLElement, base: string): void {
     if (has(text, 'дилер'))
       return ['Для дилеров есть страница ', link('dealers.html', 'Дилерам'), '.']
     if (has(text, 'о заводе', 'о компании', 'производств'))
-      return [link('about.html', 'О заводе'), ' и ', link('production.html', 'Производство'), '.']
+      return [link('about.html', 'О заводе'), ' и ', link('manufacture.html', 'Производство'), '.']
     if (has(text, 'блог', 'стат')) return ['Полезные статьи в ', link('blog.html', 'блоге'), '.']
     if (has(text, 'цена', 'цены', 'стоим', 'сколько стоит', 'прайс')) {
       return [
         'Точную цену называет менеджер: она зависит от модели и комплектации. Могу принять заявку на расчёт или подобрать модель в ',
-        link('catalog.html', 'каталоге'),
+        link('catalog-new.html', 'каталоге'),
         '.',
       ]
     }
     if (has(text, 'налич', 'склад')) {
       return [
-        'Сейчас в наличии 162 единицы из 892 моделей каталога. Посмотреть: ',
-        link('catalog.html', 'каталог'),
+        'Наличие и сроки отгрузки уточнит менеджер. Выберите модель: ',
+        link('catalog-new.html', 'каталог'),
         '.',
       ]
     }
@@ -216,33 +234,33 @@ export function mountAssistantChat(root: HTMLElement, base: string): void {
       if (has(text, ...words))
         return [
           `Подходящий раздел: ${title}. `,
-          link(`catalog.html?${query}`, 'Открыть в каталоге'),
+          link(`catalog-new.html?${query}`, 'Открыть в каталоге'),
         ]
     }
 
     const model = /[a-zа-я]{2,}-?\d{1,3}[a-zа-я0-9-]*/i.exec(raw)
     if (has(text, 'полуприцеп'))
       return [
-        'Полуприцепов-цистерн в каталоге 631 модель. ',
-        link('catalog.html?type=semitrailer', 'Смотреть полуприцепы'),
+        'Полуприцепы-цистерны собраны в отдельном разделе. ',
+        link('catalog-new.html?type=semitrailer', 'Смотреть полуприцепы'),
         '. Для чего нужна цистерна (светлые или тёмные нефтепродукты, вода, вакуум)?',
       ]
     if (has(text, 'автоцистерн'))
       return [
-        'Автоцистерн в каталоге 261 модель. ',
-        link('catalog.html?type=chassis', 'Смотреть автоцистерны'),
+        'Автоцистерны собраны в отдельном разделе. ',
+        link('catalog-new.html?type=chassis', 'Смотреть автоцистерны'),
         '. Для чего нужна цистерна?',
       ]
     if (has(text, 'каталог', 'модел', 'техник', 'подобр'))
       return [
-        'В каталоге 892 модели, 162 из них в наличии. ',
-        link('catalog.html', 'Открыть каталог'),
+        'Подберём технику по назначению и параметрам. ',
+        link('catalog-new.html', 'Открыть каталог'),
         '. Подскажите назначение (нефтепродукты, вода, вакуум) и объём, помогу выбрать раздел.',
       ]
     if (model)
       return [
         `Поищу «${model[0]}» в каталоге: `,
-        link(`catalog.html?q=${encodeURIComponent(model[0])}`, 'открыть результаты'),
+        link(`catalog-new.html?q=${encodeURIComponent(model[0])}`, 'открыть результаты'),
       ]
 
     return [
@@ -250,14 +268,26 @@ export function mountAssistantChat(root: HTMLElement, base: string): void {
     ]
   }
 
-  const send = (raw: string): void => {
+  let sending = false
+  const send = async (raw: string): Promise<void> => {
     const text = raw.trim()
-    if (!text) return
+    if (!text || sending) return
+    sending = true
     add('user', [text])
-    const reply = step ? answerRequest(text) : answer(text)
-    window.setTimeout(() => {
+    const controls = [
+      ...root.querySelectorAll<HTMLInputElement | HTMLButtonElement>(
+        'input, button[type="submit"], [data-q]',
+      ),
+    ]
+    for (const control of controls) control.disabled = true
+    try {
+      const reply = step ? await answerRequest(text) : answer(text)
       add('bot', reply)
-    }, 250)
+    } finally {
+      sending = false
+      for (const control of controls) control.disabled = false
+      input.focus()
+    }
   }
 
   add('bot', [

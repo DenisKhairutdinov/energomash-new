@@ -1,4 +1,5 @@
-import { loadCatalog, modelUrl, photoUrl } from './catalog-data'
+import { loadCatalog, modelUrl } from './catalog-data'
+import { photoUrl } from './catalog-photos'
 
 const STOCK_IN = 'in'
 const RELATED_COUNT = 4

@@ -1,4 +1,5 @@
-import { loadCatalog, photoUrl } from './catalog-data'
+import { loadCatalog } from './catalog-data'
+import { photoUrl } from './catalog-photos'
 import { createProductCard, type CardItem } from './product-card'
 import { isSearchMatch, parseQuery } from './search-match'
 import { enhanceSelect } from './select'

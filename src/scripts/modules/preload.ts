@@ -1,8 +1,4 @@
-/**
- * Пока идёт интро, сайт догружается: ленивые картинки главной запрашиваются и декодируются сразу,
- * а не при прокрутке (нет «вспышек» и подтормаживания при первом проезде по странице).
- * Тяжёлую работу (разбор файлов, WebGL) делаем в простое браузера, чтобы не мешать анимации интро.
- */
+/** Тяжёлую работу запускаем в простое браузера. */
 const whenIdle = (task: () => void): void => {
   // requestIdleCallback есть не во всех браузерах (старый Safari): тогда запускаем с небольшой задержкой
   if (typeof window.requestIdleCallback === 'function') {
@@ -17,20 +13,25 @@ const whenIdle = (task: () => void): void => {
   }
 }
 
-export function preloadDuringIntro(): void {
-  const images = Array.from(document.querySelectorAll<HTMLImageElement>('img[loading="lazy"]'))
+/** Загружаем блок заранее перед появлением в области просмотра, один раз. */
+export function runWhenNear(selector: string, task: () => void): void {
+  const root = document.querySelector(selector)
+  if (!root) return
 
-  for (const image of images) {
-    // Снимаем ленивую загрузку: браузер запрашивает файл сейчас, пока играет интро
-    image.loading = 'eager'
+  if (typeof IntersectionObserver === 'undefined') {
+    whenIdle(task)
+    return
   }
 
-  whenIdle(() => {
-    for (const image of images) {
-      // Декодирование вне основного потока, чтобы первый показ не тормозил
-      void image.decode().catch(() => undefined)
-    }
-  })
+  const observer = new IntersectionObserver(
+    (entries) => {
+      if (!entries.some((entry) => entry.isIntersecting)) return
+      observer.disconnect()
+      task()
+    },
+    { rootMargin: '600px' },
+  )
+  observer.observe(root)
 }
 
 /** Запустить `task`, когда браузер свободен (используется для прогрева тяжёлых модулей). */

@@ -4,17 +4,7 @@ import { mountAssistantModel } from './assistant-model'
 import { mountAssistantChat } from './assistant-chat'
 import Lenis from 'lenis'
 import { gsap } from 'gsap'
-import { runWhenIdle } from './preload'
 import { getLenis } from './smooth'
-
-/** Прогрев во время интро: файл модели и код three качаются заранее, сама сцена строится после интро. */
-export function warmAssistant(): void {
-  runWhenIdle(() => {
-    void fetch(modelUrl).catch(() => undefined)
-    void import('three')
-    void import('three/examples/jsm/loaders/GLTFLoader.js')
-  })
-}
 
 /** Помощник завода: 3D-образ и чат по данным сайта; сообщения на сервер не отправляются. */
 export function initAssistant(): void {
