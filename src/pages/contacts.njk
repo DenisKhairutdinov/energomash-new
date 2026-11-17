@@ -36,25 +36,30 @@
     </div>
   </header>
 
-  {# Карта: виджет Яндекс Карт без ключа, адрес ищется по тексту (src/scripts/modules/contacts-map.ts подставляет его при выборе офиса). Точные адреса и метки нужно подтвердить у заказчика. #}
-  <section class="ct" aria-labelledby="contacts-map-title" data-contacts-map>
+  {# Координаты офисных зданий заданы заранее: геокодирование посетителями не требуется.
+     Для производства показываем только район Мисяша, пока не подтверждены координаты въезда.
+     Сервер тайлов можно заменить через data-map-tiles вместе с атрибуцией в contacts-map.ts. #}
+  <section class="ct" aria-labelledby="contacts-map-title" data-contacts-map data-map-tiles="https://tile.openstreetmap.org/{z}/{x}/{y}.png">
     <h2 class="visually-hidden" id="contacts-map-title">Адреса и карта</h2>
     <div class="ct__list">
       {% set places = [
-        ["Офис в Челябинске", "ул. Кирова, 159, офис 1709", "Челябинск, улица Кирова, 159"],
-        ["Офис в Набережных Челнах", "проспект Хасана Туфана, 12, офис 1910", "Набережные Челны, проспект Хасана Туфана, 12"],
-        ["Производство", "Челябинская область, Мисяш, 5 км автодороги Чебаркуль–Архангельское", "Мисяш, Челябинская область"]
+        ["Офис в Челябинске", "ул. Кирова, 159, офис 1709", "Челябинск, улица Кирова, 159", "55.164623", "61.401211", "16"],
+        ["Офис в Набережных Челнах", "проспект Хасана Туфана, 12, офис 1910", "Набережные Челны, проспект Хасана Туфана, 12", "55.740761", "52.414622", "16"],
+        ["Производство", "Челябинская область, Мисяш, 5 км автодороги Чебаркуль–Архангельское", "Мисяш, Челябинская область", "54.9993", "60.4522", "12"]
       ] %}
       {% for place in places %}
-        <button class="ct__place{{ ' is-active' if loop.first }}" type="button" data-map-query="{{ place[2] }}" aria-pressed="{{ 'true' if loop.first else 'false' }}">
+        <button class="ct__place{{ ' is-active' if loop.first }}" type="button" data-map-query="{{ place[2] }}" data-map-lat="{{ place[3] }}" data-map-lng="{{ place[4] }}" data-map-zoom="{{ place[5] }}"{% if loop.last %} data-map-approximate{% endif %} aria-pressed="{{ 'true' if loop.first else 'false' }}">
           <span class="ct__place-title">{{ place[0] }}</span>
           <span class="ct__place-text">{{ place[1] }}</span>
         </button>
       {% endfor %}
+      <p class="ct__note"><a href="https://yandex.ru/maps/?rtext=~{{ places[0][3] }},{{ places[0][4] }}&amp;rtt=auto" target="_blank" rel="noopener noreferrer" data-map-route>Построить маршрут в Яндекс Картах</a></p>
       <p class="ct__note">Если вы приезжаете на производство на приёмку техники, согласуйте время с менеджером заранее: <a href="/blog-priemka-tehniki-na-zavode.html">что проверить при приёмке</a>. <a href="/company-details.html">Реквизиты предприятия</a></p>
     </div>
     <div class="ct__map">
-      <iframe class="ct__frame" title="Карта: адреса завода «Энергомаш»" src="https://yandex.ru/map-widget/v1/?text={{ places[0][2] | urlencode }}&z=14&l=map" loading="lazy" referrerpolicy="no-referrer-when-downgrade" allowfullscreen data-map-frame></iframe>
+      <section class="ct__canvas" aria-label="Карта: адреса завода «Энергомаш»" data-map-canvas data-lenis-prevent></section>
+      <p class="ct__map-status" role="status" data-map-status hidden>Загрузка карты…</p>
+      <noscript><p class="ct__map-status">Для интерактивной карты включите JavaScript. Адреса и ссылка на маршрут доступны рядом.</p></noscript>
     </div>
   </section>
 

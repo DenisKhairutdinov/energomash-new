@@ -2834,22 +2834,29 @@
   .ct__map {
     position: relative;
     min-block-size: clamp(22rem, 62svh, 44rem);
+    isolation: isolate;
     background: var(--c-light);
   }
 
-  // Карту Яндекса стилизуем фильтром: цвета приглушены на треть, при наведении на карту полный цвет
-  .ct__frame {
+  .ct__canvas {
     position: absolute;
     inset: 0;
     inline-size: 100%;
     block-size: 100%;
-    border: 0;
-    filter: grayscale(0.35) contrast(1.05);
-    transition: filter 0.6s var(--ease-out);
   }
 
-  .ct__map:hover .ct__frame {
-    filter: none;
+  .ct__map-status {
+    position: relative;
+    z-index: 1000;
+    padding: 0.75rem 1rem;
+    margin: 4rem 1rem 3rem;
+    font-size: var(--fs-s);
+    color: var(--c-black);
+    background: var(--c-white);
+  }
+
+  .ct__map-status[hidden] {
+    display: none;
   }
 
   // ---------- Контакты и формы
