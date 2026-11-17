@@ -7141,7 +7141,7 @@
       },
       "price": null,
       "isNew": false,
-      "photos": ["DSC_0066.webp"],
+      "photos": ["chassis-retouched-d5e7c9cb394f.webp"],
       "typeLabel": "Автоцистерна для нефти",
       "icon": "shassi",
       "specs": [
@@ -7565,7 +7565,7 @@
       },
       "price": null,
       "isNew": false,
-      "photos": ["АЦН-10 -3-.webp"],
+      "photos": ["chassis-retouched-70d4bfa24c40.webp"],
       "typeLabel": "Автоцистерна для технической воды",
       "icon": "shassi",
       "specs": [
@@ -7677,7 +7677,7 @@
       },
       "price": null,
       "isNew": false,
-      "photos": ["АЦН-10С-65115 техвода лето -5-.webp"],
+      "photos": ["chassis-retouched-ffff35eb2c42.webp"],
       "typeLabel": "Автоцистерна для технической воды",
       "icon": "shassi",
       "specs": [
@@ -7734,7 +7734,7 @@
       },
       "price": null,
       "isNew": false,
-      "photos": ["IMG_0429.webp"],
+      "photos": ["chassis-retouched-3b783740cbf2.webp"],
       "typeLabel": "Автоцистерна для технической воды",
       "icon": "shassi",
       "specs": [
@@ -7785,13 +7785,13 @@
             "url": "/in-stock/acpt-10-komplekt-navesnogo-oborudovaniya",
             "inStock": 3,
             "expected": 3,
-            "photos": ["IMG_4295_0.webp"]
+            "photos": ["chassis-retouched-7009e24c439c.webp"]
           }
         ]
       },
       "price": null,
       "isNew": false,
-      "photos": ["IMG_4295_0.webp"],
+      "photos": ["chassis-retouched-7009e24c439c.webp"],
       "typeLabel": "Навесное оборудование",
       "icon": "shassi",
       "specs": [["Объём", "10 м³"]]
@@ -7872,11 +7872,11 @@
         "drive": null,
         "uvt": null,
         "neck": null,
-        "chassis": [],
+        "chassis": ["kamaz-43118"],
         "kit": "chassis",
         "stock": "in",
         "purpose": "drinking-water",
-        "chassisLabels": []
+        "chassisLabels": ["КАМАЗ-43118"]
       },
       "stock": {
         "status": "in",
@@ -7889,13 +7889,13 @@
             "url": "/in-stock/acpt-10-kamaz-43118",
             "inStock": 3,
             "expected": 3,
-            "photos": ["IMG_4164_0.webp"]
+            "photos": ["chassis-retouched-9ca8a3952b6a.webp"]
           }
         ]
       },
       "price": null,
       "isNew": false,
-      "photos": ["IMG_4974.webp", "IMG_4997.webp", "IMG_4960.webp"],
+      "photos": ["chassis-retouched-13a1cee32007.webp", "chassis-retouched-2b387d068184.webp", "chassis-retouched-5065ad2faf57.webp"],
       "typeLabel": "Автоцистерна для питьевой воды",
       "icon": "shassi",
       "specs": [
@@ -7951,7 +7951,7 @@
       },
       "price": null,
       "isNew": false,
-      "photos": ["IMG_5060.webp", "IMG_5052.webp", "IMG_5054.webp"],
+      "photos": ["service-retouched-473c433b8bcb.webp", "service-retouched-7e53aacc7614.webp", "service-retouched-6aacbd80eb28.webp"],
       "typeLabel": "Автоцистерна вакуумная для сбора нефти",
       "icon": "shassi",
       "specs": [
@@ -8007,7 +8007,7 @@
       },
       "price": null,
       "isNew": false,
-      "photos": ["IMG_0619.webp"],
+      "photos": ["service-retouched-c61cd51fc99f.webp"],
       "typeLabel": "Автоцистерна вакуумная для сбора нефти",
       "icon": "shassi",
       "specs": [
@@ -8063,7 +8063,7 @@
       },
       "price": null,
       "isNew": false,
-      "photos": ["IMG_3470_0.webp"],
+      "photos": ["service-retouched-96600f8e3a3c.webp"],
       "typeLabel": "Автоцистерна вакуумная для сбора нефти",
       "icon": "shassi",
       "specs": [
@@ -8535,7 +8535,7 @@
       },
       "price": null,
       "isNew": false,
-      "photos": ["IMG_5524.webp"],
+      "photos": ["service-retouched-dc125f194b0a.webp"],
       "typeLabel": "Автоцистерна вакуумная для сбора нефти",
       "icon": "shassi",
       "specs": [
@@ -8591,7 +8591,7 @@
       },
       "price": null,
       "isNew": false,
-      "photos": ["IMG_5503.webp"],
+      "photos": ["service-retouched-c988c05128b7.webp"],
       "typeLabel": "Автоцистерна вакуумная для сбора нефти",
       "icon": "shassi",
       "specs": [
@@ -8751,7 +8751,7 @@
       },
       "price": null,
       "isNew": false,
-      "photos": ["IMG_9800.webp"],
+      "photos": ["service-retouched-0ffc8cfac0dd.webp"],
       "typeLabel": "Автоцистерна вакуумная для сбора нефти",
       "icon": "shassi",
       "specs": [
@@ -8911,7 +8911,7 @@
       },
       "price": null,
       "isNew": false,
-      "photos": ["IMG_9325.webp"],
+      "photos": ["service-retouched-726b99c7ac91.webp"],
       "typeLabel": "Автоцистерна вакуумная для сбора нефти",
       "icon": "shassi",
       "specs": [
@@ -12319,7 +12319,7 @@
       },
       "price": null,
       "isNew": false,
-      "photos": ["IMG_0231_0.webp"],
+      "photos": ["ppcv-retouched-4a1d1f2a063c.webp"],
       "typeLabel": "Полуприцеп-цистерна вакуумная",
       "icon": "ppc",
       "specs": [
@@ -32324,7 +32324,7 @@
       "stock": { "status": "order", "inStock": 0, "expected": 0, "units": [] },
       "price": null,
       "isNew": false,
-      "photos": ["IMG_0065.webp"],
+      "photos": ["ppcv-retouched-39ba639321de.webp"],
       "typeLabel": "Полуприцеп-цистерна вакуумная",
       "icon": "ppc",
       "specs": [
@@ -32408,7 +32408,7 @@
       "stock": { "status": "order", "inStock": 0, "expected": 0, "units": [] },
       "price": null,
       "isNew": false,
-      "photos": ["ППЦВ-20ОД -2-.webp"],
+      "photos": ["ppcv-retouched-255e7c8104fd.webp"],
       "typeLabel": "Полуприцеп-цистерна вакуумная",
       "icon": "ppc",
       "specs": [
@@ -32450,7 +32450,7 @@
       "stock": { "status": "order", "inStock": 0, "expected": 0, "units": [] },
       "price": null,
       "isNew": false,
-      "photos": ["IMG_0229.webp"],
+      "photos": ["ppcv-retouched-2c41ec651313.webp"],
       "typeLabel": "Полуприцеп-цистерна вакуумная",
       "icon": "ppc",
       "specs": [
@@ -32491,7 +32491,7 @@
       "stock": { "status": "order", "inStock": 0, "expected": 0, "units": [] },
       "price": null,
       "isNew": false,
-      "photos": ["20200817_172529.webp"],
+      "photos": ["ppcv-retouched-563534cebdc4.webp"],
       "typeLabel": "Полуприцеп-цистерна вакуумная",
       "icon": "ppc",
       "specs": [
@@ -32533,7 +32533,7 @@
       "stock": { "status": "order", "inStock": 0, "expected": 0, "units": [] },
       "price": null,
       "isNew": false,
-      "photos": ["20200817_172541.webp"],
+      "photos": ["ppcv-retouched-f28f727cf388.webp"],
       "typeLabel": "Полуприцеп-цистерна вакуумная",
       "icon": "ppc",
       "specs": [
@@ -32574,7 +32574,7 @@
       "stock": { "status": "order", "inStock": 0, "expected": 0, "units": [] },
       "price": null,
       "isNew": false,
-      "photos": ["20200817_172622.webp"],
+      "photos": ["ppcv-retouched-8b6aa49a6328.webp"],
       "typeLabel": "Полуприцеп-цистерна вакуумная",
       "icon": "ppc",
       "specs": [
@@ -32616,7 +32616,7 @@
       "stock": { "status": "order", "inStock": 0, "expected": 0, "units": [] },
       "price": null,
       "isNew": false,
-      "photos": ["20211111_170005.webp"],
+      "photos": ["ppcv-retouched-4556ce2ca529.webp"],
       "typeLabel": "Полуприцеп-цистерна вакуумная",
       "icon": "ppc",
       "specs": [
@@ -32658,7 +32658,7 @@
       "stock": { "status": "order", "inStock": 0, "expected": 0, "units": [] },
       "price": null,
       "isNew": false,
-      "photos": ["IMG_4382_0.webp"],
+      "photos": ["ppcv-retouched-1853c2102c76.webp"],
       "typeLabel": "Полуприцеп-цистерна вакуумная",
       "icon": "ppc",
       "specs": [
@@ -32700,7 +32700,7 @@
       "stock": { "status": "order", "inStock": 0, "expected": 0, "units": [] },
       "price": null,
       "isNew": false,
-      "photos": ["IMG_0065_0.webp"],
+      "photos": ["ppcv-retouched-39ba639321de.webp"],
       "typeLabel": "Полуприцеп-цистерна вакуумная",
       "icon": "ppc",
       "specs": [
@@ -32742,7 +32742,7 @@
       "stock": { "status": "order", "inStock": 0, "expected": 0, "units": [] },
       "price": null,
       "isNew": false,
-      "photos": ["IMG_0048.webp"],
+      "photos": ["ppcv-retouched-6a967fe31d4c.webp"],
       "typeLabel": "Полуприцеп-цистерна вакуумная",
       "icon": "ppc",
       "specs": [
@@ -32784,7 +32784,7 @@
       "stock": { "status": "order", "inStock": 0, "expected": 0, "units": [] },
       "price": null,
       "isNew": false,
-      "photos": ["ППЦВ-20ОД -1-.webp"],
+      "photos": ["ppcv-retouched-2921b7aab89f.webp"],
       "typeLabel": "Полуприцеп-цистерна вакуумная",
       "icon": "ppc",
       "specs": [
@@ -32826,7 +32826,7 @@
       "stock": { "status": "order", "inStock": 0, "expected": 0, "units": [] },
       "price": null,
       "isNew": false,
-      "photos": ["20200818_161431.webp"],
+      "photos": ["ppcv-retouched-2de9a528626f.webp"],
       "typeLabel": "Полуприцеп-цистерна вакуумная",
       "icon": "ppc",
       "specs": [
@@ -32868,7 +32868,7 @@
       "stock": { "status": "order", "inStock": 0, "expected": 0, "units": [] },
       "price": null,
       "isNew": false,
-      "photos": ["20200818_162217.webp"],
+      "photos": ["ppcv-retouched-c843cf358b34.webp"],
       "typeLabel": "Полуприцеп-цистерна вакуумная",
       "icon": "ppc",
       "specs": [
@@ -32910,7 +32910,7 @@
       "stock": { "status": "order", "inStock": 0, "expected": 0, "units": [] },
       "price": null,
       "isNew": false,
-      "photos": ["IMG_9779.webp"],
+      "photos": ["ppcv-retouched-abcf7fb1a89c.webp"],
       "typeLabel": "Полуприцеп-цистерна вакуумная",
       "icon": "ppc",
       "specs": [
@@ -32952,7 +32952,7 @@
       "stock": { "status": "order", "inStock": 0, "expected": 0, "units": [] },
       "price": null,
       "isNew": false,
-      "photos": ["ППЦВ-24 -1-.webp"],
+      "photos": ["ppcv-retouched-25b4f07c9535.webp"],
       "typeLabel": "Полуприцеп-цистерна вакуумная",
       "icon": "ppc",
       "specs": [
@@ -32994,7 +32994,7 @@
       "stock": { "status": "order", "inStock": 0, "expected": 0, "units": [] },
       "price": null,
       "isNew": false,
-      "photos": ["ППЦВ-24 -2-.webp"],
+      "photos": ["ppcv-retouched-4c5ef42878b1.webp"],
       "typeLabel": "Полуприцеп-цистерна вакуумная",
       "icon": "ppc",
       "specs": [
@@ -33078,7 +33078,7 @@
       "stock": { "status": "order", "inStock": 0, "expected": 0, "units": [] },
       "price": null,
       "isNew": false,
-      "photos": ["IMG_0066.webp"],
+      "photos": ["ppcv-retouched-5edc57332f64.webp"],
       "typeLabel": "Полуприцеп-цистерна вакуумная",
       "icon": "ppc",
       "specs": [
@@ -33120,7 +33120,7 @@
       "stock": { "status": "order", "inStock": 0, "expected": 0, "units": [] },
       "price": null,
       "isNew": false,
-      "photos": ["IMG_0231.webp"],
+      "photos": ["ppcv-retouched-4a1d1f2a063c.webp"],
       "typeLabel": "Полуприцеп-цистерна вакуумная",
       "icon": "ppc",
       "specs": [
@@ -33162,7 +33162,7 @@
       "stock": { "status": "order", "inStock": 0, "expected": 0, "units": [] },
       "price": null,
       "isNew": false,
-      "photos": ["20200817_172541.webp"],
+      "photos": ["ppcv-retouched-f28f727cf388.webp"],
       "typeLabel": "Полуприцеп-цистерна вакуумная",
       "icon": "ppc",
       "specs": [
@@ -33204,7 +33204,7 @@
       "stock": { "status": "order", "inStock": 0, "expected": 0, "units": [] },
       "price": null,
       "isNew": false,
-      "photos": ["IMG_0234_0.webp"],
+      "photos": ["ppcv-retouched-c6d035dc38c7.webp"],
       "typeLabel": "Полуприцеп-цистерна вакуумная",
       "icon": "ppc",
       "specs": [
@@ -33246,7 +33246,7 @@
       "stock": { "status": "order", "inStock": 0, "expected": 0, "units": [] },
       "price": null,
       "isNew": false,
-      "photos": ["IMG_0232.webp"],
+      "photos": ["ppcv-retouched-2e088bdc50e9.webp"],
       "typeLabel": "Полуприцеп-цистерна вакуумная",
       "icon": "ppc",
       "specs": [
@@ -33288,7 +33288,7 @@
       "stock": { "status": "order", "inStock": 0, "expected": 0, "units": [] },
       "price": null,
       "isNew": false,
-      "photos": ["ППЦВ-24 -2-_0.webp"],
+      "photos": ["ppcv-retouched-4c5ef42878b1.webp"],
       "typeLabel": "Полуприцеп-цистерна вакуумная",
       "icon": "ppc",
       "specs": [
@@ -33330,7 +33330,7 @@
       "stock": { "status": "order", "inStock": 0, "expected": 0, "units": [] },
       "price": null,
       "isNew": false,
-      "photos": ["ППЦВ-24 -1-_0.webp"],
+      "photos": ["ppcv-retouched-25b4f07c9535.webp"],
       "typeLabel": "Полуприцеп-цистерна вакуумная",
       "icon": "ppc",
       "specs": [
@@ -33372,7 +33372,7 @@
       "stock": { "status": "order", "inStock": 0, "expected": 0, "units": [] },
       "price": null,
       "isNew": false,
-      "photos": ["ППЦВ-24 -2-_1.webp"],
+      "photos": ["ppcv-retouched-4c5ef42878b1.webp"],
       "typeLabel": "Полуприцеп-цистерна вакуумная",
       "icon": "ppc",
       "specs": [
@@ -33456,7 +33456,7 @@
       "stock": { "status": "order", "inStock": 0, "expected": 0, "units": [] },
       "price": null,
       "isNew": false,
-      "photos": ["ППЦВ-24 -2-_2.webp"],
+      "photos": ["ppcv-retouched-4c5ef42878b1.webp"],
       "typeLabel": "Полуприцеп-цистерна вакуумная",
       "icon": "ppc",
       "specs": [
@@ -33498,7 +33498,7 @@
       "stock": { "status": "order", "inStock": 0, "expected": 0, "units": [] },
       "price": null,
       "isNew": false,
-      "photos": ["IMG_0232_0.webp"],
+      "photos": ["ppcv-retouched-2e088bdc50e9.webp"],
       "typeLabel": "Полуприцеп-цистерна вакуумная",
       "icon": "ppc",
       "specs": [
@@ -33540,7 +33540,7 @@
       "stock": { "status": "order", "inStock": 0, "expected": 0, "units": [] },
       "price": null,
       "isNew": false,
-      "photos": ["IMG_0234_1.webp"],
+      "photos": ["ppcv-retouched-c6d035dc38c7.webp"],
       "typeLabel": "Полуприцеп-цистерна вакуумная",
       "icon": "ppc",
       "specs": [
@@ -33582,7 +33582,7 @@
       "stock": { "status": "order", "inStock": 0, "expected": 0, "units": [] },
       "price": null,
       "isNew": false,
-      "photos": ["IMG_0229_0.webp"],
+      "photos": ["ppcv-retouched-2c41ec651313.webp"],
       "typeLabel": "Полуприцеп-цистерна вакуумная",
       "icon": "ppc",
       "specs": [
@@ -33624,7 +33624,7 @@
       "stock": { "status": "order", "inStock": 0, "expected": 0, "units": [] },
       "price": null,
       "isNew": false,
-      "photos": ["IMG_0232_1.webp"],
+      "photos": ["ppcv-retouched-2e088bdc50e9.webp"],
       "typeLabel": "Полуприцеп-цистерна вакуумная",
       "icon": "ppc",
       "specs": [
@@ -33666,7 +33666,7 @@
       "stock": { "status": "order", "inStock": 0, "expected": 0, "units": [] },
       "price": null,
       "isNew": false,
-      "photos": ["IMG_0234.webp"],
+      "photos": ["ppcv-retouched-c6d035dc38c7.webp"],
       "typeLabel": "Полуприцеп-цистерна вакуумная",
       "icon": "ppc",
       "specs": [
@@ -33708,7 +33708,7 @@
       "stock": { "status": "order", "inStock": 0, "expected": 0, "units": [] },
       "price": null,
       "isNew": false,
-      "photos": ["IMG_0234_2.webp"],
+      "photos": ["ppcv-retouched-c6d035dc38c7.webp"],
       "typeLabel": "Полуприцеп-цистерна вакуумная",
       "icon": "ppc",
       "specs": [
@@ -38471,7 +38471,7 @@
       "stock": { "status": "order", "inStock": 0, "expected": 0, "units": [] },
       "price": null,
       "isNew": false,
-      "photos": ["DSC_0072.webp"],
+      "photos": ["chassis-retouched-bdce2656ba5f.webp"],
       "typeLabel": "Автоцистерна для нефти",
       "icon": "shassi",
       "specs": [
@@ -38514,7 +38514,7 @@
       "stock": { "status": "order", "inStock": 0, "expected": 0, "units": [] },
       "price": null,
       "isNew": false,
-      "photos": ["АЦН-15-65115 лето -2-.webp"],
+      "photos": ["chassis-retouched-81b18815e34e.webp"],
       "typeLabel": "Автоцистерна для нефти",
       "icon": "shassi",
       "specs": [
@@ -38557,7 +38557,7 @@
       "stock": { "status": "order", "inStock": 0, "expected": 0, "units": [] },
       "price": null,
       "isNew": false,
-      "photos": ["DSC_0061.webp"],
+      "photos": ["chassis-retouched-86ecaaa163e0.webp"],
       "typeLabel": "Автоцистерна для нефти",
       "icon": "shassi",
       "specs": [
@@ -38600,7 +38600,7 @@
       "stock": { "status": "order", "inStock": 0, "expected": 0, "units": [] },
       "price": null,
       "isNew": false,
-      "photos": ["DSC_0036.webp"],
+      "photos": ["chassis-retouched-9c75fbd9bdfb.webp"],
       "typeLabel": "Автоцистерна для нефти",
       "icon": "shassi",
       "specs": [
@@ -38643,7 +38643,7 @@
       "stock": { "status": "order", "inStock": 0, "expected": 0, "units": [] },
       "price": null,
       "isNew": false,
-      "photos": ["DSC_0066_0.webp"],
+      "photos": ["chassis-retouched-d5e7c9cb394f.webp"],
       "typeLabel": "Автоцистерна для нефти",
       "icon": "shassi",
       "specs": [
@@ -38686,7 +38686,7 @@
       "stock": { "status": "order", "inStock": 0, "expected": 0, "units": [] },
       "price": null,
       "isNew": false,
-      "photos": ["АЦН-15-65115 зима -9-.webp"],
+      "photos": ["chassis-retouched-2ff413d0b335.webp"],
       "typeLabel": "Автоцистерна для нефти",
       "icon": "shassi",
       "specs": [
@@ -38729,7 +38729,7 @@
       "stock": { "status": "order", "inStock": 0, "expected": 0, "units": [] },
       "price": null,
       "isNew": false,
-      "photos": ["АЦН-15-65115 зима -4-.webp"],
+      "photos": ["chassis-retouched-85b643d6253e.webp"],
       "typeLabel": "Автоцистерна для нефти",
       "icon": "shassi",
       "specs": [
@@ -38772,7 +38772,7 @@
       "stock": { "status": "order", "inStock": 0, "expected": 0, "units": [] },
       "price": null,
       "isNew": false,
-      "photos": ["IMG_0414.webp"],
+      "photos": ["chassis-retouched-563b01bad62d.webp"],
       "typeLabel": "Автоцистерна для нефти",
       "icon": "shassi",
       "specs": [
@@ -38815,7 +38815,7 @@
       "stock": { "status": "order", "inStock": 0, "expected": 0, "units": [] },
       "price": null,
       "isNew": false,
-      "photos": ["IMG_0387.webp"],
+      "photos": ["chassis-retouched-c281e5325549.webp"],
       "typeLabel": "Автоцистерна для нефти",
       "icon": "shassi",
       "specs": [
@@ -38858,7 +38858,7 @@
       "stock": { "status": "order", "inStock": 0, "expected": 0, "units": [] },
       "price": null,
       "isNew": false,
-      "photos": ["IMG_0687.webp"],
+      "photos": ["chassis-retouched-8513981b26b6.webp"],
       "typeLabel": "Автоцистерна для технической воды",
       "icon": "shassi",
       "specs": [
@@ -38901,7 +38901,7 @@
       "stock": { "status": "order", "inStock": 0, "expected": 0, "units": [] },
       "price": null,
       "isNew": false,
-      "photos": ["АЦН-10 -1-.webp"],
+      "photos": ["chassis-retouched-2f6b0941de6a.webp"],
       "typeLabel": "Автоцистерна для технической воды",
       "icon": "shassi",
       "specs": [
@@ -38944,7 +38944,7 @@
       "stock": { "status": "order", "inStock": 0, "expected": 0, "units": [] },
       "price": null,
       "isNew": false,
-      "photos": ["АЦН-12С-53228 техвода зима -8-.webp"],
+      "photos": ["chassis-retouched-b86cd0901e43.webp"],
       "typeLabel": "Автоцистерна для технической воды",
       "icon": "shassi",
       "specs": [
@@ -38987,7 +38987,7 @@
       "stock": { "status": "order", "inStock": 0, "expected": 0, "units": [] },
       "price": null,
       "isNew": false,
-      "photos": ["АЦН-12С-65111 техвода лето -1-.webp"],
+      "photos": ["chassis-retouched-a26ad665a947.webp"],
       "typeLabel": "Автоцистерна для технической воды",
       "icon": "shassi",
       "specs": [
@@ -39030,7 +39030,7 @@
       "stock": { "status": "order", "inStock": 0, "expected": 0, "units": [] },
       "price": null,
       "isNew": false,
-      "photos": ["АЦН-14С 65115 техвода март -7-.webp"],
+      "photos": ["chassis-retouched-d0017d7cc7b1.webp"],
       "typeLabel": "Автоцистерна для технической воды",
       "icon": "shassi",
       "specs": [
@@ -39073,7 +39073,7 @@
       "stock": { "status": "order", "inStock": 0, "expected": 0, "units": [] },
       "price": null,
       "isNew": false,
-      "photos": ["АЦН-14С 65115 техвода март -4-.webp"],
+      "photos": ["chassis-retouched-0c96787fae09.webp"],
       "typeLabel": "Автоцистерна для технической воды",
       "icon": "shassi",
       "specs": [
@@ -39116,7 +39116,7 @@
       "stock": { "status": "order", "inStock": 0, "expected": 0, "units": [] },
       "price": null,
       "isNew": false,
-      "photos": ["АЦН-16.webp"],
+      "photos": ["chassis-retouched-ec006ec6e65d.webp"],
       "typeLabel": "Автоцистерна для технической воды",
       "icon": "shassi",
       "specs": [
@@ -39159,7 +39159,7 @@
       "stock": { "status": "order", "inStock": 0, "expected": 0, "units": [] },
       "price": null,
       "isNew": false,
-      "photos": ["IMG_3470.webp"],
+      "photos": ["service-retouched-96600f8e3a3c.webp"],
       "typeLabel": "Автоцистерна вакуумная для сбора нефти",
       "icon": "shassi",
       "specs": [
@@ -39239,7 +39239,7 @@
       "stock": { "status": "order", "inStock": 0, "expected": 0, "units": [] },
       "price": null,
       "isNew": false,
-      "photos": ["IMG_0024.webp"],
+      "photos": ["service-retouched-997526e6467e.webp"],
       "typeLabel": "Автоцистерна вакуумная для сбора нефти",
       "icon": "shassi",
       "specs": [
@@ -39399,7 +39399,7 @@
       "stock": { "status": "order", "inStock": 0, "expected": 0, "units": [] },
       "price": null,
       "isNew": false,
-      "photos": ["20201001_125658.webp"],
+      "photos": ["service-retouched-7b8ea8ade1af.webp"],
       "typeLabel": "Автоцистерна вакуумная для сбора нефти",
       "icon": "shassi",
       "specs": [
@@ -39441,7 +39441,7 @@
       "stock": { "status": "order", "inStock": 0, "expected": 0, "units": [] },
       "price": null,
       "isNew": false,
-      "photos": ["20201001_125554.webp"],
+      "photos": ["service-retouched-366712085bb7.webp"],
       "typeLabel": "Автоцистерна вакуумная для сбора нефти",
       "icon": "shassi",
       "specs": [
@@ -39521,7 +39521,7 @@
       "stock": { "status": "order", "inStock": 0, "expected": 0, "units": [] },
       "price": null,
       "isNew": false,
-      "photos": ["27_.webp"],
+      "photos": ["service-retouched-3160ab9d2104.webp"],
       "typeLabel": "Автоцистерна вакуумная для сбора нефти",
       "icon": "shassi",
       "specs": [
@@ -39563,7 +39563,7 @@
       "stock": { "status": "order", "inStock": 0, "expected": 0, "units": [] },
       "price": null,
       "isNew": false,
-      "photos": ["IMG_4087.webp"],
+      "photos": ["service-retouched-a89578b7c299.webp"],
       "typeLabel": "Автоцистерна вакуумная для сбора нефти",
       "icon": "shassi",
       "specs": [
@@ -39605,7 +39605,7 @@
       "stock": { "status": "order", "inStock": 0, "expected": 0, "units": [] },
       "price": null,
       "isNew": false,
-      "photos": ["IMG_4083.webp"],
+      "photos": ["service-retouched-66ec394f86a8.webp"],
       "typeLabel": "Автоцистерна вакуумная для сбора нефти",
       "icon": "shassi",
       "specs": [
@@ -39647,7 +39647,7 @@
       "stock": { "status": "order", "inStock": 0, "expected": 0, "units": [] },
       "price": null,
       "isNew": false,
-      "photos": ["IMG_4206.webp"],
+      "photos": ["service-retouched-06c943d06d37.webp"],
       "typeLabel": "Автоцистерна вакуумная для сбора нефти",
       "icon": "shassi",
       "specs": [
@@ -39689,7 +39689,7 @@
       "stock": { "status": "order", "inStock": 0, "expected": 0, "units": [] },
       "price": null,
       "isNew": false,
-      "photos": ["20210618_163328.webp"],
+      "photos": ["service-retouched-068ada16726d.webp"],
       "typeLabel": "Автоцистерна вакуумная для сбора нефти",
       "icon": "shassi",
       "specs": [
@@ -39731,7 +39731,7 @@
       "stock": { "status": "order", "inStock": 0, "expected": 0, "units": [] },
       "price": null,
       "isNew": false,
-      "photos": ["20210618_163304.webp"],
+      "photos": ["service-retouched-795ef6e64915.webp"],
       "typeLabel": "Автоцистерна вакуумная для сбора нефти",
       "icon": "shassi",
       "specs": [
@@ -39773,7 +39773,7 @@
       "stock": { "status": "order", "inStock": 0, "expected": 0, "units": [] },
       "price": null,
       "isNew": false,
-      "photos": ["IMG_4190.webp"],
+      "photos": ["service-retouched-b5dee4a5a587.webp"],
       "typeLabel": "Автоцистерна вакуумная для сбора нефти",
       "icon": "shassi",
       "specs": [
@@ -39815,7 +39815,7 @@
       "stock": { "status": "order", "inStock": 0, "expected": 0, "units": [] },
       "price": null,
       "isNew": false,
-      "photos": ["IMG_4210.webp"],
+      "photos": ["service-retouched-26773290beda.webp"],
       "typeLabel": "Автоцистерна вакуумная для сбора нефти",
       "icon": "shassi",
       "specs": [
@@ -39857,7 +39857,7 @@
       "stock": { "status": "order", "inStock": 0, "expected": 0, "units": [] },
       "price": null,
       "isNew": false,
-      "photos": ["IMG_4207.webp"],
+      "photos": ["service-retouched-2837b42ab96b.webp"],
       "typeLabel": "Автоцистерна вакуумная для сбора нефти",
       "icon": "shassi",
       "specs": [
@@ -39899,7 +39899,7 @@
       "stock": { "status": "order", "inStock": 0, "expected": 0, "units": [] },
       "price": null,
       "isNew": false,
-      "photos": ["31__1_1.webp"],
+      "photos": ["service-retouched-22a9dc33c92d.webp"],
       "typeLabel": "Автоцистерна вакуумная для сбора нефти",
       "icon": "shassi",
       "specs": [
@@ -39941,7 +39941,7 @@
       "stock": { "status": "order", "inStock": 0, "expected": 0, "units": [] },
       "price": null,
       "isNew": false,
-      "photos": ["20211020_161200.webp"],
+      "photos": ["service-retouched-0c509d5f5c7d.webp"],
       "typeLabel": "Автоцистерна вакуумная для сбора нефти",
       "icon": "shassi",
       "specs": [
@@ -40021,7 +40021,7 @@
       "stock": { "status": "order", "inStock": 0, "expected": 0, "units": [] },
       "price": null,
       "isNew": false,
-      "photos": ["IMG_9319.webp"],
+      "photos": ["service-retouched-55f0d3cdc729.webp"],
       "typeLabel": "Автоцистерна вакуумная для сбора нефти",
       "icon": "shassi",
       "specs": [
@@ -40063,7 +40063,7 @@
       "stock": { "status": "order", "inStock": 0, "expected": 0, "units": [] },
       "price": null,
       "isNew": false,
-      "photos": ["IMG_8900.webp"],
+      "photos": ["service-retouched-1eb598820032.webp"],
       "typeLabel": "Автоцистерна вакуумная для сбора нефти",
       "icon": "shassi",
       "specs": [
@@ -40143,7 +40143,7 @@
       "stock": { "status": "order", "inStock": 0, "expected": 0, "units": [] },
       "price": null,
       "isNew": false,
-      "photos": ["IMG_9320.webp"],
+      "photos": ["service-retouched-170dc74c2e49.webp"],
       "typeLabel": "Автоцистерна вакуумная для сбора нефти",
       "icon": "shassi",
       "specs": [
@@ -40223,7 +40223,7 @@
       "stock": { "status": "order", "inStock": 0, "expected": 0, "units": [] },
       "price": null,
       "isNew": false,
-      "photos": ["IMG_9324.webp"],
+      "photos": ["service-retouched-a10b04f650d7.webp"],
       "typeLabel": "Автоцистерна вакуумная для сбора нефти",
       "icon": "shassi",
       "specs": [
@@ -40265,7 +40265,7 @@
       "stock": { "status": "order", "inStock": 0, "expected": 0, "units": [] },
       "price": null,
       "isNew": false,
-      "photos": ["акнс-16 2.webp"],
+      "photos": ["service-retouched-8a01b3a30fd4.webp"],
       "typeLabel": "Автоцистерна вакуумная для сбора нефти",
       "icon": "shassi",
       "specs": [
@@ -40345,7 +40345,7 @@
       "stock": { "status": "order", "inStock": 0, "expected": 0, "units": [] },
       "price": null,
       "isNew": false,
-      "photos": ["IMG_6973.webp"],
+      "photos": ["service-retouched-9674133d85af.webp"],
       "typeLabel": "Автоцистерна вакуумная для сбора нефти",
       "icon": "shassi",
       "specs": [
@@ -40387,7 +40387,7 @@
       "stock": { "status": "order", "inStock": 0, "expected": 0, "units": [] },
       "price": null,
       "isNew": false,
-      "photos": ["IMG_0170_0.webp"],
+      "photos": ["service-retouched-4cc59bb87a65.webp"],
       "typeLabel": "Машина вакуумная коммунальная",
       "icon": "shassi",
       "specs": [
@@ -40471,7 +40471,7 @@
       "stock": { "status": "order", "inStock": 0, "expected": 0, "units": [] },
       "price": null,
       "isNew": false,
-      "photos": ["IMG_9593.webp"],
+      "photos": ["service-retouched-4f06733cc6dd.webp"],
       "typeLabel": "Машина вакуумная коммунальная",
       "icon": "shassi",
       "specs": [
@@ -40513,7 +40513,7 @@
       "stock": { "status": "order", "inStock": 0, "expected": 0, "units": [] },
       "price": null,
       "isNew": false,
-      "photos": ["IMG_9571.webp"],
+      "photos": ["service-retouched-138e51171563.webp"],
       "typeLabel": "Машина вакуумная коммунальная",
       "icon": "shassi",
       "specs": [
@@ -40555,7 +40555,7 @@
       "stock": { "status": "order", "inStock": 0, "expected": 0, "units": [] },
       "price": null,
       "isNew": false,
-      "photos": ["IMG_0055.webp"],
+      "photos": ["service-retouched-d0784a89e297.webp"],
       "typeLabel": "Машина вакуумная коммунальная",
       "icon": "shassi",
       "specs": [
@@ -40597,7 +40597,7 @@
       "stock": { "status": "order", "inStock": 0, "expected": 0, "units": [] },
       "price": null,
       "isNew": false,
-      "photos": ["IMG_0303.webp"],
+      "photos": ["service-retouched-aa1fc0e30013.webp"],
       "typeLabel": "Машина вакуумная коммунальная",
       "icon": "shassi",
       "specs": [
@@ -40639,7 +40639,7 @@
       "stock": { "status": "order", "inStock": 0, "expected": 0, "units": [] },
       "price": null,
       "isNew": false,
-      "photos": ["МВ 10 43118 бел ая цистерна май -11-.webp"],
+      "photos": ["service-retouched-cc74d63fa51d.webp"],
       "typeLabel": "Машина вакуумная коммунальная",
       "icon": "shassi",
       "specs": [
@@ -40681,7 +40681,7 @@
       "stock": { "status": "order", "inStock": 0, "expected": 0, "units": [] },
       "price": null,
       "isNew": false,
-      "photos": ["МВ 10 43118 бел ая цистерна май -11-.webp"],
+      "photos": ["service-retouched-cc74d63fa51d.webp"],
       "typeLabel": "Машина вакуумная коммунальная",
       "icon": "shassi",
       "specs": [
@@ -40723,7 +40723,7 @@
       "stock": { "status": "order", "inStock": 0, "expected": 0, "units": [] },
       "price": null,
       "isNew": false,
-      "photos": ["IMG_4179.webp"],
+      "photos": ["service-retouched-155dbc08a2bd.webp"],
       "typeLabel": "Машина вакуумная коммунальная",
       "icon": "shassi",
       "specs": [
@@ -40765,7 +40765,7 @@
       "stock": { "status": "order", "inStock": 0, "expected": 0, "units": [] },
       "price": null,
       "isNew": false,
-      "photos": ["IMG_4180.webp"],
+      "photos": ["service-retouched-6321d5d9b808.webp"],
       "typeLabel": "Машина вакуумная коммунальная",
       "icon": "shassi",
       "specs": [
@@ -40807,7 +40807,7 @@
       "stock": { "status": "order", "inStock": 0, "expected": 0, "units": [] },
       "price": null,
       "isNew": false,
-      "photos": ["IMG_4182.webp"],
+      "photos": ["service-retouched-7309b5715747.webp"],
       "typeLabel": "Машина вакуумная коммунальная",
       "icon": "shassi",
       "specs": [
@@ -40849,7 +40849,7 @@
       "stock": { "status": "order", "inStock": 0, "expected": 0, "units": [] },
       "price": null,
       "isNew": false,
-      "photos": ["IMG_4179_0.webp"],
+      "photos": ["service-retouched-155dbc08a2bd.webp"],
       "typeLabel": "Машина вакуумная коммунальная",
       "icon": "shassi",
       "specs": [
@@ -40891,7 +40891,7 @@
       "stock": { "status": "order", "inStock": 0, "expected": 0, "units": [] },
       "price": null,
       "isNew": false,
-      "photos": ["IMG_9469.webp"],
+      "photos": ["service-retouched-1921224368e4.webp"],
       "typeLabel": "Машина вакуумная коммунальная",
       "icon": "shassi",
       "specs": [
@@ -40933,7 +40933,7 @@
       "stock": { "status": "order", "inStock": 0, "expected": 0, "units": [] },
       "price": null,
       "isNew": false,
-      "photos": ["IMG_6732.webp"],
+      "photos": ["service-retouched-69097d4dc5fe.webp"],
       "typeLabel": "Машина вакуумная коммунальная",
       "icon": "shassi",
       "specs": [
@@ -40975,7 +40975,7 @@
       "stock": { "status": "order", "inStock": 0, "expected": 0, "units": [] },
       "price": null,
       "isNew": false,
-      "photos": ["IMG_9469.webp"],
+      "photos": ["service-retouched-1921224368e4.webp"],
       "typeLabel": "Машина вакуумная коммунальная",
       "icon": "shassi",
       "specs": [
@@ -41017,7 +41017,7 @@
       "stock": { "status": "order", "inStock": 0, "expected": 0, "units": [] },
       "price": null,
       "isNew": false,
-      "photos": ["IMG_6732.webp"],
+      "photos": ["service-retouched-69097d4dc5fe.webp"],
       "typeLabel": "Машина вакуумная коммунальная",
       "icon": "shassi",
       "specs": [

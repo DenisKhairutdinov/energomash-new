@@ -10523,8 +10523,1559 @@
         ]
       },
       {
+        "purpose": "vacuum",
+        "label": "Вакуумные",
+        "modelPrefix": "ППЦВ",
+        "typeLabel": "Вакуумный полуприцеп-цистерна",
+        "grouping": "volume-sections",
+        "total": 3,
+        "cards": [
+          {
+            "id": "semitrailer-vacuum-20-1",
+            "designation": "20/1",
+            "volume": 20,
+            "sections": 1,
+            "availableSsuMm": [1500],
+            "photos": [
+              "ppcv-retouched-39ba639321de.webp",
+              "ppcv-retouched-255e7c8104fd.webp",
+              "ppcv-retouched-2c41ec651313.webp",
+              "ppcv-retouched-563534cebdc4.webp",
+              "ppcv-retouched-f28f727cf388.webp",
+              "ppcv-retouched-8b6aa49a6328.webp",
+              "ppcv-retouched-4556ce2ca529.webp",
+              "ppcv-retouched-1853c2102c76.webp",
+              "ppcv-retouched-6a967fe31d4c.webp",
+              "ppcv-retouched-2921b7aab89f.webp",
+              "ppcv-retouched-2de9a528626f.webp",
+              "ppcv-retouched-c843cf358b34.webp",
+              "ppcv-retouched-abcf7fb1a89c.webp"
+            ],
+            "sourceItems": [
+              {
+                "id": "model-315",
+                "model": "ППЦВ-20-ОД",
+                "code": "92068",
+                "ssuMm": 1500,
+                "params": {
+                  "volume": 20,
+                  "sections": "1",
+                  "shape": "round",
+                  "construction": "frame",
+                  "insulated": null,
+                  "suspension": "air",
+                  "ssu": "1500",
+                  "axles": null,
+                  "axle": null,
+                  "tyres": "425",
+                  "pump": "vr-8-3",
+                  "drive": null,
+                  "uvt": null,
+                  "neck": null,
+                  "chassis": [],
+                  "kit": null,
+                  "stock": null,
+                  "purpose": "vacuum",
+                  "chassisLabels": []
+                }
+              },
+              {
+                "id": "model-316",
+                "model": "ППЦВ-20-ОД",
+                "code": "92067",
+                "ssuMm": 1500,
+                "params": {
+                  "volume": 20,
+                  "sections": "1",
+                  "shape": "round",
+                  "construction": "frame",
+                  "insulated": null,
+                  "suspension": "air",
+                  "ssu": "1500",
+                  "axles": null,
+                  "axle": null,
+                  "tyres": "425",
+                  "pump": "pnr-124d",
+                  "drive": null,
+                  "uvt": null,
+                  "neck": null,
+                  "chassis": [],
+                  "kit": null,
+                  "stock": null,
+                  "purpose": "vacuum",
+                  "chassisLabels": []
+                }
+              },
+              {
+                "id": "model-317",
+                "model": "ППЦВ-20-ОД",
+                "code": "92066",
+                "ssuMm": 1500,
+                "params": {
+                  "volume": 20,
+                  "sections": "1",
+                  "shape": "round",
+                  "construction": "frame",
+                  "insulated": null,
+                  "suspension": "spring",
+                  "ssu": "1500",
+                  "axles": null,
+                  "axle": null,
+                  "tyres": "425",
+                  "pump": "vr-8-3",
+                  "drive": null,
+                  "uvt": null,
+                  "neck": null,
+                  "chassis": [],
+                  "kit": null,
+                  "stock": null,
+                  "purpose": "vacuum",
+                  "chassisLabels": []
+                }
+              },
+              {
+                "id": "model-318",
+                "model": "ППЦВ-20-ОД",
+                "code": "92065",
+                "ssuMm": 1500,
+                "params": {
+                  "volume": 20,
+                  "sections": "1",
+                  "shape": "round",
+                  "construction": "frame",
+                  "insulated": null,
+                  "suspension": "spring",
+                  "ssu": "1500",
+                  "axles": null,
+                  "axle": null,
+                  "tyres": "425",
+                  "pump": "pnr-124d",
+                  "drive": null,
+                  "uvt": null,
+                  "neck": null,
+                  "chassis": [],
+                  "kit": null,
+                  "stock": null,
+                  "purpose": "vacuum",
+                  "chassisLabels": []
+                }
+              },
+              {
+                "id": "model-319",
+                "model": "ППЦВ-20-ОД",
+                "code": "92064",
+                "ssuMm": 1500,
+                "params": {
+                  "volume": 20,
+                  "sections": "1",
+                  "shape": "round",
+                  "construction": "frame",
+                  "insulated": null,
+                  "suspension": "air",
+                  "ssu": "1500",
+                  "axles": null,
+                  "axle": null,
+                  "tyres": "425",
+                  "pump": "vr-8-3",
+                  "drive": null,
+                  "uvt": null,
+                  "neck": null,
+                  "chassis": [],
+                  "kit": null,
+                  "stock": null,
+                  "purpose": "vacuum",
+                  "chassisLabels": []
+                }
+              },
+              {
+                "id": "model-321",
+                "model": "ППЦВ-20-ОД",
+                "code": "92062",
+                "ssuMm": 1500,
+                "params": {
+                  "volume": 20,
+                  "sections": "1",
+                  "shape": "round",
+                  "construction": "frame",
+                  "insulated": null,
+                  "suspension": "spring",
+                  "ssu": "1500",
+                  "axles": null,
+                  "axle": null,
+                  "tyres": "425",
+                  "pump": "vr-8-3",
+                  "drive": null,
+                  "uvt": null,
+                  "neck": null,
+                  "chassis": [],
+                  "kit": null,
+                  "stock": null,
+                  "purpose": "vacuum",
+                  "chassisLabels": []
+                }
+              },
+              {
+                "id": "model-322",
+                "model": "ППЦВ-20-ОД",
+                "code": "92061",
+                "ssuMm": 1500,
+                "params": {
+                  "volume": 20,
+                  "sections": "1",
+                  "shape": "round",
+                  "construction": "frame",
+                  "insulated": null,
+                  "suspension": "spring",
+                  "ssu": "1500",
+                  "axles": null,
+                  "axle": null,
+                  "tyres": "425",
+                  "pump": "pnr-124d",
+                  "drive": null,
+                  "uvt": null,
+                  "neck": null,
+                  "chassis": [],
+                  "kit": null,
+                  "stock": null,
+                  "purpose": "vacuum",
+                  "chassisLabels": []
+                }
+              },
+              {
+                "id": "model-323",
+                "model": "ППЦВ-20",
+                "code": "92051",
+                "ssuMm": 1500,
+                "params": {
+                  "volume": 20,
+                  "sections": "1",
+                  "shape": "round",
+                  "construction": "frame",
+                  "insulated": null,
+                  "suspension": "spring",
+                  "ssu": "1500",
+                  "axles": null,
+                  "axle": null,
+                  "tyres": "425",
+                  "pump": "pnr-124d",
+                  "drive": null,
+                  "uvt": null,
+                  "neck": null,
+                  "chassis": [],
+                  "kit": null,
+                  "stock": null,
+                  "purpose": "vacuum",
+                  "chassisLabels": []
+                }
+              },
+              {
+                "id": "model-324",
+                "model": "ППЦВ-20",
+                "code": "92052",
+                "ssuMm": 1500,
+                "params": {
+                  "volume": 20,
+                  "sections": "1",
+                  "shape": "round",
+                  "construction": "frame",
+                  "insulated": null,
+                  "suspension": "spring",
+                  "ssu": "1500",
+                  "axles": null,
+                  "axle": null,
+                  "tyres": "425",
+                  "pump": "vr-8-3",
+                  "drive": null,
+                  "uvt": null,
+                  "neck": null,
+                  "chassis": [],
+                  "kit": null,
+                  "stock": null,
+                  "purpose": "vacuum",
+                  "chassisLabels": []
+                }
+              },
+              {
+                "id": "model-325",
+                "model": "ППЦВ-20",
+                "code": "92053",
+                "ssuMm": 1500,
+                "params": {
+                  "volume": 20,
+                  "sections": "1",
+                  "shape": "round",
+                  "construction": "frame",
+                  "insulated": null,
+                  "suspension": "air",
+                  "ssu": "1500",
+                  "axles": null,
+                  "axle": null,
+                  "tyres": "425",
+                  "pump": "pnr-124d",
+                  "drive": null,
+                  "uvt": null,
+                  "neck": null,
+                  "chassis": [],
+                  "kit": null,
+                  "stock": null,
+                  "purpose": "vacuum",
+                  "chassisLabels": []
+                }
+              },
+              {
+                "id": "model-326",
+                "model": "ППЦВ-20",
+                "code": "92054",
+                "ssuMm": null,
+                "params": {
+                  "volume": 20,
+                  "sections": "1",
+                  "shape": null,
+                  "construction": null,
+                  "insulated": null,
+                  "suspension": null,
+                  "ssu": null,
+                  "axles": null,
+                  "axle": null,
+                  "tyres": null,
+                  "pump": null,
+                  "drive": null,
+                  "uvt": null,
+                  "neck": null,
+                  "chassis": [],
+                  "kit": null,
+                  "stock": null,
+                  "purpose": "vacuum",
+                  "chassisLabels": []
+                }
+              },
+              {
+                "id": "model-327",
+                "model": "ППЦВ-20",
+                "code": "92055",
+                "ssuMm": 1500,
+                "params": {
+                  "volume": 20,
+                  "sections": "1",
+                  "shape": "round",
+                  "construction": "frame",
+                  "insulated": null,
+                  "suspension": "spring",
+                  "ssu": "1500",
+                  "axles": null,
+                  "axle": null,
+                  "tyres": "425",
+                  "pump": "pnr-124d",
+                  "drive": null,
+                  "uvt": null,
+                  "neck": null,
+                  "chassis": [],
+                  "kit": null,
+                  "stock": null,
+                  "purpose": "vacuum",
+                  "chassisLabels": []
+                }
+              },
+              {
+                "id": "model-328",
+                "model": "ППЦВ-20",
+                "code": "92056",
+                "ssuMm": null,
+                "params": {
+                  "volume": 20,
+                  "sections": "1",
+                  "shape": null,
+                  "construction": null,
+                  "insulated": null,
+                  "suspension": null,
+                  "ssu": null,
+                  "axles": null,
+                  "axle": null,
+                  "tyres": null,
+                  "pump": null,
+                  "drive": null,
+                  "uvt": null,
+                  "neck": null,
+                  "chassis": [],
+                  "kit": null,
+                  "stock": null,
+                  "purpose": "vacuum",
+                  "chassisLabels": []
+                }
+              },
+              {
+                "id": "model-329",
+                "model": "ППЦВ-20",
+                "code": "92057",
+                "ssuMm": 1500,
+                "params": {
+                  "volume": 20,
+                  "sections": "1",
+                  "shape": "round",
+                  "construction": "frame",
+                  "insulated": null,
+                  "suspension": "air",
+                  "ssu": "1500",
+                  "axles": null,
+                  "axle": null,
+                  "tyres": "425",
+                  "pump": "pnr-124d",
+                  "drive": null,
+                  "uvt": null,
+                  "neck": null,
+                  "chassis": [],
+                  "kit": null,
+                  "stock": null,
+                  "purpose": "vacuum",
+                  "chassisLabels": []
+                }
+              },
+              {
+                "id": "model-330",
+                "model": "ППЦВ-20",
+                "code": "92058",
+                "ssuMm": 1500,
+                "params": {
+                  "volume": 20,
+                  "sections": "1",
+                  "shape": "round",
+                  "construction": "frame",
+                  "insulated": null,
+                  "suspension": "air",
+                  "ssu": "1500",
+                  "axles": null,
+                  "axle": null,
+                  "tyres": "425",
+                  "pump": "vr-8-3",
+                  "drive": null,
+                  "uvt": null,
+                  "neck": null,
+                  "chassis": [],
+                  "kit": null,
+                  "stock": null,
+                  "purpose": "vacuum",
+                  "chassisLabels": []
+                }
+              }
+            ],
+            "briefCharacteristics": {
+              "title": "Краткие характеристики",
+              "items": [
+                { "id": "crossSection", "label": "Сечение", "values": ["Круг"] },
+                { "id": "suspension", "label": "Подвеска", "values": ["Пневмо", "Рессорная"] },
+                { "id": "brakes", "label": "Тормоза", "values": ["Дисковые", "Барабанные"] },
+                {
+                  "id": "axleCount",
+                  "label": "Количество осей",
+                  "values": [2],
+                  "source": "characteristics.axleCountsByVolume",
+                  "status": "specified"
+                },
+                { "id": "axles", "label": "Оси", "values": ["BPW", "PLT"] },
+                { "id": "tyres", "label": "Шины", "values": ["385/65R22,5", "425/85R21"] },
+                { "id": "construction", "label": "Особенность конструкции", "values": ["Рамная"] },
+                {
+                  "id": "ssuHeight",
+                  "label": "Высота ССУ",
+                  "values": ["1500 мм"],
+                  "source": "catalog.params.byCard"
+                },
+                { "id": "material", "label": "Материал", "values": ["Сталь 09Г2С"] },
+                { "id": "thickness", "label": "Толщина", "values": ["5 мм"] },
+                {
+                  "id": "openingRear",
+                  "label": "Открывающееся заднее дно",
+                  "values": ["Отсутствует", "Имеется"]
+                },
+                { "id": "pump", "label": "Насос", "values": ["ВР-8/3", "PNR-124", "PVT-200"] },
+                {
+                  "id": "dangerousGoodsEquipment",
+                  "label": "Оборудование для перевозки ЛВЖ (ДОПОГ)",
+                  "values": ["В наличии"]
+                }
+              ]
+            },
+            "optionalEquipment": { "title": "Опции", "items": [] },
+            "fullCharacteristics": {
+              "title": "Технические характеристики",
+              "documentHref": "/downloads/semitrailer-vacuum-20-1-specifications.docx",
+              "groups": [
+                {
+                  "id": "tank",
+                  "title": "Цистерна",
+                  "items": [
+                    { "label": "Вместимость цистерны", "value": "20 м³" },
+                    { "label": "Количество секций", "value": "1" },
+                    { "label": "Сечение цистерны", "value": "Круглое, переменное" },
+                    { "label": "Материал цистерны", "value": "Сталь 09Г2С" },
+                    { "label": "Толщина обечайки и днищ", "value": "5 мм" }
+                  ]
+                },
+                {
+                  "id": "tank-construction",
+                  "title": "Конструкция цистерны",
+                  "items": [
+                    { "label": "Сварка цистерны", "value": "Автоматическая" },
+                    { "label": "Днища", "value": "Торосферические холоднокатаные" },
+                    {
+                      "label": "Волнорезы",
+                      "value": "Фланжированные холоднокатаные, с инспекционными люками-лазами; площадь перекрытия волнореза не менее 70 %"
+                    },
+                    { "label": "Шпангоуты", "value": "Наружные" },
+                    { "label": "Бронелисты", "value": "В зоне ложементов" },
+                    {
+                      "label": "Горловина цистерны",
+                      "value": "1 шт., Ø500 мм, расположена в передней части цистерны"
+                    },
+                    {
+                      "label": "Указатель уровня налива",
+                      "value": "Объёмное смотровое окно на заднем днище"
+                    },
+                    { "label": "Люк для зачистки цистерны", "value": "Ø200 мм" },
+                    { "label": "Задний слив", "value": "Через приёмный лючок АНМ-53" },
+                    { "label": "Крышка горловины", "value": "Стальная, с поплавковым клапаном" },
+                    {
+                      "label": "Предохранительные клапаны",
+                      "value": "Клапан ограничения давления и клапан ограничения вакуума"
+                    },
+                    { "label": "Лестница", "value": "Алюминиевая, в передней части цистерны" },
+                    {
+                      "label": "Площадка обслуживания",
+                      "value": "Из перфорированного оцинкованного листа"
+                    },
+                    {
+                      "label": "Поручень",
+                      "value": "Алюминиевый складной, высотой 1 м, приводимый в действие с уровня земли"
+                    },
+                    {
+                      "label": "Фара-прожектор",
+                      "value": "Светодиодная, для освещения рабочего места"
+                    },
+                    {
+                      "label": "Мановакуумметр",
+                      "value": "Для определения разрежения и давления в цистерне"
+                    },
+                    { "label": "Крепление цистерны к раме", "value": "С помощью стяжных лент" },
+                    {
+                      "label": "Окраска цистерны",
+                      "value": "Эпоксидный антикоррозионный грунт и глянцевая эмаль оранжевого цвета, надпись «Огнеопасно» с трёх сторон"
+                    }
+                  ]
+                },
+                {
+                  "id": "chassis",
+                  "title": "Шасси полуприцепа",
+                  "items": [
+                    { "label": "Особенность конструкции", "value": "Рамная" },
+                    {
+                      "label": "Рама",
+                      "value": "Стальная, переменного сечения, из сварного профиля с дополнительными усилителями"
+                    },
+                    { "label": "Подвеска", "value": "Пневматическая / Рессорная" },
+                    { "label": "Количество осей", "value": "2" },
+                    {
+                      "label": "Оси",
+                      "value": "BPW грузоподъёмностью 12 т / PLT грузоподъёмностью 12 т"
+                    },
+                    { "label": "Шины", "value": "385/65R22,5 / 425/85R21 NORTEC TR-1260" },
+                    { "label": "Высота ССУ", "value": "1500 мм" },
+                    { "label": "Опорные устройства", "value": "BPW грузоподъёмностью 24/50 т" },
+                    { "label": "Шкворень", "value": "2 дюйма" },
+                    {
+                      "label": "Тормозная система",
+                      "value": "Дискового типа с АБС / Барабанного типа с АБС"
+                    },
+                    {
+                      "label": "Электрооборудование",
+                      "value": "Электропроводка с одной 15-клеммовой розеткой и розеткой ABS"
+                    },
+                    { "label": "Держатель запасного колеса", "value": "Корзина под 1 колесо" },
+                    {
+                      "label": "Боковое защитное устройство",
+                      "value": "С двух сторон, регулируемое по высоте"
+                    },
+                    {
+                      "label": "Заднее защитное устройство",
+                      "value": "Нерегулируемое, с установленными задними фонарями"
+                    },
+                    { "label": "Крылья задней тележки", "value": "Пластиковые, с брызговиками" }
+                  ]
+                },
+                {
+                  "id": "equipment",
+                  "title": "Оборудование полуприцепа-цистерны",
+                  "items": [
+                    { "label": "Насосная установка", "value": "ВР-8/3 / PNR-124 / PVT-200" },
+                    {
+                      "label": "Производительность насоса по воздуху",
+                      "value": "ВР-8/3 — 480 м³/ч / PNR-124 — 744 м³/ч при 1300 об/мин / PVT-200 — до 1280 м³/ч при 4200 об/мин и разрежении 0 %; зависит от оборотов и разрежения"
+                    },
+                    { "label": "Привод насоса", "value": "Гидравлический от тягача" },
+                    {
+                      "label": "Пеналы для рукавов",
+                      "value": "Металлические короба по обеим сторонам цистерны"
+                    },
+                    { "label": "Рукав напорно-всасывающий", "value": "1 шт., Ду100, L = 6 м" },
+                    { "label": "Противооткатные упоры", "value": "Пластиковые, 2 шт." }
+                  ]
+                },
+                {
+                  "id": "adr",
+                  "title": "Оборудование для перевозки ЛВЖ (ДОПОГ)",
+                  "items": [
+                    { "label": "Ящик для песка", "value": "Пластиковый, 1 шт." },
+                    { "label": "Огнетушители", "value": "ОП-6 в пластиковых контейнерах, 2 шт." },
+                    { "label": "Катушка заземления", "value": "С тросом и клином" },
+                    { "label": "Походное заземление", "value": "Цепь походного заземления" },
+                    { "label": "Экранирование электропроводки", "value": "Гофрой" },
+                    {
+                      "label": "Держатель таблички «Опасный груз»",
+                      "value": "1 шт. на заднем днище"
+                    },
+                    { "label": "Знаки опасности", "value": "Маркировка цистерны по ДОПОГ" },
+                    { "label": "Световозвращающая маркировка", "value": "По ДОПОГ" }
+                  ]
+                }
+              ]
+            }
+          },
+          {
+            "id": "semitrailer-vacuum-24-1",
+            "designation": "24/1",
+            "volume": 24,
+            "sections": 1,
+            "availableSsuMm": [1500],
+            "photos": [
+              "ppcv-retouched-4a1d1f2a063c.webp",
+              "ppcv-retouched-25b4f07c9535.webp",
+              "ppcv-retouched-4c5ef42878b1.webp",
+              "ppcv-retouched-5edc57332f64.webp",
+              "ppcv-retouched-f28f727cf388.webp",
+              "ppcv-retouched-c6d035dc38c7.webp",
+              "ppcv-retouched-2e088bdc50e9.webp"
+            ],
+            "sourceItems": [
+              {
+                "id": "model-311",
+                "model": "ППЦВ-24",
+                "code": "92414",
+                "ssuMm": 1500,
+                "params": {
+                  "volume": 24,
+                  "sections": "1",
+                  "shape": "round",
+                  "construction": "frame",
+                  "insulated": null,
+                  "suspension": "air",
+                  "ssu": "1500",
+                  "axles": null,
+                  "axle": null,
+                  "tyres": "425",
+                  "pump": "vr-8-3",
+                  "drive": null,
+                  "uvt": null,
+                  "neck": null,
+                  "chassis": [],
+                  "kit": null,
+                  "stock": null,
+                  "purpose": "vacuum",
+                  "chassisLabels": []
+                }
+              },
+              {
+                "id": "model-312",
+                "model": "ППЦВ-24",
+                "code": "92413",
+                "ssuMm": 1500,
+                "params": {
+                  "volume": 24,
+                  "sections": "1",
+                  "shape": "round",
+                  "construction": "frame",
+                  "insulated": null,
+                  "suspension": "air",
+                  "ssu": "1500",
+                  "axles": null,
+                  "axle": null,
+                  "tyres": "425",
+                  "pump": "pnr-124d",
+                  "drive": null,
+                  "uvt": null,
+                  "neck": null,
+                  "chassis": [],
+                  "kit": null,
+                  "stock": null,
+                  "purpose": "vacuum",
+                  "chassisLabels": []
+                }
+              },
+              {
+                "id": "model-313",
+                "model": "ППЦВ-24",
+                "code": "92412",
+                "ssuMm": 1500,
+                "params": {
+                  "volume": 24,
+                  "sections": "1",
+                  "shape": "round",
+                  "construction": "frame",
+                  "insulated": null,
+                  "suspension": "spring",
+                  "ssu": "1500",
+                  "axles": null,
+                  "axle": null,
+                  "tyres": "425",
+                  "pump": "vr-8-3",
+                  "drive": null,
+                  "uvt": null,
+                  "neck": null,
+                  "chassis": [],
+                  "kit": null,
+                  "stock": null,
+                  "purpose": "vacuum",
+                  "chassisLabels": []
+                }
+              },
+              {
+                "id": "model-314",
+                "model": "ППЦВ-24",
+                "code": "92411",
+                "ssuMm": 1500,
+                "params": {
+                  "volume": 24,
+                  "sections": "1",
+                  "shape": "round",
+                  "construction": "frame",
+                  "insulated": null,
+                  "suspension": "spring",
+                  "ssu": "1500",
+                  "axles": null,
+                  "axle": null,
+                  "tyres": "425",
+                  "pump": "pnr-124d",
+                  "drive": null,
+                  "uvt": null,
+                  "neck": null,
+                  "chassis": [],
+                  "kit": null,
+                  "stock": null,
+                  "purpose": "vacuum",
+                  "chassisLabels": []
+                }
+              },
+              {
+                "id": "model-613",
+                "model": "ППЦВ-24-ОД",
+                "code": "92421",
+                "ssuMm": 1500,
+                "params": {
+                  "volume": 24,
+                  "sections": "1",
+                  "shape": "round",
+                  "construction": "frame",
+                  "insulated": null,
+                  "suspension": "spring",
+                  "ssu": "1500",
+                  "axles": null,
+                  "axle": null,
+                  "tyres": "425",
+                  "pump": "pnr-124d",
+                  "drive": null,
+                  "uvt": null,
+                  "neck": null,
+                  "chassis": [],
+                  "kit": null,
+                  "stock": null,
+                  "purpose": "vacuum",
+                  "chassisLabels": []
+                }
+              },
+              {
+                "id": "model-614",
+                "model": "ППЦВ-24-ОД",
+                "code": "92422",
+                "ssuMm": 1500,
+                "params": {
+                  "volume": 24,
+                  "sections": "1",
+                  "shape": "round",
+                  "construction": "frame",
+                  "insulated": null,
+                  "suspension": "spring",
+                  "ssu": "1500",
+                  "axles": null,
+                  "axle": null,
+                  "tyres": "425",
+                  "pump": "vr-8-3",
+                  "drive": null,
+                  "uvt": null,
+                  "neck": null,
+                  "chassis": [],
+                  "kit": null,
+                  "stock": null,
+                  "purpose": "vacuum",
+                  "chassisLabels": []
+                }
+              },
+              {
+                "id": "model-615",
+                "model": "ППЦВ-24-ОД",
+                "code": "92423",
+                "ssuMm": 1500,
+                "params": {
+                  "volume": 24,
+                  "sections": "1",
+                  "shape": "round",
+                  "construction": "frame",
+                  "insulated": null,
+                  "suspension": "air",
+                  "ssu": "1500",
+                  "axles": null,
+                  "axle": null,
+                  "tyres": "425",
+                  "pump": "pnr-124d",
+                  "drive": null,
+                  "uvt": null,
+                  "neck": null,
+                  "chassis": [],
+                  "kit": null,
+                  "stock": null,
+                  "purpose": "vacuum",
+                  "chassisLabels": []
+                }
+              },
+              {
+                "id": "model-616",
+                "model": "ППЦВ-24-ОД",
+                "code": "92424",
+                "ssuMm": 1500,
+                "params": {
+                  "volume": 24,
+                  "sections": "1",
+                  "shape": "round",
+                  "construction": "frame",
+                  "insulated": null,
+                  "suspension": "air",
+                  "ssu": "1500",
+                  "axles": null,
+                  "axle": null,
+                  "tyres": "425",
+                  "pump": "vr-8-3",
+                  "drive": null,
+                  "uvt": null,
+                  "neck": null,
+                  "chassis": [],
+                  "kit": null,
+                  "stock": null,
+                  "purpose": "vacuum",
+                  "chassisLabels": []
+                }
+              },
+              {
+                "id": "model-617",
+                "model": "ППЦВ-24-ОД",
+                "code": "92425",
+                "ssuMm": 1500,
+                "params": {
+                  "volume": 24,
+                  "sections": "1",
+                  "shape": "round",
+                  "construction": "frame",
+                  "insulated": null,
+                  "suspension": "spring",
+                  "ssu": "1500",
+                  "axles": null,
+                  "axle": null,
+                  "tyres": "425",
+                  "pump": "pnr-124d",
+                  "drive": null,
+                  "uvt": null,
+                  "neck": null,
+                  "chassis": [],
+                  "kit": null,
+                  "stock": null,
+                  "purpose": "vacuum",
+                  "chassisLabels": []
+                }
+              },
+              {
+                "id": "model-618",
+                "model": "ППЦВ-24-ОД",
+                "code": "92426",
+                "ssuMm": 1500,
+                "params": {
+                  "volume": 24,
+                  "sections": "1",
+                  "shape": "round",
+                  "construction": "frame",
+                  "insulated": null,
+                  "suspension": "spring",
+                  "ssu": "1500",
+                  "axles": null,
+                  "axle": null,
+                  "tyres": "425",
+                  "pump": "vr-8-3",
+                  "drive": null,
+                  "uvt": null,
+                  "neck": null,
+                  "chassis": [],
+                  "kit": null,
+                  "stock": null,
+                  "purpose": "vacuum",
+                  "chassisLabels": []
+                }
+              },
+              {
+                "id": "model-619",
+                "model": "ППЦВ-24-ОД",
+                "code": "92427",
+                "ssuMm": 1500,
+                "params": {
+                  "volume": 24,
+                  "sections": "1",
+                  "shape": "round",
+                  "construction": "frame",
+                  "insulated": null,
+                  "suspension": "air",
+                  "ssu": "1500",
+                  "axles": null,
+                  "axle": null,
+                  "tyres": "425",
+                  "pump": "pnr-124d",
+                  "drive": null,
+                  "uvt": null,
+                  "neck": null,
+                  "chassis": [],
+                  "kit": null,
+                  "stock": null,
+                  "purpose": "vacuum",
+                  "chassisLabels": []
+                }
+              },
+              {
+                "id": "model-620",
+                "model": "ППЦВ-24-ОД",
+                "code": "92428",
+                "ssuMm": 1500,
+                "params": {
+                  "volume": 24,
+                  "sections": "1",
+                  "shape": "round",
+                  "construction": "frame",
+                  "insulated": null,
+                  "suspension": "air",
+                  "ssu": "1500",
+                  "axles": null,
+                  "axle": null,
+                  "tyres": "425",
+                  "pump": "vr-8-3",
+                  "drive": null,
+                  "uvt": null,
+                  "neck": null,
+                  "chassis": [],
+                  "kit": null,
+                  "stock": null,
+                  "purpose": "vacuum",
+                  "chassisLabels": []
+                }
+              },
+              {
+                "id": "model-621",
+                "model": "ППЦВ-24",
+                "code": "92415",
+                "ssuMm": 1500,
+                "params": {
+                  "volume": 24,
+                  "sections": "1",
+                  "shape": "round",
+                  "construction": "frame",
+                  "insulated": null,
+                  "suspension": "spring",
+                  "ssu": "1500",
+                  "axles": null,
+                  "axle": null,
+                  "tyres": "425",
+                  "pump": "pnr-124d",
+                  "drive": null,
+                  "uvt": null,
+                  "neck": null,
+                  "chassis": [],
+                  "kit": null,
+                  "stock": null,
+                  "purpose": "vacuum",
+                  "chassisLabels": []
+                }
+              },
+              {
+                "id": "model-622",
+                "model": "ППЦВ-24",
+                "code": "92416",
+                "ssuMm": 1500,
+                "params": {
+                  "volume": 24,
+                  "sections": "1",
+                  "shape": "round",
+                  "construction": "frame",
+                  "insulated": null,
+                  "suspension": "spring",
+                  "ssu": "1500",
+                  "axles": null,
+                  "axle": null,
+                  "tyres": "425",
+                  "pump": "vr-8-3",
+                  "drive": null,
+                  "uvt": null,
+                  "neck": null,
+                  "chassis": [],
+                  "kit": null,
+                  "stock": null,
+                  "purpose": "vacuum",
+                  "chassisLabels": []
+                }
+              },
+              {
+                "id": "model-623",
+                "model": "ППЦВ-24",
+                "code": "92417",
+                "ssuMm": 1500,
+                "params": {
+                  "volume": 24,
+                  "sections": "1",
+                  "shape": "round",
+                  "construction": "frame",
+                  "insulated": null,
+                  "suspension": "air",
+                  "ssu": "1500",
+                  "axles": null,
+                  "axle": null,
+                  "tyres": "425",
+                  "pump": "pnr-124d",
+                  "drive": null,
+                  "uvt": null,
+                  "neck": null,
+                  "chassis": [],
+                  "kit": null,
+                  "stock": null,
+                  "purpose": "vacuum",
+                  "chassisLabels": []
+                }
+              },
+              {
+                "id": "model-624",
+                "model": "ППЦВ-24",
+                "code": "92418",
+                "ssuMm": 1500,
+                "params": {
+                  "volume": 24,
+                  "sections": "1",
+                  "shape": "round",
+                  "construction": "frame",
+                  "insulated": null,
+                  "suspension": "air",
+                  "ssu": "1500",
+                  "axles": null,
+                  "axle": null,
+                  "tyres": "425",
+                  "pump": "vr-8-3",
+                  "drive": null,
+                  "uvt": null,
+                  "neck": null,
+                  "chassis": [],
+                  "kit": null,
+                  "stock": null,
+                  "purpose": "vacuum",
+                  "chassisLabels": []
+                }
+              }
+            ],
+            "briefCharacteristics": {
+              "title": "Краткие характеристики",
+              "items": [
+                { "id": "crossSection", "label": "Сечение", "values": ["Круг"] },
+                { "id": "suspension", "label": "Подвеска", "values": ["Пневмо", "Рессорная"] },
+                { "id": "brakes", "label": "Тормоза", "values": ["Дисковые", "Барабанные"] },
+                {
+                  "id": "axleCount",
+                  "label": "Количество осей",
+                  "values": [2],
+                  "source": "characteristics.axleCountsByVolume",
+                  "status": "specified"
+                },
+                { "id": "axles", "label": "Оси", "values": ["BPW", "PLT"] },
+                { "id": "tyres", "label": "Шины", "values": ["385/65R22,5", "425/85R21"] },
+                { "id": "construction", "label": "Особенность конструкции", "values": ["Рамная"] },
+                {
+                  "id": "ssuHeight",
+                  "label": "Высота ССУ",
+                  "values": ["1500 мм"],
+                  "source": "catalog.params.byCard"
+                },
+                { "id": "material", "label": "Материал", "values": ["Сталь 09Г2С"] },
+                { "id": "thickness", "label": "Толщина", "values": ["5 мм"] },
+                {
+                  "id": "openingRear",
+                  "label": "Открывающееся заднее дно",
+                  "values": ["Отсутствует", "Имеется"]
+                },
+                { "id": "pump", "label": "Насос", "values": ["ВР-8/3", "PNR-124", "PVT-200"] },
+                {
+                  "id": "dangerousGoodsEquipment",
+                  "label": "Оборудование для перевозки ЛВЖ (ДОПОГ)",
+                  "values": ["В наличии"]
+                }
+              ]
+            },
+            "optionalEquipment": { "title": "Опции", "items": [] },
+            "fullCharacteristics": {
+              "title": "Технические характеристики",
+              "documentHref": "/downloads/semitrailer-vacuum-24-1-specifications.docx",
+              "groups": [
+                {
+                  "id": "tank",
+                  "title": "Цистерна",
+                  "items": [
+                    { "label": "Вместимость цистерны", "value": "24 м³" },
+                    { "label": "Количество секций", "value": "1" },
+                    { "label": "Сечение цистерны", "value": "Круглое, переменное" },
+                    { "label": "Материал цистерны", "value": "Сталь 09Г2С" },
+                    { "label": "Толщина обечайки и днищ", "value": "5 мм" }
+                  ]
+                },
+                {
+                  "id": "tank-construction",
+                  "title": "Конструкция цистерны",
+                  "items": [
+                    { "label": "Сварка цистерны", "value": "Автоматическая" },
+                    { "label": "Днища", "value": "Торосферические холоднокатаные" },
+                    {
+                      "label": "Волнорезы",
+                      "value": "Фланжированные холоднокатаные, с инспекционными люками-лазами; площадь перекрытия волнореза не менее 70 %"
+                    },
+                    { "label": "Шпангоуты", "value": "Наружные" },
+                    { "label": "Бронелисты", "value": "В зоне ложементов" },
+                    {
+                      "label": "Горловина цистерны",
+                      "value": "1 шт., Ø500 мм, расположена в передней части цистерны"
+                    },
+                    {
+                      "label": "Указатель уровня налива",
+                      "value": "Объёмное смотровое окно на заднем днище"
+                    },
+                    { "label": "Люк для зачистки цистерны", "value": "Ø200 мм" },
+                    { "label": "Задний слив", "value": "Через приёмный лючок АНМ-53" },
+                    { "label": "Крышка горловины", "value": "Стальная, с поплавковым клапаном" },
+                    {
+                      "label": "Предохранительные клапаны",
+                      "value": "Клапан ограничения давления и клапан ограничения вакуума"
+                    },
+                    { "label": "Лестница", "value": "Алюминиевая, в передней части цистерны" },
+                    {
+                      "label": "Площадка обслуживания",
+                      "value": "Из перфорированного оцинкованного листа"
+                    },
+                    {
+                      "label": "Поручень",
+                      "value": "Алюминиевый складной, высотой 1 м, приводимый в действие с уровня земли"
+                    },
+                    {
+                      "label": "Фара-прожектор",
+                      "value": "Светодиодная, для освещения рабочего места"
+                    },
+                    {
+                      "label": "Мановакуумметр",
+                      "value": "Для определения разрежения и давления в цистерне"
+                    },
+                    { "label": "Крепление цистерны к раме", "value": "С помощью стяжных лент" },
+                    {
+                      "label": "Окраска цистерны",
+                      "value": "Эпоксидный антикоррозионный грунт и глянцевая эмаль оранжевого цвета, надпись «Огнеопасно» с трёх сторон"
+                    }
+                  ]
+                },
+                {
+                  "id": "chassis",
+                  "title": "Шасси полуприцепа",
+                  "items": [
+                    { "label": "Особенность конструкции", "value": "Рамная" },
+                    {
+                      "label": "Рама",
+                      "value": "Стальная, переменного сечения, из сварного профиля с дополнительными усилителями"
+                    },
+                    { "label": "Подвеска", "value": "Пневматическая / Рессорная" },
+                    { "label": "Количество осей", "value": "2" },
+                    {
+                      "label": "Оси",
+                      "value": "BPW грузоподъёмностью 12 т / PLT грузоподъёмностью 12 т"
+                    },
+                    { "label": "Шины", "value": "385/65R22,5 / 425/85R21 NORTEC TR-1260" },
+                    { "label": "Высота ССУ", "value": "1500 мм" },
+                    { "label": "Опорные устройства", "value": "BPW грузоподъёмностью 24/50 т" },
+                    { "label": "Шкворень", "value": "2 дюйма" },
+                    {
+                      "label": "Тормозная система",
+                      "value": "Дискового типа с АБС / Барабанного типа с АБС"
+                    },
+                    {
+                      "label": "Электрооборудование",
+                      "value": "Электропроводка с одной 15-клеммовой розеткой и розеткой ABS"
+                    },
+                    { "label": "Держатель запасного колеса", "value": "Корзина под 1 колесо" },
+                    {
+                      "label": "Боковое защитное устройство",
+                      "value": "С двух сторон, регулируемое по высоте"
+                    },
+                    {
+                      "label": "Заднее защитное устройство",
+                      "value": "Нерегулируемое, с установленными задними фонарями"
+                    },
+                    { "label": "Крылья задней тележки", "value": "Пластиковые, с брызговиками" }
+                  ]
+                },
+                {
+                  "id": "equipment",
+                  "title": "Оборудование полуприцепа-цистерны",
+                  "items": [
+                    { "label": "Насосная установка", "value": "ВР-8/3 / PNR-124 / PVT-200" },
+                    {
+                      "label": "Производительность насоса по воздуху",
+                      "value": "ВР-8/3 — 480 м³/ч / PNR-124 — 744 м³/ч при 1300 об/мин / PVT-200 — до 1280 м³/ч при 4200 об/мин и разрежении 0 %; зависит от оборотов и разрежения"
+                    },
+                    { "label": "Привод насоса", "value": "Гидравлический от тягача" },
+                    {
+                      "label": "Пеналы для рукавов",
+                      "value": "Металлические короба по обеим сторонам цистерны"
+                    },
+                    { "label": "Рукав напорно-всасывающий", "value": "1 шт., Ду100, L = 6 м" },
+                    { "label": "Противооткатные упоры", "value": "Пластиковые, 2 шт." }
+                  ]
+                },
+                {
+                  "id": "adr",
+                  "title": "Оборудование для перевозки ЛВЖ (ДОПОГ)",
+                  "items": [
+                    { "label": "Ящик для песка", "value": "Пластиковый, 1 шт." },
+                    { "label": "Огнетушители", "value": "ОП-6 в пластиковых контейнерах, 2 шт." },
+                    { "label": "Катушка заземления", "value": "С тросом и клином" },
+                    { "label": "Походное заземление", "value": "Цепь походного заземления" },
+                    { "label": "Экранирование электропроводки", "value": "Гофрой" },
+                    {
+                      "label": "Держатель таблички «Опасный груз»",
+                      "value": "1 шт. на заднем днище"
+                    },
+                    { "label": "Знаки опасности", "value": "Маркировка цистерны по ДОПОГ" },
+                    { "label": "Световозвращающая маркировка", "value": "По ДОПОГ" }
+                  ]
+                }
+              ]
+            }
+          },
+          {
+            "id": "semitrailer-vacuum-30-1",
+            "designation": "30/1",
+            "volume": 30,
+            "sections": 1,
+            "availableSsuMm": [1350],
+            "photos": [
+              "ppcv-retouched-2c41ec651313.webp",
+              "ppcv-retouched-2e088bdc50e9.webp",
+              "ppcv-retouched-c6d035dc38c7.webp"
+            ],
+            "sourceItems": [
+              {
+                "id": "model-307",
+                "model": "ППЦВ-30",
+                "code": "93026",
+                "ssuMm": 1350,
+                "params": {
+                  "volume": 30,
+                  "sections": "1",
+                  "shape": "round",
+                  "construction": "frame",
+                  "insulated": null,
+                  "suspension": "air",
+                  "ssu": "1350",
+                  "axles": null,
+                  "axle": null,
+                  "tyres": "385",
+                  "pump": "vr-8-3",
+                  "drive": null,
+                  "uvt": null,
+                  "neck": null,
+                  "chassis": [],
+                  "kit": null,
+                  "stock": null,
+                  "purpose": "vacuum",
+                  "chassisLabels": []
+                }
+              },
+              {
+                "id": "model-308",
+                "model": "ППЦВ-30",
+                "code": "93025",
+                "ssuMm": 1350,
+                "params": {
+                  "volume": 30,
+                  "sections": "1",
+                  "shape": "round",
+                  "construction": "frame",
+                  "insulated": null,
+                  "suspension": "air",
+                  "ssu": "1350",
+                  "axles": null,
+                  "axle": null,
+                  "tyres": "385",
+                  "pump": "pnr-124d",
+                  "drive": null,
+                  "uvt": null,
+                  "neck": null,
+                  "chassis": [],
+                  "kit": null,
+                  "stock": null,
+                  "purpose": "vacuum",
+                  "chassisLabels": []
+                }
+              },
+              {
+                "id": "model-309",
+                "model": "ППЦВ-30",
+                "code": "93028",
+                "ssuMm": 1350,
+                "params": {
+                  "volume": 30,
+                  "sections": "1",
+                  "shape": "round",
+                  "construction": "frame",
+                  "insulated": null,
+                  "suspension": "spring",
+                  "ssu": "1350",
+                  "axles": null,
+                  "axle": null,
+                  "tyres": "385",
+                  "pump": "vr-8-3",
+                  "drive": null,
+                  "uvt": null,
+                  "neck": null,
+                  "chassis": [],
+                  "kit": null,
+                  "stock": null,
+                  "purpose": "vacuum",
+                  "chassisLabels": []
+                }
+              },
+              {
+                "id": "model-310",
+                "model": "ППЦВ-30",
+                "code": "93027",
+                "ssuMm": 1350,
+                "params": {
+                  "volume": 30,
+                  "sections": "1",
+                  "shape": "round",
+                  "construction": "frame",
+                  "insulated": null,
+                  "suspension": "spring",
+                  "ssu": "1350",
+                  "axles": null,
+                  "axle": null,
+                  "tyres": "385",
+                  "pump": "pnr-124d",
+                  "drive": null,
+                  "uvt": null,
+                  "neck": null,
+                  "chassis": [],
+                  "kit": null,
+                  "stock": null,
+                  "purpose": "vacuum",
+                  "chassisLabels": []
+                }
+              }
+            ],
+            "briefCharacteristics": {
+              "title": "Краткие характеристики",
+              "items": [
+                { "id": "crossSection", "label": "Сечение", "values": ["Круг"] },
+                { "id": "suspension", "label": "Подвеска", "values": ["Пневмо", "Рессорная"] },
+                { "id": "brakes", "label": "Тормоза", "values": ["Дисковые", "Барабанные"] },
+                {
+                  "id": "axleCount",
+                  "label": "Количество осей",
+                  "values": [3],
+                  "source": "characteristics.axleCountsByVolume",
+                  "status": "specified"
+                },
+                { "id": "axles", "label": "Оси", "values": ["BPW", "PLT"] },
+                { "id": "tyres", "label": "Шины", "values": ["385/65R22,5", "425/85R21"] },
+                { "id": "construction", "label": "Особенность конструкции", "values": ["Рамная"] },
+                {
+                  "id": "ssuHeight",
+                  "label": "Высота ССУ",
+                  "values": ["1350 мм"],
+                  "source": "catalog.params.byCard"
+                },
+                { "id": "material", "label": "Материал", "values": ["Сталь 09Г2С"] },
+                { "id": "thickness", "label": "Толщина", "values": ["5 мм"] },
+                {
+                  "id": "openingRear",
+                  "label": "Открывающееся заднее дно",
+                  "values": ["Отсутствует", "Имеется"]
+                },
+                { "id": "pump", "label": "Насос", "values": ["ВР-8/3", "PNR-124", "PVT-200"] },
+                {
+                  "id": "dangerousGoodsEquipment",
+                  "label": "Оборудование для перевозки ЛВЖ (ДОПОГ)",
+                  "values": ["В наличии"]
+                }
+              ]
+            },
+            "optionalEquipment": { "title": "Опции", "items": [] },
+            "fullCharacteristics": {
+              "title": "Технические характеристики",
+              "documentHref": "/downloads/semitrailer-vacuum-30-1-specifications.docx",
+              "groups": [
+                {
+                  "id": "tank",
+                  "title": "Цистерна",
+                  "items": [
+                    { "label": "Вместимость цистерны", "value": "30 м³" },
+                    { "label": "Количество секций", "value": "1" },
+                    { "label": "Сечение цистерны", "value": "Круглое, переменное" },
+                    { "label": "Материал цистерны", "value": "Сталь 09Г2С" },
+                    { "label": "Толщина обечайки и днищ", "value": "5 мм" }
+                  ]
+                },
+                {
+                  "id": "tank-construction",
+                  "title": "Конструкция цистерны",
+                  "items": [
+                    { "label": "Сварка цистерны", "value": "Автоматическая" },
+                    { "label": "Днища", "value": "Торосферические холоднокатаные" },
+                    {
+                      "label": "Волнорезы",
+                      "value": "Фланжированные холоднокатаные, с инспекционными люками-лазами; площадь перекрытия волнореза не менее 70 %"
+                    },
+                    { "label": "Шпангоуты", "value": "Наружные" },
+                    { "label": "Бронелисты", "value": "В зоне ложементов" },
+                    {
+                      "label": "Горловина цистерны",
+                      "value": "1 шт., Ø500 мм, расположена в передней части цистерны"
+                    },
+                    {
+                      "label": "Указатель уровня налива",
+                      "value": "Объёмное смотровое окно на заднем днище"
+                    },
+                    { "label": "Люк для зачистки цистерны", "value": "Ø200 мм" },
+                    { "label": "Задний слив", "value": "Через приёмный лючок АНМ-53" },
+                    { "label": "Крышка горловины", "value": "Стальная, с поплавковым клапаном" },
+                    {
+                      "label": "Предохранительные клапаны",
+                      "value": "Клапан ограничения давления и клапан ограничения вакуума"
+                    },
+                    { "label": "Лестница", "value": "Алюминиевая, в передней части цистерны" },
+                    {
+                      "label": "Площадка обслуживания",
+                      "value": "Из перфорированного оцинкованного листа"
+                    },
+                    {
+                      "label": "Поручень",
+                      "value": "Алюминиевый складной, высотой 1 м, приводимый в действие с уровня земли"
+                    },
+                    {
+                      "label": "Фара-прожектор",
+                      "value": "Светодиодная, для освещения рабочего места"
+                    },
+                    {
+                      "label": "Мановакуумметр",
+                      "value": "Для определения разрежения и давления в цистерне"
+                    },
+                    { "label": "Крепление цистерны к раме", "value": "С помощью стяжных лент" },
+                    {
+                      "label": "Окраска цистерны",
+                      "value": "Эпоксидный антикоррозионный грунт и глянцевая эмаль оранжевого цвета, надпись «Огнеопасно» с трёх сторон"
+                    }
+                  ]
+                },
+                {
+                  "id": "chassis",
+                  "title": "Шасси полуприцепа",
+                  "items": [
+                    { "label": "Особенность конструкции", "value": "Рамная" },
+                    {
+                      "label": "Рама",
+                      "value": "Стальная, переменного сечения, из сварного профиля с дополнительными усилителями"
+                    },
+                    { "label": "Подвеска", "value": "Пневматическая / Рессорная" },
+                    { "label": "Количество осей", "value": "3" },
+                    {
+                      "label": "Оси",
+                      "value": "BPW грузоподъёмностью 12 т / PLT грузоподъёмностью 12 т"
+                    },
+                    { "label": "Шины", "value": "385/65R22,5 / 425/85R21 NORTEC TR-1260" },
+                    { "label": "Высота ССУ", "value": "1350 мм" },
+                    { "label": "Опорные устройства", "value": "BPW грузоподъёмностью 24/50 т" },
+                    { "label": "Шкворень", "value": "2 дюйма" },
+                    {
+                      "label": "Тормозная система",
+                      "value": "Дискового типа с АБС / Барабанного типа с АБС"
+                    },
+                    {
+                      "label": "Электрооборудование",
+                      "value": "Электропроводка с одной 15-клеммовой розеткой и розеткой ABS"
+                    },
+                    { "label": "Держатель запасного колеса", "value": "Корзина под 1 колесо" },
+                    {
+                      "label": "Боковое защитное устройство",
+                      "value": "С двух сторон, регулируемое по высоте"
+                    },
+                    {
+                      "label": "Заднее защитное устройство",
+                      "value": "Нерегулируемое, с установленными задними фонарями"
+                    },
+                    { "label": "Крылья задней тележки", "value": "Пластиковые, с брызговиками" }
+                  ]
+                },
+                {
+                  "id": "equipment",
+                  "title": "Оборудование полуприцепа-цистерны",
+                  "items": [
+                    { "label": "Насосная установка", "value": "ВР-8/3 / PNR-124 / PVT-200" },
+                    {
+                      "label": "Производительность насоса по воздуху",
+                      "value": "ВР-8/3 — 480 м³/ч / PNR-124 — 744 м³/ч при 1300 об/мин / PVT-200 — до 1280 м³/ч при 4200 об/мин и разрежении 0 %; зависит от оборотов и разрежения"
+                    },
+                    { "label": "Привод насоса", "value": "Гидравлический от тягача" },
+                    {
+                      "label": "Пеналы для рукавов",
+                      "value": "Металлические короба по обеим сторонам цистерны"
+                    },
+                    { "label": "Рукав напорно-всасывающий", "value": "1 шт., Ду100, L = 6 м" },
+                    { "label": "Противооткатные упоры", "value": "Пластиковые, 2 шт." }
+                  ]
+                },
+                {
+                  "id": "adr",
+                  "title": "Оборудование для перевозки ЛВЖ (ДОПОГ)",
+                  "items": [
+                    { "label": "Ящик для песка", "value": "Пластиковый, 1 шт." },
+                    { "label": "Огнетушители", "value": "ОП-6 в пластиковых контейнерах, 2 шт." },
+                    { "label": "Катушка заземления", "value": "С тросом и клином" },
+                    { "label": "Походное заземление", "value": "Цепь походного заземления" },
+                    { "label": "Экранирование электропроводки", "value": "Гофрой" },
+                    {
+                      "label": "Держатель таблички «Опасный груз»",
+                      "value": "1 шт. на заднем днище"
+                    },
+                    { "label": "Знаки опасности", "value": "Маркировка цистерны по ДОПОГ" },
+                    { "label": "Световозвращающая маркировка", "value": "По ДОПОГ" }
+                  ]
+                }
+              ]
+            }
+          }
+        ]
+      },
+      {
         "purpose": "tech-water",
-        "label": "Тех. вода",
+        "label": "Техническая вода",
         "modelPrefix": "ППЦТВ",
         "typeLabel": "Полуприцеп-цистерна для технической воды",
         "grouping": "volume-sections",
@@ -13180,1546 +14731,6 @@
                       "value": "2 шт., Ду75, L = 4 м, с БРС Camlock"
                     },
                     { "label": "Противооткатные упоры", "value": "Пластиковые, 2 шт." }
-                  ]
-                }
-              ]
-            }
-          }
-        ]
-      },
-      {
-        "purpose": "vacuum",
-        "label": "Вакуумные",
-        "modelPrefix": "ППЦВ",
-        "typeLabel": "Вакуумный полуприцеп-цистерна",
-        "grouping": "volume-sections",
-        "total": 3,
-        "cards": [
-          {
-            "id": "semitrailer-vacuum-20-1",
-            "designation": "20/1",
-            "volume": 20,
-            "sections": 1,
-            "availableSsuMm": [1500],
-            "photos": [
-              "IMG_0065.webp",
-              "ППЦВ-20ОД -2-.webp",
-              "IMG_0229.webp",
-              "20200817_172529.webp",
-              "20200817_172541.webp",
-              "20200817_172622.webp",
-              "20211111_170005.webp",
-              "IMG_4382_0.webp",
-              "IMG_0065_0.webp",
-              "IMG_0048.webp",
-              "ППЦВ-20ОД -1-.webp",
-              "20200818_161431.webp",
-              "20200818_162217.webp",
-              "IMG_9779.webp"
-            ],
-            "sourceItems": [
-              {
-                "id": "model-315",
-                "model": "ППЦВ-20-ОД",
-                "code": "92068",
-                "ssuMm": 1500,
-                "params": {
-                  "volume": 20,
-                  "sections": "1",
-                  "shape": "round",
-                  "construction": "frame",
-                  "insulated": null,
-                  "suspension": "air",
-                  "ssu": "1500",
-                  "axles": null,
-                  "axle": null,
-                  "tyres": "425",
-                  "pump": "vr-8-3",
-                  "drive": null,
-                  "uvt": null,
-                  "neck": null,
-                  "chassis": [],
-                  "kit": null,
-                  "stock": null,
-                  "purpose": "vacuum",
-                  "chassisLabels": []
-                }
-              },
-              {
-                "id": "model-316",
-                "model": "ППЦВ-20-ОД",
-                "code": "92067",
-                "ssuMm": 1500,
-                "params": {
-                  "volume": 20,
-                  "sections": "1",
-                  "shape": "round",
-                  "construction": "frame",
-                  "insulated": null,
-                  "suspension": "air",
-                  "ssu": "1500",
-                  "axles": null,
-                  "axle": null,
-                  "tyres": "425",
-                  "pump": "pnr-124d",
-                  "drive": null,
-                  "uvt": null,
-                  "neck": null,
-                  "chassis": [],
-                  "kit": null,
-                  "stock": null,
-                  "purpose": "vacuum",
-                  "chassisLabels": []
-                }
-              },
-              {
-                "id": "model-317",
-                "model": "ППЦВ-20-ОД",
-                "code": "92066",
-                "ssuMm": 1500,
-                "params": {
-                  "volume": 20,
-                  "sections": "1",
-                  "shape": "round",
-                  "construction": "frame",
-                  "insulated": null,
-                  "suspension": "spring",
-                  "ssu": "1500",
-                  "axles": null,
-                  "axle": null,
-                  "tyres": "425",
-                  "pump": "vr-8-3",
-                  "drive": null,
-                  "uvt": null,
-                  "neck": null,
-                  "chassis": [],
-                  "kit": null,
-                  "stock": null,
-                  "purpose": "vacuum",
-                  "chassisLabels": []
-                }
-              },
-              {
-                "id": "model-318",
-                "model": "ППЦВ-20-ОД",
-                "code": "92065",
-                "ssuMm": 1500,
-                "params": {
-                  "volume": 20,
-                  "sections": "1",
-                  "shape": "round",
-                  "construction": "frame",
-                  "insulated": null,
-                  "suspension": "spring",
-                  "ssu": "1500",
-                  "axles": null,
-                  "axle": null,
-                  "tyres": "425",
-                  "pump": "pnr-124d",
-                  "drive": null,
-                  "uvt": null,
-                  "neck": null,
-                  "chassis": [],
-                  "kit": null,
-                  "stock": null,
-                  "purpose": "vacuum",
-                  "chassisLabels": []
-                }
-              },
-              {
-                "id": "model-319",
-                "model": "ППЦВ-20-ОД",
-                "code": "92064",
-                "ssuMm": 1500,
-                "params": {
-                  "volume": 20,
-                  "sections": "1",
-                  "shape": "round",
-                  "construction": "frame",
-                  "insulated": null,
-                  "suspension": "air",
-                  "ssu": "1500",
-                  "axles": null,
-                  "axle": null,
-                  "tyres": "425",
-                  "pump": "vr-8-3",
-                  "drive": null,
-                  "uvt": null,
-                  "neck": null,
-                  "chassis": [],
-                  "kit": null,
-                  "stock": null,
-                  "purpose": "vacuum",
-                  "chassisLabels": []
-                }
-              },
-              {
-                "id": "model-321",
-                "model": "ППЦВ-20-ОД",
-                "code": "92062",
-                "ssuMm": 1500,
-                "params": {
-                  "volume": 20,
-                  "sections": "1",
-                  "shape": "round",
-                  "construction": "frame",
-                  "insulated": null,
-                  "suspension": "spring",
-                  "ssu": "1500",
-                  "axles": null,
-                  "axle": null,
-                  "tyres": "425",
-                  "pump": "vr-8-3",
-                  "drive": null,
-                  "uvt": null,
-                  "neck": null,
-                  "chassis": [],
-                  "kit": null,
-                  "stock": null,
-                  "purpose": "vacuum",
-                  "chassisLabels": []
-                }
-              },
-              {
-                "id": "model-322",
-                "model": "ППЦВ-20-ОД",
-                "code": "92061",
-                "ssuMm": 1500,
-                "params": {
-                  "volume": 20,
-                  "sections": "1",
-                  "shape": "round",
-                  "construction": "frame",
-                  "insulated": null,
-                  "suspension": "spring",
-                  "ssu": "1500",
-                  "axles": null,
-                  "axle": null,
-                  "tyres": "425",
-                  "pump": "pnr-124d",
-                  "drive": null,
-                  "uvt": null,
-                  "neck": null,
-                  "chassis": [],
-                  "kit": null,
-                  "stock": null,
-                  "purpose": "vacuum",
-                  "chassisLabels": []
-                }
-              },
-              {
-                "id": "model-323",
-                "model": "ППЦВ-20",
-                "code": "92051",
-                "ssuMm": 1500,
-                "params": {
-                  "volume": 20,
-                  "sections": "1",
-                  "shape": "round",
-                  "construction": "frame",
-                  "insulated": null,
-                  "suspension": "spring",
-                  "ssu": "1500",
-                  "axles": null,
-                  "axle": null,
-                  "tyres": "425",
-                  "pump": "pnr-124d",
-                  "drive": null,
-                  "uvt": null,
-                  "neck": null,
-                  "chassis": [],
-                  "kit": null,
-                  "stock": null,
-                  "purpose": "vacuum",
-                  "chassisLabels": []
-                }
-              },
-              {
-                "id": "model-324",
-                "model": "ППЦВ-20",
-                "code": "92052",
-                "ssuMm": 1500,
-                "params": {
-                  "volume": 20,
-                  "sections": "1",
-                  "shape": "round",
-                  "construction": "frame",
-                  "insulated": null,
-                  "suspension": "spring",
-                  "ssu": "1500",
-                  "axles": null,
-                  "axle": null,
-                  "tyres": "425",
-                  "pump": "vr-8-3",
-                  "drive": null,
-                  "uvt": null,
-                  "neck": null,
-                  "chassis": [],
-                  "kit": null,
-                  "stock": null,
-                  "purpose": "vacuum",
-                  "chassisLabels": []
-                }
-              },
-              {
-                "id": "model-325",
-                "model": "ППЦВ-20",
-                "code": "92053",
-                "ssuMm": 1500,
-                "params": {
-                  "volume": 20,
-                  "sections": "1",
-                  "shape": "round",
-                  "construction": "frame",
-                  "insulated": null,
-                  "suspension": "air",
-                  "ssu": "1500",
-                  "axles": null,
-                  "axle": null,
-                  "tyres": "425",
-                  "pump": "pnr-124d",
-                  "drive": null,
-                  "uvt": null,
-                  "neck": null,
-                  "chassis": [],
-                  "kit": null,
-                  "stock": null,
-                  "purpose": "vacuum",
-                  "chassisLabels": []
-                }
-              },
-              {
-                "id": "model-326",
-                "model": "ППЦВ-20",
-                "code": "92054",
-                "ssuMm": null,
-                "params": {
-                  "volume": 20,
-                  "sections": "1",
-                  "shape": null,
-                  "construction": null,
-                  "insulated": null,
-                  "suspension": null,
-                  "ssu": null,
-                  "axles": null,
-                  "axle": null,
-                  "tyres": null,
-                  "pump": null,
-                  "drive": null,
-                  "uvt": null,
-                  "neck": null,
-                  "chassis": [],
-                  "kit": null,
-                  "stock": null,
-                  "purpose": "vacuum",
-                  "chassisLabels": []
-                }
-              },
-              {
-                "id": "model-327",
-                "model": "ППЦВ-20",
-                "code": "92055",
-                "ssuMm": 1500,
-                "params": {
-                  "volume": 20,
-                  "sections": "1",
-                  "shape": "round",
-                  "construction": "frame",
-                  "insulated": null,
-                  "suspension": "spring",
-                  "ssu": "1500",
-                  "axles": null,
-                  "axle": null,
-                  "tyres": "425",
-                  "pump": "pnr-124d",
-                  "drive": null,
-                  "uvt": null,
-                  "neck": null,
-                  "chassis": [],
-                  "kit": null,
-                  "stock": null,
-                  "purpose": "vacuum",
-                  "chassisLabels": []
-                }
-              },
-              {
-                "id": "model-328",
-                "model": "ППЦВ-20",
-                "code": "92056",
-                "ssuMm": null,
-                "params": {
-                  "volume": 20,
-                  "sections": "1",
-                  "shape": null,
-                  "construction": null,
-                  "insulated": null,
-                  "suspension": null,
-                  "ssu": null,
-                  "axles": null,
-                  "axle": null,
-                  "tyres": null,
-                  "pump": null,
-                  "drive": null,
-                  "uvt": null,
-                  "neck": null,
-                  "chassis": [],
-                  "kit": null,
-                  "stock": null,
-                  "purpose": "vacuum",
-                  "chassisLabels": []
-                }
-              },
-              {
-                "id": "model-329",
-                "model": "ППЦВ-20",
-                "code": "92057",
-                "ssuMm": 1500,
-                "params": {
-                  "volume": 20,
-                  "sections": "1",
-                  "shape": "round",
-                  "construction": "frame",
-                  "insulated": null,
-                  "suspension": "air",
-                  "ssu": "1500",
-                  "axles": null,
-                  "axle": null,
-                  "tyres": "425",
-                  "pump": "pnr-124d",
-                  "drive": null,
-                  "uvt": null,
-                  "neck": null,
-                  "chassis": [],
-                  "kit": null,
-                  "stock": null,
-                  "purpose": "vacuum",
-                  "chassisLabels": []
-                }
-              },
-              {
-                "id": "model-330",
-                "model": "ППЦВ-20",
-                "code": "92058",
-                "ssuMm": 1500,
-                "params": {
-                  "volume": 20,
-                  "sections": "1",
-                  "shape": "round",
-                  "construction": "frame",
-                  "insulated": null,
-                  "suspension": "air",
-                  "ssu": "1500",
-                  "axles": null,
-                  "axle": null,
-                  "tyres": "425",
-                  "pump": "vr-8-3",
-                  "drive": null,
-                  "uvt": null,
-                  "neck": null,
-                  "chassis": [],
-                  "kit": null,
-                  "stock": null,
-                  "purpose": "vacuum",
-                  "chassisLabels": []
-                }
-              }
-            ],
-            "briefCharacteristics": {
-              "title": "Краткие характеристики",
-              "items": [
-                { "id": "crossSection", "label": "Сечение", "values": ["Круг"] },
-                { "id": "suspension", "label": "Подвеска", "values": ["Пневмо", "Рессорная"] },
-                { "id": "brakes", "label": "Тормоза", "values": ["Дисковые", "Барабанные"] },
-                {
-                  "id": "axleCount",
-                  "label": "Количество осей",
-                  "values": [2],
-                  "source": "characteristics.axleCountsByVolume",
-                  "status": "specified"
-                },
-                { "id": "axles", "label": "Оси", "values": ["BPW", "PLT"] },
-                { "id": "tyres", "label": "Шины", "values": ["385/65R22,5", "425/85R21"] },
-                { "id": "construction", "label": "Особенность конструкции", "values": ["Рамная"] },
-                {
-                  "id": "ssuHeight",
-                  "label": "Высота ССУ",
-                  "values": ["1500 мм"],
-                  "source": "catalog.params.byCard"
-                },
-                { "id": "material", "label": "Материал", "values": ["Сталь 09Г2С"] },
-                { "id": "thickness", "label": "Толщина", "values": ["5 мм"] },
-                { "id": "pump", "label": "Насос", "values": ["ВР-8/3", "PNR-124", "PVT-200"] },
-                {
-                  "id": "dangerousGoodsEquipment",
-                  "label": "Оборудование для перевозки ЛВЖ (ДОПОГ)",
-                  "values": ["В наличии"]
-                }
-              ]
-            },
-            "optionalEquipment": { "title": "Опции", "items": [] },
-            "fullCharacteristics": {
-              "title": "Технические характеристики",
-              "documentHref": "/downloads/semitrailer-vacuum-20-1-specifications.docx",
-              "groups": [
-                {
-                  "id": "tank",
-                  "title": "Цистерна",
-                  "items": [
-                    { "label": "Вместимость цистерны", "value": "20 м³" },
-                    { "label": "Количество секций", "value": "1" },
-                    { "label": "Сечение цистерны", "value": "Круглое, переменное" },
-                    { "label": "Материал цистерны", "value": "Сталь 09Г2С" },
-                    { "label": "Толщина обечайки и днищ", "value": "5 мм" }
-                  ]
-                },
-                {
-                  "id": "tank-construction",
-                  "title": "Конструкция цистерны",
-                  "items": [
-                    { "label": "Сварка цистерны", "value": "Автоматическая" },
-                    { "label": "Днища", "value": "Торосферические холоднокатаные" },
-                    {
-                      "label": "Волнорезы",
-                      "value": "Фланжированные холоднокатаные, с инспекционными люками-лазами; площадь перекрытия волнореза не менее 70 %"
-                    },
-                    { "label": "Шпангоуты", "value": "Наружные" },
-                    { "label": "Бронелисты", "value": "В зоне ложементов" },
-                    {
-                      "label": "Горловина цистерны",
-                      "value": "1 шт., Ø500 мм, расположена в передней части цистерны"
-                    },
-                    {
-                      "label": "Указатель уровня налива",
-                      "value": "Объёмное смотровое окно на заднем днище"
-                    },
-                    { "label": "Люк для зачистки цистерны", "value": "Ø200 мм" },
-                    { "label": "Задний слив", "value": "Через приёмный лючок АНМ-53" },
-                    { "label": "Крышка горловины", "value": "Стальная, с поплавковым клапаном" },
-                    {
-                      "label": "Предохранительные клапаны",
-                      "value": "Клапан ограничения давления и клапан ограничения вакуума"
-                    },
-                    { "label": "Лестница", "value": "Алюминиевая, в передней части цистерны" },
-                    {
-                      "label": "Площадка обслуживания",
-                      "value": "Из перфорированного оцинкованного листа"
-                    },
-                    {
-                      "label": "Поручень",
-                      "value": "Алюминиевый складной, высотой 1 м, приводимый в действие с уровня земли"
-                    },
-                    {
-                      "label": "Фара-прожектор",
-                      "value": "Светодиодная, для освещения рабочего места"
-                    },
-                    {
-                      "label": "Мановакуумметр",
-                      "value": "Для определения разрежения и давления в цистерне"
-                    },
-                    { "label": "Крепление цистерны к раме", "value": "С помощью стяжных лент" },
-                    {
-                      "label": "Окраска цистерны",
-                      "value": "Эпоксидный антикоррозионный грунт и глянцевая эмаль оранжевого цвета, надпись «Огнеопасно» с трёх сторон"
-                    }
-                  ]
-                },
-                {
-                  "id": "chassis",
-                  "title": "Шасси полуприцепа",
-                  "items": [
-                    { "label": "Особенность конструкции", "value": "Рамная" },
-                    {
-                      "label": "Рама",
-                      "value": "Стальная, переменного сечения, из сварного профиля с дополнительными усилителями"
-                    },
-                    { "label": "Подвеска", "value": "Пневматическая / Рессорная" },
-                    { "label": "Количество осей", "value": "2" },
-                    {
-                      "label": "Оси",
-                      "value": "BPW грузоподъёмностью 12 т / PLT грузоподъёмностью 12 т"
-                    },
-                    { "label": "Шины", "value": "385/65R22,5 / 425/85R21 NORTEC TR-1260" },
-                    { "label": "Высота ССУ", "value": "1500 мм" },
-                    { "label": "Опорные устройства", "value": "BPW грузоподъёмностью 24/50 т" },
-                    { "label": "Шкворень", "value": "2 дюйма" },
-                    {
-                      "label": "Тормозная система",
-                      "value": "Дискового типа с АБС / Барабанного типа с АБС"
-                    },
-                    {
-                      "label": "Электрооборудование",
-                      "value": "Электропроводка с одной 15-клеммовой розеткой и розеткой ABS"
-                    },
-                    { "label": "Держатель запасного колеса", "value": "Корзина под 1 колесо" },
-                    {
-                      "label": "Боковое защитное устройство",
-                      "value": "С двух сторон, регулируемое по высоте"
-                    },
-                    {
-                      "label": "Заднее защитное устройство",
-                      "value": "Нерегулируемое, с установленными задними фонарями"
-                    },
-                    { "label": "Крылья задней тележки", "value": "Пластиковые, с брызговиками" }
-                  ]
-                },
-                {
-                  "id": "equipment",
-                  "title": "Оборудование полуприцепа-цистерны",
-                  "items": [
-                    { "label": "Насосная установка", "value": "ВР-8/3 / PNR-124 / PVT-200" },
-                    {
-                      "label": "Производительность насоса по воздуху",
-                      "value": "ВР-8/3 — 480 м³/ч / PNR-124 — 744 м³/ч при 1300 об/мин / PVT-200 — до 1280 м³/ч при 4200 об/мин и разрежении 0 %; зависит от оборотов и разрежения"
-                    },
-                    { "label": "Привод насоса", "value": "Гидравлический от тягача" },
-                    {
-                      "label": "Пеналы для рукавов",
-                      "value": "Металлические короба по обеим сторонам цистерны"
-                    },
-                    { "label": "Рукав напорно-всасывающий", "value": "1 шт., Ду100, L = 6 м" },
-                    { "label": "Противооткатные упоры", "value": "Пластиковые, 2 шт." }
-                  ]
-                },
-                {
-                  "id": "adr",
-                  "title": "Оборудование для перевозки ЛВЖ (ДОПОГ)",
-                  "items": [
-                    { "label": "Ящик для песка", "value": "Пластиковый, 1 шт." },
-                    { "label": "Огнетушители", "value": "ОП-6 в пластиковых контейнерах, 2 шт." },
-                    { "label": "Катушка заземления", "value": "С тросом и клином" },
-                    { "label": "Походное заземление", "value": "Цепь походного заземления" },
-                    { "label": "Экранирование электропроводки", "value": "Гофрой" },
-                    {
-                      "label": "Держатель таблички «Опасный груз»",
-                      "value": "1 шт. на заднем днище"
-                    },
-                    { "label": "Знаки опасности", "value": "Маркировка цистерны по ДОПОГ" },
-                    { "label": "Световозвращающая маркировка", "value": "По ДОПОГ" }
-                  ]
-                }
-              ]
-            }
-          },
-          {
-            "id": "semitrailer-vacuum-24-1",
-            "designation": "24/1",
-            "volume": 24,
-            "sections": 1,
-            "availableSsuMm": [1500],
-            "photos": [
-              "IMG_0231_0.webp",
-              "ППЦВ-24 -1-.webp",
-              "ППЦВ-24 -2-.webp",
-              "IMG_0066.webp",
-              "IMG_0231.webp",
-              "20200817_172541.webp",
-              "IMG_0234_0.webp",
-              "IMG_0232.webp",
-              "ППЦВ-24 -2-_0.webp",
-              "ППЦВ-24 -1-_0.webp",
-              "ППЦВ-24 -2-_1.webp",
-              "ППЦВ-24 -2-_2.webp",
-              "IMG_0232_0.webp",
-              "IMG_0234_1.webp"
-            ],
-            "sourceItems": [
-              {
-                "id": "model-311",
-                "model": "ППЦВ-24",
-                "code": "92414",
-                "ssuMm": 1500,
-                "params": {
-                  "volume": 24,
-                  "sections": "1",
-                  "shape": "round",
-                  "construction": "frame",
-                  "insulated": null,
-                  "suspension": "air",
-                  "ssu": "1500",
-                  "axles": null,
-                  "axle": null,
-                  "tyres": "425",
-                  "pump": "vr-8-3",
-                  "drive": null,
-                  "uvt": null,
-                  "neck": null,
-                  "chassis": [],
-                  "kit": null,
-                  "stock": null,
-                  "purpose": "vacuum",
-                  "chassisLabels": []
-                }
-              },
-              {
-                "id": "model-312",
-                "model": "ППЦВ-24",
-                "code": "92413",
-                "ssuMm": 1500,
-                "params": {
-                  "volume": 24,
-                  "sections": "1",
-                  "shape": "round",
-                  "construction": "frame",
-                  "insulated": null,
-                  "suspension": "air",
-                  "ssu": "1500",
-                  "axles": null,
-                  "axle": null,
-                  "tyres": "425",
-                  "pump": "pnr-124d",
-                  "drive": null,
-                  "uvt": null,
-                  "neck": null,
-                  "chassis": [],
-                  "kit": null,
-                  "stock": null,
-                  "purpose": "vacuum",
-                  "chassisLabels": []
-                }
-              },
-              {
-                "id": "model-313",
-                "model": "ППЦВ-24",
-                "code": "92412",
-                "ssuMm": 1500,
-                "params": {
-                  "volume": 24,
-                  "sections": "1",
-                  "shape": "round",
-                  "construction": "frame",
-                  "insulated": null,
-                  "suspension": "spring",
-                  "ssu": "1500",
-                  "axles": null,
-                  "axle": null,
-                  "tyres": "425",
-                  "pump": "vr-8-3",
-                  "drive": null,
-                  "uvt": null,
-                  "neck": null,
-                  "chassis": [],
-                  "kit": null,
-                  "stock": null,
-                  "purpose": "vacuum",
-                  "chassisLabels": []
-                }
-              },
-              {
-                "id": "model-314",
-                "model": "ППЦВ-24",
-                "code": "92411",
-                "ssuMm": 1500,
-                "params": {
-                  "volume": 24,
-                  "sections": "1",
-                  "shape": "round",
-                  "construction": "frame",
-                  "insulated": null,
-                  "suspension": "spring",
-                  "ssu": "1500",
-                  "axles": null,
-                  "axle": null,
-                  "tyres": "425",
-                  "pump": "pnr-124d",
-                  "drive": null,
-                  "uvt": null,
-                  "neck": null,
-                  "chassis": [],
-                  "kit": null,
-                  "stock": null,
-                  "purpose": "vacuum",
-                  "chassisLabels": []
-                }
-              },
-              {
-                "id": "model-613",
-                "model": "ППЦВ-24-ОД",
-                "code": "92421",
-                "ssuMm": 1500,
-                "params": {
-                  "volume": 24,
-                  "sections": "1",
-                  "shape": "round",
-                  "construction": "frame",
-                  "insulated": null,
-                  "suspension": "spring",
-                  "ssu": "1500",
-                  "axles": null,
-                  "axle": null,
-                  "tyres": "425",
-                  "pump": "pnr-124d",
-                  "drive": null,
-                  "uvt": null,
-                  "neck": null,
-                  "chassis": [],
-                  "kit": null,
-                  "stock": null,
-                  "purpose": "vacuum",
-                  "chassisLabels": []
-                }
-              },
-              {
-                "id": "model-614",
-                "model": "ППЦВ-24-ОД",
-                "code": "92422",
-                "ssuMm": 1500,
-                "params": {
-                  "volume": 24,
-                  "sections": "1",
-                  "shape": "round",
-                  "construction": "frame",
-                  "insulated": null,
-                  "suspension": "spring",
-                  "ssu": "1500",
-                  "axles": null,
-                  "axle": null,
-                  "tyres": "425",
-                  "pump": "vr-8-3",
-                  "drive": null,
-                  "uvt": null,
-                  "neck": null,
-                  "chassis": [],
-                  "kit": null,
-                  "stock": null,
-                  "purpose": "vacuum",
-                  "chassisLabels": []
-                }
-              },
-              {
-                "id": "model-615",
-                "model": "ППЦВ-24-ОД",
-                "code": "92423",
-                "ssuMm": 1500,
-                "params": {
-                  "volume": 24,
-                  "sections": "1",
-                  "shape": "round",
-                  "construction": "frame",
-                  "insulated": null,
-                  "suspension": "air",
-                  "ssu": "1500",
-                  "axles": null,
-                  "axle": null,
-                  "tyres": "425",
-                  "pump": "pnr-124d",
-                  "drive": null,
-                  "uvt": null,
-                  "neck": null,
-                  "chassis": [],
-                  "kit": null,
-                  "stock": null,
-                  "purpose": "vacuum",
-                  "chassisLabels": []
-                }
-              },
-              {
-                "id": "model-616",
-                "model": "ППЦВ-24-ОД",
-                "code": "92424",
-                "ssuMm": 1500,
-                "params": {
-                  "volume": 24,
-                  "sections": "1",
-                  "shape": "round",
-                  "construction": "frame",
-                  "insulated": null,
-                  "suspension": "air",
-                  "ssu": "1500",
-                  "axles": null,
-                  "axle": null,
-                  "tyres": "425",
-                  "pump": "vr-8-3",
-                  "drive": null,
-                  "uvt": null,
-                  "neck": null,
-                  "chassis": [],
-                  "kit": null,
-                  "stock": null,
-                  "purpose": "vacuum",
-                  "chassisLabels": []
-                }
-              },
-              {
-                "id": "model-617",
-                "model": "ППЦВ-24-ОД",
-                "code": "92425",
-                "ssuMm": 1500,
-                "params": {
-                  "volume": 24,
-                  "sections": "1",
-                  "shape": "round",
-                  "construction": "frame",
-                  "insulated": null,
-                  "suspension": "spring",
-                  "ssu": "1500",
-                  "axles": null,
-                  "axle": null,
-                  "tyres": "425",
-                  "pump": "pnr-124d",
-                  "drive": null,
-                  "uvt": null,
-                  "neck": null,
-                  "chassis": [],
-                  "kit": null,
-                  "stock": null,
-                  "purpose": "vacuum",
-                  "chassisLabels": []
-                }
-              },
-              {
-                "id": "model-618",
-                "model": "ППЦВ-24-ОД",
-                "code": "92426",
-                "ssuMm": 1500,
-                "params": {
-                  "volume": 24,
-                  "sections": "1",
-                  "shape": "round",
-                  "construction": "frame",
-                  "insulated": null,
-                  "suspension": "spring",
-                  "ssu": "1500",
-                  "axles": null,
-                  "axle": null,
-                  "tyres": "425",
-                  "pump": "vr-8-3",
-                  "drive": null,
-                  "uvt": null,
-                  "neck": null,
-                  "chassis": [],
-                  "kit": null,
-                  "stock": null,
-                  "purpose": "vacuum",
-                  "chassisLabels": []
-                }
-              },
-              {
-                "id": "model-619",
-                "model": "ППЦВ-24-ОД",
-                "code": "92427",
-                "ssuMm": 1500,
-                "params": {
-                  "volume": 24,
-                  "sections": "1",
-                  "shape": "round",
-                  "construction": "frame",
-                  "insulated": null,
-                  "suspension": "air",
-                  "ssu": "1500",
-                  "axles": null,
-                  "axle": null,
-                  "tyres": "425",
-                  "pump": "pnr-124d",
-                  "drive": null,
-                  "uvt": null,
-                  "neck": null,
-                  "chassis": [],
-                  "kit": null,
-                  "stock": null,
-                  "purpose": "vacuum",
-                  "chassisLabels": []
-                }
-              },
-              {
-                "id": "model-620",
-                "model": "ППЦВ-24-ОД",
-                "code": "92428",
-                "ssuMm": 1500,
-                "params": {
-                  "volume": 24,
-                  "sections": "1",
-                  "shape": "round",
-                  "construction": "frame",
-                  "insulated": null,
-                  "suspension": "air",
-                  "ssu": "1500",
-                  "axles": null,
-                  "axle": null,
-                  "tyres": "425",
-                  "pump": "vr-8-3",
-                  "drive": null,
-                  "uvt": null,
-                  "neck": null,
-                  "chassis": [],
-                  "kit": null,
-                  "stock": null,
-                  "purpose": "vacuum",
-                  "chassisLabels": []
-                }
-              },
-              {
-                "id": "model-621",
-                "model": "ППЦВ-24",
-                "code": "92415",
-                "ssuMm": 1500,
-                "params": {
-                  "volume": 24,
-                  "sections": "1",
-                  "shape": "round",
-                  "construction": "frame",
-                  "insulated": null,
-                  "suspension": "spring",
-                  "ssu": "1500",
-                  "axles": null,
-                  "axle": null,
-                  "tyres": "425",
-                  "pump": "pnr-124d",
-                  "drive": null,
-                  "uvt": null,
-                  "neck": null,
-                  "chassis": [],
-                  "kit": null,
-                  "stock": null,
-                  "purpose": "vacuum",
-                  "chassisLabels": []
-                }
-              },
-              {
-                "id": "model-622",
-                "model": "ППЦВ-24",
-                "code": "92416",
-                "ssuMm": 1500,
-                "params": {
-                  "volume": 24,
-                  "sections": "1",
-                  "shape": "round",
-                  "construction": "frame",
-                  "insulated": null,
-                  "suspension": "spring",
-                  "ssu": "1500",
-                  "axles": null,
-                  "axle": null,
-                  "tyres": "425",
-                  "pump": "vr-8-3",
-                  "drive": null,
-                  "uvt": null,
-                  "neck": null,
-                  "chassis": [],
-                  "kit": null,
-                  "stock": null,
-                  "purpose": "vacuum",
-                  "chassisLabels": []
-                }
-              },
-              {
-                "id": "model-623",
-                "model": "ППЦВ-24",
-                "code": "92417",
-                "ssuMm": 1500,
-                "params": {
-                  "volume": 24,
-                  "sections": "1",
-                  "shape": "round",
-                  "construction": "frame",
-                  "insulated": null,
-                  "suspension": "air",
-                  "ssu": "1500",
-                  "axles": null,
-                  "axle": null,
-                  "tyres": "425",
-                  "pump": "pnr-124d",
-                  "drive": null,
-                  "uvt": null,
-                  "neck": null,
-                  "chassis": [],
-                  "kit": null,
-                  "stock": null,
-                  "purpose": "vacuum",
-                  "chassisLabels": []
-                }
-              },
-              {
-                "id": "model-624",
-                "model": "ППЦВ-24",
-                "code": "92418",
-                "ssuMm": 1500,
-                "params": {
-                  "volume": 24,
-                  "sections": "1",
-                  "shape": "round",
-                  "construction": "frame",
-                  "insulated": null,
-                  "suspension": "air",
-                  "ssu": "1500",
-                  "axles": null,
-                  "axle": null,
-                  "tyres": "425",
-                  "pump": "vr-8-3",
-                  "drive": null,
-                  "uvt": null,
-                  "neck": null,
-                  "chassis": [],
-                  "kit": null,
-                  "stock": null,
-                  "purpose": "vacuum",
-                  "chassisLabels": []
-                }
-              }
-            ],
-            "briefCharacteristics": {
-              "title": "Краткие характеристики",
-              "items": [
-                { "id": "crossSection", "label": "Сечение", "values": ["Круг"] },
-                { "id": "suspension", "label": "Подвеска", "values": ["Пневмо", "Рессорная"] },
-                { "id": "brakes", "label": "Тормоза", "values": ["Дисковые", "Барабанные"] },
-                {
-                  "id": "axleCount",
-                  "label": "Количество осей",
-                  "values": [2],
-                  "source": "characteristics.axleCountsByVolume",
-                  "status": "specified"
-                },
-                { "id": "axles", "label": "Оси", "values": ["BPW", "PLT"] },
-                { "id": "tyres", "label": "Шины", "values": ["385/65R22,5", "425/85R21"] },
-                { "id": "construction", "label": "Особенность конструкции", "values": ["Рамная"] },
-                {
-                  "id": "ssuHeight",
-                  "label": "Высота ССУ",
-                  "values": ["1500 мм"],
-                  "source": "catalog.params.byCard"
-                },
-                { "id": "material", "label": "Материал", "values": ["Сталь 09Г2С"] },
-                { "id": "thickness", "label": "Толщина", "values": ["5 мм"] },
-                { "id": "pump", "label": "Насос", "values": ["ВР-8/3", "PNR-124", "PVT-200"] },
-                {
-                  "id": "dangerousGoodsEquipment",
-                  "label": "Оборудование для перевозки ЛВЖ (ДОПОГ)",
-                  "values": ["В наличии"]
-                }
-              ]
-            },
-            "optionalEquipment": { "title": "Опции", "items": [] },
-            "fullCharacteristics": {
-              "title": "Технические характеристики",
-              "documentHref": "/downloads/semitrailer-vacuum-24-1-specifications.docx",
-              "groups": [
-                {
-                  "id": "tank",
-                  "title": "Цистерна",
-                  "items": [
-                    { "label": "Вместимость цистерны", "value": "24 м³" },
-                    { "label": "Количество секций", "value": "1" },
-                    { "label": "Сечение цистерны", "value": "Круглое, переменное" },
-                    { "label": "Материал цистерны", "value": "Сталь 09Г2С" },
-                    { "label": "Толщина обечайки и днищ", "value": "5 мм" }
-                  ]
-                },
-                {
-                  "id": "tank-construction",
-                  "title": "Конструкция цистерны",
-                  "items": [
-                    { "label": "Сварка цистерны", "value": "Автоматическая" },
-                    { "label": "Днища", "value": "Торосферические холоднокатаные" },
-                    {
-                      "label": "Волнорезы",
-                      "value": "Фланжированные холоднокатаные, с инспекционными люками-лазами; площадь перекрытия волнореза не менее 70 %"
-                    },
-                    { "label": "Шпангоуты", "value": "Наружные" },
-                    { "label": "Бронелисты", "value": "В зоне ложементов" },
-                    {
-                      "label": "Горловина цистерны",
-                      "value": "1 шт., Ø500 мм, расположена в передней части цистерны"
-                    },
-                    {
-                      "label": "Указатель уровня налива",
-                      "value": "Объёмное смотровое окно на заднем днище"
-                    },
-                    { "label": "Люк для зачистки цистерны", "value": "Ø200 мм" },
-                    { "label": "Задний слив", "value": "Через приёмный лючок АНМ-53" },
-                    { "label": "Крышка горловины", "value": "Стальная, с поплавковым клапаном" },
-                    {
-                      "label": "Предохранительные клапаны",
-                      "value": "Клапан ограничения давления и клапан ограничения вакуума"
-                    },
-                    { "label": "Лестница", "value": "Алюминиевая, в передней части цистерны" },
-                    {
-                      "label": "Площадка обслуживания",
-                      "value": "Из перфорированного оцинкованного листа"
-                    },
-                    {
-                      "label": "Поручень",
-                      "value": "Алюминиевый складной, высотой 1 м, приводимый в действие с уровня земли"
-                    },
-                    {
-                      "label": "Фара-прожектор",
-                      "value": "Светодиодная, для освещения рабочего места"
-                    },
-                    {
-                      "label": "Мановакуумметр",
-                      "value": "Для определения разрежения и давления в цистерне"
-                    },
-                    { "label": "Крепление цистерны к раме", "value": "С помощью стяжных лент" },
-                    {
-                      "label": "Окраска цистерны",
-                      "value": "Эпоксидный антикоррозионный грунт и глянцевая эмаль оранжевого цвета, надпись «Огнеопасно» с трёх сторон"
-                    }
-                  ]
-                },
-                {
-                  "id": "chassis",
-                  "title": "Шасси полуприцепа",
-                  "items": [
-                    { "label": "Особенность конструкции", "value": "Рамная" },
-                    {
-                      "label": "Рама",
-                      "value": "Стальная, переменного сечения, из сварного профиля с дополнительными усилителями"
-                    },
-                    { "label": "Подвеска", "value": "Пневматическая / Рессорная" },
-                    { "label": "Количество осей", "value": "2" },
-                    {
-                      "label": "Оси",
-                      "value": "BPW грузоподъёмностью 12 т / PLT грузоподъёмностью 12 т"
-                    },
-                    { "label": "Шины", "value": "385/65R22,5 / 425/85R21 NORTEC TR-1260" },
-                    { "label": "Высота ССУ", "value": "1500 мм" },
-                    { "label": "Опорные устройства", "value": "BPW грузоподъёмностью 24/50 т" },
-                    { "label": "Шкворень", "value": "2 дюйма" },
-                    {
-                      "label": "Тормозная система",
-                      "value": "Дискового типа с АБС / Барабанного типа с АБС"
-                    },
-                    {
-                      "label": "Электрооборудование",
-                      "value": "Электропроводка с одной 15-клеммовой розеткой и розеткой ABS"
-                    },
-                    { "label": "Держатель запасного колеса", "value": "Корзина под 1 колесо" },
-                    {
-                      "label": "Боковое защитное устройство",
-                      "value": "С двух сторон, регулируемое по высоте"
-                    },
-                    {
-                      "label": "Заднее защитное устройство",
-                      "value": "Нерегулируемое, с установленными задними фонарями"
-                    },
-                    { "label": "Крылья задней тележки", "value": "Пластиковые, с брызговиками" }
-                  ]
-                },
-                {
-                  "id": "equipment",
-                  "title": "Оборудование полуприцепа-цистерны",
-                  "items": [
-                    { "label": "Насосная установка", "value": "ВР-8/3 / PNR-124 / PVT-200" },
-                    {
-                      "label": "Производительность насоса по воздуху",
-                      "value": "ВР-8/3 — 480 м³/ч / PNR-124 — 744 м³/ч при 1300 об/мин / PVT-200 — до 1280 м³/ч при 4200 об/мин и разрежении 0 %; зависит от оборотов и разрежения"
-                    },
-                    { "label": "Привод насоса", "value": "Гидравлический от тягача" },
-                    {
-                      "label": "Пеналы для рукавов",
-                      "value": "Металлические короба по обеим сторонам цистерны"
-                    },
-                    { "label": "Рукав напорно-всасывающий", "value": "1 шт., Ду100, L = 6 м" },
-                    { "label": "Противооткатные упоры", "value": "Пластиковые, 2 шт." }
-                  ]
-                },
-                {
-                  "id": "adr",
-                  "title": "Оборудование для перевозки ЛВЖ (ДОПОГ)",
-                  "items": [
-                    { "label": "Ящик для песка", "value": "Пластиковый, 1 шт." },
-                    { "label": "Огнетушители", "value": "ОП-6 в пластиковых контейнерах, 2 шт." },
-                    { "label": "Катушка заземления", "value": "С тросом и клином" },
-                    { "label": "Походное заземление", "value": "Цепь походного заземления" },
-                    { "label": "Экранирование электропроводки", "value": "Гофрой" },
-                    {
-                      "label": "Держатель таблички «Опасный груз»",
-                      "value": "1 шт. на заднем днище"
-                    },
-                    { "label": "Знаки опасности", "value": "Маркировка цистерны по ДОПОГ" },
-                    { "label": "Световозвращающая маркировка", "value": "По ДОПОГ" }
-                  ]
-                }
-              ]
-            }
-          },
-          {
-            "id": "semitrailer-vacuum-30-1",
-            "designation": "30/1",
-            "volume": 30,
-            "sections": 1,
-            "availableSsuMm": [1350],
-            "photos": ["IMG_0229_0.webp", "IMG_0232_1.webp", "IMG_0234.webp", "IMG_0234_2.webp"],
-            "sourceItems": [
-              {
-                "id": "model-307",
-                "model": "ППЦВ-30",
-                "code": "93026",
-                "ssuMm": 1350,
-                "params": {
-                  "volume": 30,
-                  "sections": "1",
-                  "shape": "round",
-                  "construction": "frame",
-                  "insulated": null,
-                  "suspension": "air",
-                  "ssu": "1350",
-                  "axles": null,
-                  "axle": null,
-                  "tyres": "385",
-                  "pump": "vr-8-3",
-                  "drive": null,
-                  "uvt": null,
-                  "neck": null,
-                  "chassis": [],
-                  "kit": null,
-                  "stock": null,
-                  "purpose": "vacuum",
-                  "chassisLabels": []
-                }
-              },
-              {
-                "id": "model-308",
-                "model": "ППЦВ-30",
-                "code": "93025",
-                "ssuMm": 1350,
-                "params": {
-                  "volume": 30,
-                  "sections": "1",
-                  "shape": "round",
-                  "construction": "frame",
-                  "insulated": null,
-                  "suspension": "air",
-                  "ssu": "1350",
-                  "axles": null,
-                  "axle": null,
-                  "tyres": "385",
-                  "pump": "pnr-124d",
-                  "drive": null,
-                  "uvt": null,
-                  "neck": null,
-                  "chassis": [],
-                  "kit": null,
-                  "stock": null,
-                  "purpose": "vacuum",
-                  "chassisLabels": []
-                }
-              },
-              {
-                "id": "model-309",
-                "model": "ППЦВ-30",
-                "code": "93028",
-                "ssuMm": 1350,
-                "params": {
-                  "volume": 30,
-                  "sections": "1",
-                  "shape": "round",
-                  "construction": "frame",
-                  "insulated": null,
-                  "suspension": "spring",
-                  "ssu": "1350",
-                  "axles": null,
-                  "axle": null,
-                  "tyres": "385",
-                  "pump": "vr-8-3",
-                  "drive": null,
-                  "uvt": null,
-                  "neck": null,
-                  "chassis": [],
-                  "kit": null,
-                  "stock": null,
-                  "purpose": "vacuum",
-                  "chassisLabels": []
-                }
-              },
-              {
-                "id": "model-310",
-                "model": "ППЦВ-30",
-                "code": "93027",
-                "ssuMm": 1350,
-                "params": {
-                  "volume": 30,
-                  "sections": "1",
-                  "shape": "round",
-                  "construction": "frame",
-                  "insulated": null,
-                  "suspension": "spring",
-                  "ssu": "1350",
-                  "axles": null,
-                  "axle": null,
-                  "tyres": "385",
-                  "pump": "pnr-124d",
-                  "drive": null,
-                  "uvt": null,
-                  "neck": null,
-                  "chassis": [],
-                  "kit": null,
-                  "stock": null,
-                  "purpose": "vacuum",
-                  "chassisLabels": []
-                }
-              }
-            ],
-            "briefCharacteristics": {
-              "title": "Краткие характеристики",
-              "items": [
-                { "id": "crossSection", "label": "Сечение", "values": ["Круг"] },
-                { "id": "suspension", "label": "Подвеска", "values": ["Пневмо", "Рессорная"] },
-                { "id": "brakes", "label": "Тормоза", "values": ["Дисковые", "Барабанные"] },
-                {
-                  "id": "axleCount",
-                  "label": "Количество осей",
-                  "values": [3],
-                  "source": "characteristics.axleCountsByVolume",
-                  "status": "specified"
-                },
-                { "id": "axles", "label": "Оси", "values": ["BPW", "PLT"] },
-                { "id": "tyres", "label": "Шины", "values": ["385/65R22,5", "425/85R21"] },
-                { "id": "construction", "label": "Особенность конструкции", "values": ["Рамная"] },
-                {
-                  "id": "ssuHeight",
-                  "label": "Высота ССУ",
-                  "values": ["1350 мм"],
-                  "source": "catalog.params.byCard"
-                },
-                { "id": "material", "label": "Материал", "values": ["Сталь 09Г2С"] },
-                { "id": "thickness", "label": "Толщина", "values": ["5 мм"] },
-                { "id": "pump", "label": "Насос", "values": ["ВР-8/3", "PNR-124", "PVT-200"] },
-                {
-                  "id": "dangerousGoodsEquipment",
-                  "label": "Оборудование для перевозки ЛВЖ (ДОПОГ)",
-                  "values": ["В наличии"]
-                }
-              ]
-            },
-            "optionalEquipment": { "title": "Опции", "items": [] },
-            "fullCharacteristics": {
-              "title": "Технические характеристики",
-              "documentHref": "/downloads/semitrailer-vacuum-30-1-specifications.docx",
-              "groups": [
-                {
-                  "id": "tank",
-                  "title": "Цистерна",
-                  "items": [
-                    { "label": "Вместимость цистерны", "value": "30 м³" },
-                    { "label": "Количество секций", "value": "1" },
-                    { "label": "Сечение цистерны", "value": "Круглое, переменное" },
-                    { "label": "Материал цистерны", "value": "Сталь 09Г2С" },
-                    { "label": "Толщина обечайки и днищ", "value": "5 мм" }
-                  ]
-                },
-                {
-                  "id": "tank-construction",
-                  "title": "Конструкция цистерны",
-                  "items": [
-                    { "label": "Сварка цистерны", "value": "Автоматическая" },
-                    { "label": "Днища", "value": "Торосферические холоднокатаные" },
-                    {
-                      "label": "Волнорезы",
-                      "value": "Фланжированные холоднокатаные, с инспекционными люками-лазами; площадь перекрытия волнореза не менее 70 %"
-                    },
-                    { "label": "Шпангоуты", "value": "Наружные" },
-                    { "label": "Бронелисты", "value": "В зоне ложементов" },
-                    {
-                      "label": "Горловина цистерны",
-                      "value": "1 шт., Ø500 мм, расположена в передней части цистерны"
-                    },
-                    {
-                      "label": "Указатель уровня налива",
-                      "value": "Объёмное смотровое окно на заднем днище"
-                    },
-                    { "label": "Люк для зачистки цистерны", "value": "Ø200 мм" },
-                    { "label": "Задний слив", "value": "Через приёмный лючок АНМ-53" },
-                    { "label": "Крышка горловины", "value": "Стальная, с поплавковым клапаном" },
-                    {
-                      "label": "Предохранительные клапаны",
-                      "value": "Клапан ограничения давления и клапан ограничения вакуума"
-                    },
-                    { "label": "Лестница", "value": "Алюминиевая, в передней части цистерны" },
-                    {
-                      "label": "Площадка обслуживания",
-                      "value": "Из перфорированного оцинкованного листа"
-                    },
-                    {
-                      "label": "Поручень",
-                      "value": "Алюминиевый складной, высотой 1 м, приводимый в действие с уровня земли"
-                    },
-                    {
-                      "label": "Фара-прожектор",
-                      "value": "Светодиодная, для освещения рабочего места"
-                    },
-                    {
-                      "label": "Мановакуумметр",
-                      "value": "Для определения разрежения и давления в цистерне"
-                    },
-                    { "label": "Крепление цистерны к раме", "value": "С помощью стяжных лент" },
-                    {
-                      "label": "Окраска цистерны",
-                      "value": "Эпоксидный антикоррозионный грунт и глянцевая эмаль оранжевого цвета, надпись «Огнеопасно» с трёх сторон"
-                    }
-                  ]
-                },
-                {
-                  "id": "chassis",
-                  "title": "Шасси полуприцепа",
-                  "items": [
-                    { "label": "Особенность конструкции", "value": "Рамная" },
-                    {
-                      "label": "Рама",
-                      "value": "Стальная, переменного сечения, из сварного профиля с дополнительными усилителями"
-                    },
-                    { "label": "Подвеска", "value": "Пневматическая / Рессорная" },
-                    { "label": "Количество осей", "value": "3" },
-                    {
-                      "label": "Оси",
-                      "value": "BPW грузоподъёмностью 12 т / PLT грузоподъёмностью 12 т"
-                    },
-                    { "label": "Шины", "value": "385/65R22,5 / 425/85R21 NORTEC TR-1260" },
-                    { "label": "Высота ССУ", "value": "1350 мм" },
-                    { "label": "Опорные устройства", "value": "BPW грузоподъёмностью 24/50 т" },
-                    { "label": "Шкворень", "value": "2 дюйма" },
-                    {
-                      "label": "Тормозная система",
-                      "value": "Дискового типа с АБС / Барабанного типа с АБС"
-                    },
-                    {
-                      "label": "Электрооборудование",
-                      "value": "Электропроводка с одной 15-клеммовой розеткой и розеткой ABS"
-                    },
-                    { "label": "Держатель запасного колеса", "value": "Корзина под 1 колесо" },
-                    {
-                      "label": "Боковое защитное устройство",
-                      "value": "С двух сторон, регулируемое по высоте"
-                    },
-                    {
-                      "label": "Заднее защитное устройство",
-                      "value": "Нерегулируемое, с установленными задними фонарями"
-                    },
-                    { "label": "Крылья задней тележки", "value": "Пластиковые, с брызговиками" }
-                  ]
-                },
-                {
-                  "id": "equipment",
-                  "title": "Оборудование полуприцепа-цистерны",
-                  "items": [
-                    { "label": "Насосная установка", "value": "ВР-8/3 / PNR-124 / PVT-200" },
-                    {
-                      "label": "Производительность насоса по воздуху",
-                      "value": "ВР-8/3 — 480 м³/ч / PNR-124 — 744 м³/ч при 1300 об/мин / PVT-200 — до 1280 м³/ч при 4200 об/мин и разрежении 0 %; зависит от оборотов и разрежения"
-                    },
-                    { "label": "Привод насоса", "value": "Гидравлический от тягача" },
-                    {
-                      "label": "Пеналы для рукавов",
-                      "value": "Металлические короба по обеим сторонам цистерны"
-                    },
-                    { "label": "Рукав напорно-всасывающий", "value": "1 шт., Ду100, L = 6 м" },
-                    { "label": "Противооткатные упоры", "value": "Пластиковые, 2 шт." }
-                  ]
-                },
-                {
-                  "id": "adr",
-                  "title": "Оборудование для перевозки ЛВЖ (ДОПОГ)",
-                  "items": [
-                    { "label": "Ящик для песка", "value": "Пластиковый, 1 шт." },
-                    { "label": "Огнетушители", "value": "ОП-6 в пластиковых контейнерах, 2 шт." },
-                    { "label": "Катушка заземления", "value": "С тросом и клином" },
-                    { "label": "Походное заземление", "value": "Цепь походного заземления" },
-                    { "label": "Экранирование электропроводки", "value": "Гофрой" },
-                    {
-                      "label": "Держатель таблички «Опасный груз»",
-                      "value": "1 шт. на заднем днище"
-                    },
-                    { "label": "Знаки опасности", "value": "Маркировка цистерны по ДОПОГ" },
-                    { "label": "Световозвращающая маркировка", "value": "По ДОПОГ" }
                   ]
                 }
               ]

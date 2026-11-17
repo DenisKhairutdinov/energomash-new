@@ -28,27 +28,27 @@
       },
       {
         "value": "refueler",
-        "label": "АТЗ"
+        "label": "Автотопливозаправщик"
       },
       {
         "value": "oil",
         "label": "Тёмные нефтепродукты"
       },
       {
-        "value": "tech-water",
-        "label": "Тех. вода"
-      },
-      {
         "value": "vacuum",
         "label": "Вакуумные"
       },
       {
-        "value": "drinking-water",
-        "label": "Питьевая вода"
-      },
-      {
         "value": "oil-gathering",
         "label": "Сбор нефти"
+      },
+      {
+        "value": "tech-water",
+        "label": "Техническая вода"
+      },
+      {
+        "value": "drinking-water",
+        "label": "Питьевая вода"
       },
       {
         "value": "municipal",
@@ -70,7 +70,7 @@
           },
           {
             "value": "refueler",
-            "label": "АТЗ",
+            "label": "Автотопливозаправщик",
             "count": 122
           },
           {
@@ -79,24 +79,24 @@
             "count": 295
           },
           {
-            "value": "tech-water",
-            "label": "Тех. вода",
-            "count": 195
-          },
-          {
             "value": "vacuum",
             "label": "Вакуумные",
             "count": 35
           },
           {
-            "value": "drinking-water",
-            "label": "Питьевая вода",
-            "count": 3
-          },
-          {
             "value": "oil-gathering",
             "label": "Сбор нефти",
             "count": 51
+          },
+          {
+            "value": "tech-water",
+            "label": "Техническая вода",
+            "count": 195
+          },
+          {
+            "value": "drinking-water",
+            "label": "Питьевая вода",
+            "count": 3
           },
           {
             "value": "municipal",

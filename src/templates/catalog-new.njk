@@ -6,12 +6,13 @@
       <p class="catalog__lead">Полуприцепы-цистерны и автоцистерны завода</p>
     </div>
   </header>
-  <aside class="new-catalog__sidebar is-open" aria-label="Подбор моделей" data-new-sidebar>
-    <button class="new-catalog__toggle" type="button" aria-expanded="true" aria-controls="new-catalog-filter" data-new-sidebar-toggle>
+  <aside class="new-catalog__sidebar" aria-label="Подбор моделей" data-new-sidebar>
+    <button class="new-catalog__toggle" type="button" aria-expanded="false" aria-controls="new-catalog-filter" data-new-sidebar-toggle>
       <svg width="20" height="20" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M4 7h16M4 17h16M8 4v6m8 4v6" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" /></svg>
       <span>Фильтр</span>
     </button>
-    <form class="cfilter new-catalog__filters" id="new-catalog-filter" action="/catalog-new.html" aria-label="Фильтры каталога" data-new-filter data-lenis-prevent>
+    <p class="new-catalog__filter-hint" data-new-filter-hint aria-hidden="true">Подберите модель<br />по параметрам</p>
+    <form class="cfilter new-catalog__filters" id="new-catalog-filter" action="/catalog-new.html" aria-label="Фильтры каталога" data-new-filter data-lenis-prevent inert>
       <fieldset class="cfilter__block new-catalog__types">
         <legend class="cfilter__label">Подкатегории</legend>
         <div class="cfilter__options new-product__config-options--switch" style="--switch-count: {{ catalog.types.length }}">
@@ -57,7 +58,7 @@
         <li class="ccard" data-new-card data-type="{{ collection.type }}" data-purpose="{{ category.purpose }}" data-volume="{{ card.volume }}"{% if card.sections %} data-sections="{{ card.sections }}"{% endif %} id="{{ card.id }}"{% if collection.type == 'chassis' %} hidden{% endif %}>
           <article class="ccard__inner" aria-labelledby="title-{{ card.id }}">
             <a class="ccard__media" href="{{ modelHref }}" tabindex="-1" aria-hidden="true">
-              {% if card.photos.length %}<img class="ccard__image is-loaded" src="{% if collection.type == 'chassis' %}/src/assets/catalog-cards/{{ card.id }}/{{ card.photos[0] }}{% else %}/src/assets/models/thumbs/{{ card.photos[0] }}{% endif %}" alt="{{ category.typeLabel }} {{ modelName }}" width="800" height="520" loading="lazy" decoding="async" />{% else %}<span class="drawing drawing--{% if collection.type == 'chassis' %}chassis{% else %}ppc{% endif %} ccard__drawing"></span><span class="ccard__soon">Фото скоро появится</span>{% endif %}
+              {% if card.photos.length %}<img class="ccard__image is-loaded" src="/src/assets/models/thumbs/{{ card.photos[0] }}" alt="{{ category.typeLabel }} {{ modelName }}" width="800" height="520" loading="lazy" decoding="async" />{% else %}<span class="drawing drawing--{% if collection.type == 'chassis' %}chassis{% else %}ppc{% endif %} ccard__drawing"></span><span class="ccard__soon">Фото скоро появится</span>{% endif %}
             </a>
             <div class="ccard__body">
               <div class="ccard__head"><p class="ccard__type">{{ category.typeLabel }}</p><h2 class="ccard__title" id="title-{{ card.id }}"><a class="ccard__link" href="{{ modelHref }}">{{ modelName }}</a></h2></div>
@@ -80,3 +81,31 @@
     <div class="new-catalog__empty" data-new-empty hidden><h2 data-new-empty-title>Моделей с такими параметрами нет</h2><p data-new-empty-text>Измените условия или сбросьте фильтры.</p><button class="cfilter__reset" type="reset" form="new-catalog-filter">Сбросить всё</button></div>
   </div>
 </div>
+{# Применяем параметры до первого кадра, не дожидаясь основного JS-бандла. #}
+<script>
+  ;(function () {
+    var params = new URLSearchParams(location.search)
+    var type = params.get('type') === 'chassis' ? 'chassis' : 'semitrailer'
+    var purposes = (params.get('purpose') || '').split(',').filter(Boolean).slice(0, 1)
+    var sections = (params.get('sections') || '').split(',').filter(Boolean)
+    var from = (params.get('volume-from') ?? params.get('volume') ?? '').replace(/\D/g, '').slice(0, 3)
+    var to = (params.get('volume-to') ?? params.get('volume') ?? '').replace(/\D/g, '').slice(0, 3)
+    var cards = document.querySelectorAll('[data-new-card]')
+    var allowedPurposes = Array.from(cards).filter(function (card) { return card.dataset.type === type }).map(function (card) { return card.dataset.purpose })
+    purposes = purposes.filter(function (purpose) { return allowedPurposes.includes(purpose) })
+    var candidates = Array.from(cards).filter(function (card) { return card.dataset.type === type && (!purposes.length || purposes.includes(card.dataset.purpose)) })
+    sections = sections.filter(function (section) { return candidates.some(function (card) { return card.dataset.sections === section }) })
+    var found = 0
+    cards.forEach(function (card) {
+      var volume = Number(card.dataset.volume)
+      card.hidden = card.dataset.type !== type || (purposes.length > 0 && !purposes.includes(card.dataset.purpose)) || (sections.length > 0 && !sections.includes(card.dataset.sections)) || (from !== '' && volume < Number(from)) || (to !== '' && volume > Number(to))
+      if (!card.hidden) found++
+    })
+    document.querySelector('[data-new-empty]').hidden = found > 0
+    var rem = parseFloat(getComputedStyle(document.documentElement).fontSize)
+    var header = document.querySelector('.header')
+    var head = document.querySelector('.new-catalog__head')
+    var top = Math.max(header ? header.offsetTop + header.offsetHeight + rem : 6 * rem, head.getBoundingClientRect().bottom + window.scrollY + rem)
+    document.querySelector('[data-new-sidebar]').style.setProperty('--new-filter-top', top + 'px')
+  })()
+</script>

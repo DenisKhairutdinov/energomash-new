@@ -9,6 +9,14 @@ const sourcePath = 'public/data/catalog.json'
 const outputDirectory = new URL('src/data/catalog-cards/', root)
 const { items } = JSON.parse(readFileSync(new URL(sourcePath, root), 'utf8'))
 const { catalog } = JSON.parse(readFileSync(new URL('src/data/catalog.json', root), 'utf8'))
+const characteristicsPath = 'src/data/catalog-cards/characteristics.json'
+const { chassisCharacteristics } = JSON.parse(
+  readFileSync(new URL(characteristicsPath, root), 'utf8'),
+)
+const fullCharacteristicsPath = 'src/data/catalog-cards/full-characteristics.json'
+const { chassisFullCharacteristics } = JSON.parse(
+  readFileSync(new URL(fullCharacteristicsPath, root), 'utf8'),
+)
 const photoExclusionsPath = 'src/data/catalog-cards/chassis-photo-exclusions.json'
 const { chassisPhotoExclusions } = JSON.parse(
   readFileSync(new URL(photoExclusionsPath, root), 'utf8'),
@@ -75,6 +83,64 @@ const categories = catalog.purposes.flatMap(({ value, label }) => {
   if (!cards.length) return []
   for (const card of cards) {
     card.sourceItems.sort((a, b) => a.id.localeCompare(b.id, 'en', { numeric: true }))
+    card.briefCharacteristics = {
+      title: chassisCharacteristics.common.briefCharacteristics.title,
+      items: [
+        ...chassisCharacteristics.common.briefCharacteristics.items,
+        ...(chassisCharacteristics[value]?.briefCharacteristics.items ?? []),
+      ],
+    }
+    if (chassisCharacteristics[value]?.optionalEquipment) {
+      card.optionalEquipment = structuredClone(chassisCharacteristics[value].optionalEquipment)
+    }
+    for (const [property, full, documentSuffix] of [
+      [
+        'fullCharacteristics',
+        chassisFullCharacteristics[card.id] ?? chassisFullCharacteristics[value],
+        '',
+      ],
+      [
+        'insulatedFullCharacteristics',
+        ['oil', 'tech-water'].includes(value)
+          ? chassisFullCharacteristics[`${value}-insulated`]
+          : undefined,
+        '-insulated',
+      ],
+    ]) {
+      if (!full) continue
+      card[property] = {
+        title: full.title,
+        documentHref: `/downloads/${card.id}${documentSuffix}-specifications.docx`,
+        groups: full.groups.map((group) => ({
+          id: group.id,
+          title: group.title,
+          items: group.items.map(
+            ({ label, value, field, briefId, prefix = '', suffix = '', valueLabels = {} }) => {
+              let values = value ? [value] : []
+              if (field) {
+                assert(['volume', 'sections'].includes(field), field)
+                assert(card[field] != null, `Нет поля: ${card.id}, ${field}`)
+                values = [card[field]]
+              }
+              if (briefId) {
+                values =
+                  card.briefCharacteristics.items.find((item) => item.id === briefId)?.values ?? []
+              }
+              assert(values.length, `Нет значения полной характеристики: ${card.id}, ${label}`)
+              return {
+                label,
+                ...(['oil-gathering', 'municipal'].includes(card.purpose) && briefId
+                  ? { configId: briefId }
+                  : {}),
+                value: values
+                  .map((item) => `${prefix}${valueLabels[item] ?? item}${suffix}`)
+                  .join(' / '),
+              }
+            },
+          ),
+        })),
+      }
+    }
   }
   return [
     {
@@ -100,6 +166,8 @@ const result = {
   chassisCards: {
     source: {
       catalog: sourcePath,
+      characteristics: characteristicsPath,
+      fullCharacteristics: fullCharacteristicsPath,
       photoExclusions: photoExclusionsPath,
       sourceItemCount: sourceItems.length,
       chassisRule:

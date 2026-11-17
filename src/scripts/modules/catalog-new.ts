@@ -1,5 +1,8 @@
 ﻿import { semitrailerModel } from './semitrailer-model'
 
+import { refuelerModel } from './refueler-model'
+import { oilGatheringModel } from './oil-gathering-model'
+
 export const initNewCatalog = (): void => {
   const root = document.querySelector<HTMLElement>('[data-new-catalog]')
   const form = root?.querySelector<HTMLFormElement>('[data-new-filter]')
@@ -22,6 +25,33 @@ export const initNewCatalog = (): void => {
   }
   const sidebar = root.querySelector<HTMLElement>('[data-new-sidebar]')
   const sidebarToggle = root.querySelector<HTMLButtonElement>('[data-new-sidebar-toggle]')
+  let hintTimer: number | undefined
+  let hintDismissed = false
+  const dismissFilterHint = (): void => {
+    hintDismissed = true
+    window.clearTimeout(hintTimer)
+    sidebar?.classList.remove('has-filter-hint')
+  }
+  const hintKey = 'energomash-catalog-filter-hint-v1'
+  let hintSeen = false
+  try {
+    hintSeen = sessionStorage.getItem(hintKey) === 'seen'
+  } catch {
+    // Подсказка работает и без доступа к хранилищу.
+  }
+  if (!hintSeen) {
+    hintTimer = window.setTimeout(() => {
+      if (hintDismissed || !sidebar || !sidebarToggle) return
+      sidebar.classList.add('has-filter-hint')
+      try {
+        sessionStorage.setItem(hintKey, 'seen')
+      } catch {
+        // Не мешаем работе фильтра, если хранилище недоступно.
+      }
+      hintTimer = window.setTimeout(dismissFilterHint, 6000)
+    }, 600)
+  }
+  window.addEventListener('pagehide', dismissFilterHint, { once: true })
   const inputs = [...form.querySelectorAll<HTMLInputElement>('input')]
   const count = root.querySelector<HTMLElement>('[data-new-count]')
   const reset = root.querySelector<HTMLButtonElement>('[data-new-reset]')
@@ -49,6 +79,7 @@ export const initNewCatalog = (): void => {
   }
   const setSidebarOpen = (open: boolean): void => {
     if (!sidebar || !sidebarToggle) return
+    if (open) dismissFilterHint()
     if (!open) {
       if (form.contains(document.activeElement)) sidebarToggle.focus({ preventScroll: true })
     }
@@ -56,17 +87,12 @@ export const initNewCatalog = (): void => {
     sidebarToggle.setAttribute('aria-expanded', String(open))
     form.inert = !open
   }
-  const scheduleSidebarClose = (): void => {
-    window.setTimeout(() => setSidebarOpen(false), 1000)
-  }
-  if (document.readyState === 'complete') scheduleSidebarClose()
-  else window.addEventListener('load', scheduleSidebarClose, { once: true })
-
   sidebarToggle?.addEventListener('click', () => {
     setSidebarOpen(sidebarToggle.getAttribute('aria-expanded') !== 'true')
   })
   sidebar?.addEventListener('keydown', (event) => {
     if (event.key === 'Escape' && !event.defaultPrevented) {
+      dismissFilterHint()
       setSidebarOpen(false)
       sidebarToggle?.focus({ preventScroll: true })
     }
@@ -76,6 +102,7 @@ export const initNewCatalog = (): void => {
     () => {
       if (Math.abs(window.scrollY - lastScrollY) >= 2) {
         lastScrollY = window.scrollY
+        dismissFilterHint()
         if (sidebar?.classList.contains('is-open')) setSidebarOpen(false)
       }
     },
@@ -222,7 +249,7 @@ export const initNewCatalog = (): void => {
     render(false)
   }
   window.addEventListener('popstate', readUrl)
-  setSidebarOpen(true)
+  setSidebarOpen(false)
   readUrl()
 }
 
@@ -246,13 +273,13 @@ const initProductGallery = (product: HTMLElement): void => {
   const gallery = product.querySelector<HTMLElement>('[data-product-gallery]')
   const main = gallery?.querySelector<HTMLImageElement>('[data-gallery-photo]')
   if (!gallery || !main) return
-  const thumbs = [...gallery.querySelectorAll<HTMLButtonElement>('[data-gallery-thumb]')]
+  const thumbs = [...gallery.querySelectorAll<HTMLAnchorElement>('[data-gallery-thumb]')]
   const label = main.alt
   const select = (index: number): void => {
     const button = thumbs[index]
     const photo = button?.querySelector<HTMLImageElement>('img')
     if (!button || !photo) return
-    main.src = photo.currentSrc || photo.src
+    main.src = button.href
     main.alt = `${label} — фото ${String(index + 1)}`
     for (const thumb of thumbs) {
       const active = thumb === button
@@ -261,12 +288,16 @@ const initProductGallery = (product: HTMLElement): void => {
     }
   }
   for (const [index, button] of thumbs.entries()) {
-    button.addEventListener('click', () => {
+    button.addEventListener('click', (event) => {
+      event.preventDefault()
       select(index)
     })
     button.addEventListener('keydown', (event) => {
       let next: number
       switch (event.key) {
+        case ' ':
+          next = index
+          break
         case 'ArrowRight':
           next = (index + 1) % thumbs.length
           break
@@ -292,34 +323,94 @@ const initProductGallery = (product: HTMLElement): void => {
 export const initNewProduct = (): void => {
   const products = [...document.querySelectorAll<HTMLElement>('[data-new-product]')]
   if (!products.length) return
-  for (const product of products) {
-    initProductGallery(product)
-    const config = product.querySelector<HTMLFormElement>('[data-product-config]')
-    if (!config) continue
-    const referenceTile = product.querySelector<HTMLElement>('.pdp__specs .pdp__spec')
-    if (referenceTile) {
-      const syncMaxHeight = (): void => {
-        const height = referenceTile.getBoundingClientRect().height
-        if (height > 0) config.style.setProperty('--product-spec-height', `${String(height)}px`)
+  const id =
+    document.querySelector<HTMLElement>('[data-new-product-id]')?.dataset['newProductId'] ??
+    new URLSearchParams(location.search).get('id')
+  const active = products.find((product) => product.dataset['newProduct'] === id)
+  for (const product of products) product.hidden = product !== active
+  const missing = document.querySelector<HTMLElement>('[data-new-product-missing]')
+  if (missing) missing.hidden = !!active
+  if (!active) return
+  document.title = `${active.querySelector('h1')?.textContent ?? 'Модель'} — Энергомаш`
+  const product = active
+  initProductGallery(product)
+  const config = product.querySelector<HTMLFormElement>('[data-product-config]')
+  if (!config) return
+  const updateConfiguration = (event?: Event): void => {
+    if (config.dataset['modelPrefix'] === 'АКН') {
+      const lift =
+        config.querySelector<HTMLInputElement>('input[name="hydraulicLift"]:checked')?.value ===
+        'Имеется'
+      for (const input of config.querySelectorAll<HTMLInputElement>('input[name="openingRear"]')) {
+        if (lift) input.checked = input.value === 'Имеется'
+        input.disabled = lift && input.value === 'Отсутствует'
       }
-      new ResizeObserver(syncMaxHeight).observe(referenceTile)
-      syncMaxHeight()
     }
-    const updateConfiguration = (): void => {
-      syncFilterTabs(config)
-      const selected = new Map<string, string>()
-      const lines = [...config.querySelectorAll<HTMLInputElement>('[data-config-fixed]')].map(
-        (input) => `${input.dataset['configLabel'] ?? 'Параметр'}: ${input.value}`,
-      )
-      for (const group of config.querySelectorAll<HTMLElement>('[data-config-group]')) {
-        const value =
-          group.dataset['configValue'] ??
-          group.querySelector<HTMLInputElement>('input:checked')?.value ??
-          'Уточнить с менеджером'
-        selected.set(group.dataset['configId'] ?? '', value)
-        lines.push(`${group.dataset['configLabel'] ?? 'Параметр'}: ${value}`)
+    if (['АЦН', 'АЦВ'].includes(config.dataset['modelPrefix'] ?? '')) {
+      const changed = event?.target
+      if (changed instanceof HTMLInputElement && changed.name === 'drive') {
+        const insulation =
+          changed.value === 'Гидравлический' ? 'Пенополиуретан 100 мм' : 'Отсутствует'
+        for (const input of config.querySelectorAll<HTMLInputElement>('input[name="insulated"]')) {
+          input.checked = input.value === insulation
+        }
       }
-      const model = semitrailerModel({
+      const insulated =
+        config.querySelector<HTMLInputElement>('input[name="insulated"]:checked')?.value ===
+        'Пенополиуретан 100 мм'
+      const drive = insulated ? 'Гидравлический' : 'Карданный'
+      for (const input of config.querySelectorAll<HTMLInputElement>('input[name="drive"]')) {
+        input.checked = input.value === drive
+      }
+    }
+    syncFilterTabs(config)
+    const selected = new Map<string, string>()
+    const lines = [...config.querySelectorAll<HTMLInputElement>('[data-config-fixed]')].map(
+      (input) => `${input.dataset['configLabel'] ?? 'Параметр'}: ${input.value}`,
+    )
+    for (const group of config.querySelectorAll<HTMLElement>('[data-config-group]')) {
+      const value =
+        group.dataset['configValue'] ??
+        group.querySelector<HTMLInputElement>('input:checked')?.value ??
+        'Уточнить с менеджером'
+      selected.set(group.dataset['configId'] ?? '', value)
+      lines.push(`${group.dataset['configLabel'] ?? 'Параметр'}: ${value}`)
+    }
+    const specificationVariant =
+      selected.get('insulated') === 'Пенополиуретан 100 мм' ? 'insulated' : 'standard'
+    if (config.dataset['modelPrefix'] === 'АКН') {
+      for (const cell of product.querySelectorAll<HTMLElement>('[data-config-spec-id]')) {
+        const id = cell.dataset['configSpecId'] ?? ''
+        const value = selected.get(id)
+        if (value)
+          cell.textContent =
+            id === 'openingRear'
+              ? value === 'Имеется'
+                ? 'Открывающееся'
+                : 'Неоткрывающееся'
+              : value
+      }
+    }
+    for (const table of product.querySelectorAll<HTMLElement>('[data-specification-variant]')) {
+      table.hidden = table.dataset['specificationVariant'] !== specificationVariant
+    }
+    const model =
+      oilGatheringModel({
+        prefix: config.dataset['modelPrefix'] ?? '',
+        volume: config.dataset['modelVolume'] ?? '',
+        openingRear: selected.get('openingRear') ?? '',
+        hydraulicLift: selected.get('hydraulicLift') ?? '',
+      }) ??
+      (['АЦН', 'АЦВ'].includes(config.dataset['modelPrefix'] ?? '')
+        ? `${config.dataset['modelPrefix'] ?? ''}-${config.dataset['modelVolume'] ?? ''}${selected.get('insulated') === 'Пенополиуретан 100 мм' ? 'Т' : ''}`
+        : undefined) ??
+      refuelerModel({
+        prefix: config.dataset['modelPrefix'] ?? '',
+        volume: config.dataset['modelVolume'] ?? '',
+        sections: config.dataset['modelSections'] ?? '',
+        uvtLocation: selected.get('uvtLocation') ?? '',
+      }) ??
+      semitrailerModel({
         prefix: config.dataset['modelPrefix'] ?? '',
         volume: config.dataset['modelVolume'] ?? '',
         sections: config.dataset['modelSections'] ?? '',
@@ -329,45 +420,38 @@ export const initNewProduct = (): void => {
         ssuHeight: selected.get('ssuHeight') ?? '',
         shape: selected.get('crossSection') ?? selected.get('shape') ?? '',
         insulated: selected.get('insulated') ?? '',
+        openingRear: selected.get('openingRear') ?? '',
       })
-      if (model) {
-        const heading = product.querySelector<HTMLElement>('.pdp__title')
-        if (heading) {
-          heading.textContent = model
-          heading.classList.add('pdp__title--configured')
-        }
-        if (!product.hidden) document.title = `${model} — Энергомаш`
-        for (const button of product.querySelectorAll<HTMLElement>('[data-modal-open="quote"]')) {
-          const label = button.dataset['modalModel']?.split(' — ')[1]
-          button.dataset['modalModel'] = label ? `${model} — ${label}` : model
-        }
+    if (model) {
+      if (['АКН', 'ППЦВ'].includes(config.dataset['modelPrefix'] ?? '')) {
+        for (const label of product.querySelectorAll<HTMLElement>('.product-specifications__model'))
+          label.textContent = model
       }
-      const options = [
-        ...product.querySelectorAll<HTMLInputElement>('[data-config-option]:checked'),
-      ].map((input) => input.value)
-      if (options.length) lines.push(`Опции: ${options.join('; ')}`)
-      for (const button of product.querySelectorAll<HTMLElement>('[data-modal-open="quote"]'))
-        button.dataset['modalConfiguration'] = lines.join('\n')
+      const heading = product.querySelector<HTMLElement>('.pdp__title')
+      if (heading) {
+        heading.textContent = model
+        heading.classList.add('pdp__title--configured')
+      }
+      if (!product.hidden) document.title = `${model} — Энергомаш`
+      for (const button of product.querySelectorAll<HTMLElement>('[data-modal-open="quote"]')) {
+        const label = button.dataset['modalModel']?.split(' — ')[1]
+        button.dataset['modalModel'] = label ? `${model} — ${label}` : model
+      }
     }
-    config.addEventListener('submit', (event) => {
-      event.preventDefault()
-    })
-    config.addEventListener('change', updateConfiguration)
-    // Поля сбрасываются после события reset.
-    config.addEventListener('reset', () => {
-      queueMicrotask(updateConfiguration)
-    })
-    updateConfiguration()
+    const options = [
+      ...product.querySelectorAll<HTMLInputElement>('[data-config-option]:checked'),
+    ].map((input) => input.value)
+    if (options.length) lines.push(`Опции: ${options.join('; ')}`)
+    for (const button of product.querySelectorAll<HTMLElement>('[data-modal-open="quote"]'))
+      button.dataset['modalConfiguration'] = lines.join('\n')
   }
-  const id = new URLSearchParams(location.search).get('id')
-  let found = false
-  for (const product of products) {
-    product.hidden = product.dataset['newProduct'] !== id
-    if (!product.hidden) {
-      found = true
-      document.title = `${product.querySelector('h1')?.textContent ?? 'Модель'} — Энергомаш`
-    }
-  }
-  const missing = document.querySelector<HTMLElement>('[data-new-product-missing]')
-  if (missing) missing.hidden = found
+  config.addEventListener('submit', (event) => {
+    event.preventDefault()
+  })
+  config.addEventListener('change', updateConfiguration)
+  // Поля сбрасываются после события reset.
+  config.addEventListener('reset', () => {
+    queueMicrotask(updateConfiguration)
+  })
+  updateConfiguration()
 }

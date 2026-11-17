@@ -12,7 +12,7 @@
     {% set modelName = category.modelPrefix + "-" + card.designation %}
     {% set configOptions = card.optionalEquipment.configItems or card.optionalEquipment.items %}
     {% set isChassis = collection.type == 'chassis' %}
-    {% set configurable = not isChassis and category.purpose in ["fuel", "oil", "tech-water", "vacuum"] %}
+    {% set configurable = (isChassis and card.briefCharacteristics.items.length > 0) or (not isChassis and category.purpose in ["fuel", "oil", "tech-water", "vacuum"]) %}
     <article class="pdp new-product{% if configurable or isChassis %} new-product--configurable{% endif %}{% if isChassis %} new-product--chassis{% elif category.purpose == 'oil' %} new-product--oil{% elif category.purpose == 'tech-water' %} new-product--tech-water{% elif category.purpose == 'vacuum' %} new-product--vacuum{% endif %}{% if card.fullCharacteristics %} new-product--full-specifications{% endif %}" data-new-product="{{ card.id }}" hidden>
       <section class="pdp__hero" aria-labelledby="product-title-{{ card.id }}">
         <div class="pdp__gallery" data-product-gallery>
@@ -22,27 +22,27 @@
           {% if card.photos.length > 1 %}
           <ul class="pdp__thumbs new-product__thumbs" aria-label="Фотографии {{ modelName }}">
             {% for photo in card.photos %}
-            <li><button class="pdp__thumb{% if loop.first %} is-active{% endif %}" type="button" data-gallery-thumb aria-label="Фото {{ loop.index }} из {{ card.photos.length }}" aria-pressed="{% if loop.first %}true{% else %}false{% endif %}"><img src="/src/assets/catalog-cards/{{ card.id }}/{{ photo }}" alt="" width="120" height="80" loading="lazy" decoding="async" /></button></li>
+            <li><a class="pdp__thumb{% if loop.first %} is-active{% endif %}" role="button" data-gallery-thumb href="/src/assets/catalog-cards/{{ card.id }}/{{ photo }}" aria-label="Фото {{ loop.index }} из {{ card.photos.length }}" aria-pressed="{% if loop.first %}true{% else %}false{% endif %}"><img src="/src/assets/models/thumbs/{{ photo }}" alt="" width="120" height="80" loading="lazy" decoding="async" /></a></li>
             {% endfor %}
           </ul>
           {% endif %}
         </div>
         <div class="pdp__side">
           <a class="pdp__back" href="/catalog-new.html?{% if isChassis %}type=chassis&amp;{% endif %}purpose={{ category.purpose }}">← Каталог</a>
-          <div class="pdp__intro"><p class="pdp__type">{{ category.label }}</p><h1 class="pdp__title" id="product-title-{{ card.id }}">{{ modelName }}</h1></div>
+          <div class="pdp__intro"><p class="pdp__type">{% if isChassis and category.purpose == 'refueler' %}{{ category.typeLabel }}{% else %}{{ category.label }}{% endif %}</p><h1 class="pdp__title{% if configurable %} pdp__title--configured{% endif %}" id="product-title-{{ card.id }}">{{ modelName }}</h1></div>
           <dl class="pdp__specs"><div class="pdp__spec"><dt>Объём</dt><dd>{{ card.volume }} м³</dd></div>{% if card.sections %}<div class="pdp__spec"><dt>Секций</dt><dd>{{ card.sections }}</dd></div>{% endif %}</dl>
-          {% if isChassis %}<div class="new-product__config-placeholder" aria-hidden="true"></div>{% endif %}
+          {% if isChassis and not configurable %}<div class="new-product__config-placeholder" aria-hidden="true"></div>{% endif %}
           {% if configurable %}
           {% set configGroupRows = (card.briefCharacteristics.items.length / 2) | round(0, 'ceil') %}
-          {% if category.purpose == 'vacuum' %}{% set configGroupRows = configGroupRows + 1 %}{% endif %}
+          {% if category.purpose == 'vacuum' or (isChassis and category.purpose in ['oil', 'tech-water']) %}{% set configGroupRows = configGroupRows + 1 %}{% endif %}
           <form class="cfilter new-product__config{% if category.purpose == 'oil' %} new-product__config--oil{% endif %}" id="config-{{ card.id }}" data-product-config data-model-prefix="{{ category.modelPrefix }}" data-model-volume="{{ card.volume }}" data-model-sections="{{ card.sections }}" aria-label="Выбор комплектации" style="--config-group-rows: {{ configGroupRows }}; --config-option-rows: {{ (configOptions.length / 2) | round(0, 'ceil') }}">
             <input type="hidden" data-config-fixed data-config-label="Объём" value="{{ card.volume }} м³" />
-            <input type="hidden" data-config-fixed data-config-label="Количество секций" value="{{ card.sections }}" />
+            {% if card.sections %}<input type="hidden" data-config-fixed data-config-label="Количество секций" value="{{ card.sections }}" />{% endif %}
             {% for characteristic in card.briefCharacteristics.items %}
               {% set choices = characteristic.values %}
               {% set unit = "" %}
               {% if characteristic.id == "ssuHeight" %}{% set choices = card.availableSsuMm %}{% set unit = " мм" %}{% endif %}
-              <div class="cfilter__block new-product__config-group{% if (loop.last and loop.length % 2 == 1) or (category.purpose == 'vacuum' and characteristic.id in ['pump', 'dangerousGoodsEquipment']) %} new-product__config-group--wide{% endif %}" role="group" aria-labelledby="label-{{ card.id }}-{{ characteristic.id }}" data-config-group data-config-id="{{ characteristic.id }}" data-config-label="{{ characteristic.label }}"{% if choices.length == 1 %} data-config-value="{{ choices[0] }}{{ unit }}"{% endif %}>
+              <div class="cfilter__block new-product__config-group{% if (loop.last and loop.length % 2 == 1) or (category.purpose == 'vacuum' and characteristic.id in ['openingRear', 'pump', 'dangerousGoodsEquipment']) %} new-product__config-group--wide{% endif %}" role="group" aria-labelledby="label-{{ card.id }}-{{ characteristic.id }}" data-config-group data-config-id="{{ characteristic.id }}" data-config-label="{{ characteristic.label }}"{% if choices.length == 1 %} data-config-value="{{ choices[0] }}{{ unit }}"{% endif %}>
                 <p class="cfilter__label" id="label-{{ card.id }}-{{ characteristic.id }}">{{ characteristic.label }}</p>
                 <div class="cfilter__options new-product__config-options new-product__config-options--switch{% if choices.length == 1 %} new-product__config-options--single{% endif %}" style="--switch-count: {{ choices.length }}">
                 {% if choices.length == 1 %}
@@ -76,9 +76,18 @@
         </div>
       </section>
       {% if card.fullCharacteristics %}
+        {% set fullCharacteristics = card.fullCharacteristics %}
+        {% set specificationId = card.id %}
+        {% set specificationVariant = 'standard' if card.insulatedFullCharacteristics else '' %}
         {% include "product-full-characteristics.njk" %}
+        {% if card.insulatedFullCharacteristics %}
+          {% set fullCharacteristics = card.insulatedFullCharacteristics %}
+          {% set specificationId = card.id + '-insulated' %}
+          {% set specificationVariant = 'insulated' %}
+          {% include "product-full-characteristics.njk" %}
+        {% endif %}
       {% endif %}
-      {% if isChassis %}<div class="new-product__characteristics-placeholder" aria-hidden="true"></div>{% endif %}
+      {% if isChassis and not card.fullCharacteristics %}<div class="new-product__characteristics-placeholder" aria-hidden="true"></div>{% endif %}
       {% if not configurable and not isChassis %}
       <section class="new-product__characteristics">
         <h2 class="section-title pdp__h2">{{ card.briefCharacteristics.title }}</h2>
@@ -94,4 +103,21 @@
   {% endfor %}
   {% endfor %}
   <p class="pdp__missing" data-new-product-missing>Модель не найдена. <a href="/catalog-new.html">Вернуться в каталог</a></p>
+  <script data-product-initial-state>
+    ;(function () {
+      var ready = document.querySelector('[data-new-product-id]')
+      var id = ready ? ready.dataset.newProductId : new URLSearchParams(location.search).get('id')
+      var active
+      document.querySelectorAll('[data-new-product]').forEach(function (product) {
+        product.hidden = product.dataset.newProduct !== id
+        if (!product.hidden) active = product
+      })
+      document.querySelector('[data-new-product-missing]').hidden = !!active
+      if (active) {
+        var photo = active.querySelector('[data-gallery-photo]')
+        if (photo) { photo.loading = 'eager'; photo.fetchPriority = 'high' }
+        document.title = active.querySelector('h1').textContent + ' — Энергомаш'
+      }
+    })()
+  </script>
 {% endblock %}

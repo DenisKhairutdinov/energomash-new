@@ -23,6 +23,9 @@ const qr = await QRCode.toBuffer(siteUrl.href, {
 const { semitrailerCards } = JSON.parse(
   readFileSync(new URL('src/data/catalog-cards/semitrailers.json', root), 'utf8'),
 )
+const { chassisCards } = JSON.parse(
+  readFileSync(new URL('src/data/catalog-cards/chassis.json', root), 'utf8'),
+)
 const xml = (value) =>
   String(value)
     .replaceAll('&', '&amp;')
@@ -154,12 +157,17 @@ const styles = `<?xml version="1.0" encoding="UTF-8" standalone="yes"?>
 </w:styles>`
 
 let written = 0
-for (const category of semitrailerCards.categories) {
-  for (const card of category.cards) {
-    const full = card.fullCharacteristics
+for (const category of [...semitrailerCards.categories, ...chassisCards.categories]) {
+  for (const { card, full, insulated } of category.cards.flatMap((card) => [
+    { card, full: card.fullCharacteristics, insulated: false },
+    { card, full: card.insulatedFullCharacteristics, insulated: true },
+  ])) {
     if (!full) continue
-    assert.equal(full.documentHref, `/downloads/${card.id}-specifications.docx`)
-    const name = `${category.modelPrefix}-${card.designation}`
+    assert.equal(
+      full.documentHref,
+      `/downloads/${card.id}${insulated ? '-insulated' : ''}-specifications.docx`,
+    )
+    const name = `${category.modelPrefix}-${card.designation}${insulated ? 'Т' : ''}`
     const parts = [
       paragraph('Технические характеристики', 'Title'),
       paragraph(`${name} · ${category.typeLabel}`),

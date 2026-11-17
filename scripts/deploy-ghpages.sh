@@ -9,8 +9,7 @@ BASE=/energomash-new/
 npm run sitemap
 npm run typecheck
 npx vite build --base=$BASE
-node scripts/prerender-models.mjs dist
-node scripts/seo-postbuild.mjs dist
+npm run prerender
 node scripts/prefix-base.mjs $BASE dist
 touch dist/.nojekyll
 REV=$(git rev-parse --short HEAD)

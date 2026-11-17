@@ -1,64 +1,177 @@
 {
+  "chassisCharacteristics": {
+    "common": {
+      "briefCharacteristics": {
+        "title": "Краткие характеристики",
+        "items": [{ "id": "chassis", "label": "Шасси", "values": ["КАМАЗ-43118", "КАМАЗ-65115"] }]
+      }
+    },
+    "refueler": {
+      "briefCharacteristics": {
+        "title": "Краткие характеристики",
+        "items": [
+          { "id": "crossSection", "label": "Сечение цистерны", "values": ["Чемодан"] },
+          {
+            "id": "material",
+            "label": "Материал цистерны",
+            "values": ["Сталь 09Г2С толщиной 4 мм"]
+          },
+          { "id": "pump", "label": "Насос", "values": ["1СВН-80А (38 м³/ч)"] },
+          {
+            "id": "uvtLocation",
+            "label": "Расположение УВТ",
+            "values": ["Боковое", "В заднем отсеке"]
+          },
+          { "id": "drive", "label": "Привод", "values": ["Гидравлический", "Карданный"] }
+        ]
+      }
+    },
+    "oil": {
+      "briefCharacteristics": {
+        "title": "Краткие характеристики",
+        "items": [
+          { "id": "crossSection", "label": "Сечение цистерны", "values": ["Чемодан"] },
+          {
+            "id": "material",
+            "label": "Материал цистерны",
+            "values": ["Сталь 09Г2С толщиной 4 мм"]
+          },
+          { "id": "pump", "label": "Насос", "values": ["1СЦЛ-01А (38 м³/ч)"] },
+          { "id": "drive", "label": "Привод", "values": ["Карданный", "Гидравлический"] },
+          {
+            "id": "insulated",
+            "label": "Термоизоляция",
+            "values": ["Отсутствует", "Пенополиуретан 100 мм"]
+          }
+        ]
+      }
+    },
+    "fuel": {
+      "briefCharacteristics": {
+        "title": "Краткие характеристики",
+        "items": [
+          { "id": "crossSection", "label": "Сечение цистерны", "values": ["Чемодан"] },
+          {
+            "id": "material",
+            "label": "Материал цистерны",
+            "values": ["Сталь 09Г2С толщиной 4 мм"]
+          },
+          { "id": "pump", "label": "Насос", "values": ["1СВН-80А (38 м³/ч)"] },
+          { "id": "drive", "label": "Привод", "values": ["Гидравлический", "Карданный"] }
+        ]
+      }
+    },
+    "oil-gathering": {
+      "briefCharacteristics": {
+        "title": "Краткие характеристики",
+        "items": [
+          {
+            "id": "openingRear",
+            "label": "Открывающееся заднее днище",
+            "values": ["Отсутствует", "Имеется"]
+          },
+          {
+            "id": "hydraulicLift",
+            "label": "Гидравлический подъём цистерны",
+            "values": ["Отсутствует", "Имеется"]
+          },
+          { "id": "neckCount", "label": "Количество горловин", "values": ["1", "2"] },
+          {
+            "id": "material",
+            "label": "Материал цистерны",
+            "values": ["Сталь 09Г2С толщиной 5 мм"]
+          },
+          { "id": "crossSection", "label": "Сечение цистерны", "values": ["Круг"] },
+          { "id": "pump", "label": "Насосная установка", "values": ["КО-505А (310 м³/ч)"] }
+        ]
+      }
+    },
+    "tech-water": {
+      "briefCharacteristics": {
+        "title": "Краткие характеристики",
+        "items": [
+          { "id": "crossSection", "label": "Сечение цистерны", "values": ["Чемодан"] },
+          {
+            "id": "material",
+            "label": "Материал цистерны",
+            "values": ["Сталь 09Г2С толщиной 4 мм"]
+          },
+          { "id": "pump", "label": "Насос", "values": ["1СЦЛ-01А (38 м³/ч)"] },
+          { "id": "drive", "label": "Привод", "values": ["Карданный", "Гидравлический"] },
+          {
+            "id": "insulated",
+            "label": "Термоизоляция",
+            "values": ["Отсутствует", "Пенополиуретан 100 мм"]
+          }
+        ]
+      }
+    },
+    "drinking-water": {
+      "briefCharacteristics": {
+        "title": "Краткие характеристики",
+        "items": [
+          { "id": "crossSection", "label": "Сечение цистерны", "values": ["Чемодан"] },
+          {
+            "id": "material",
+            "label": "Материал цистерны",
+            "values": ["Нержавеющая сталь AISI 304 толщиной 3 мм"]
+          },
+          { "id": "pump", "label": "Насос", "values": ["1СВН-80АС (38 м³/ч)"] },
+          { "id": "drive", "label": "Привод", "values": ["Гидравлический"] },
+          { "id": "insulated", "label": "Термоизоляция", "values": ["Пенополиуретан 100 мм"] }
+        ]
+      },
+      "optionalEquipment": {
+        "title": "Опции",
+        "items": [
+          "Алюминиевые крылья с кронштейнами и брызговиками",
+          "Подогрев насосного отсека от автономного отопителя типа «Планар»"
+        ],
+        "labels": ["Алюминиевые крылья", "Подогрев от «Планара»"]
+      }
+    },
+    "municipal": {
+      "briefCharacteristics": {
+        "title": "Краткие характеристики",
+        "items": [
+          {
+            "id": "openingRear",
+            "label": "Открывающееся заднее днище",
+            "values": ["Отсутствует", "Имеется"]
+          },
+          { "id": "neckCount", "label": "Количество горловин", "values": ["1"] },
+          {
+            "id": "material",
+            "label": "Материал цистерны",
+            "values": ["Сталь 09Г2С толщиной 5 мм"]
+          },
+          { "id": "crossSection", "label": "Сечение цистерны", "values": ["Круг"] },
+          { "id": "pump", "label": "Насосная установка", "values": ["КО-505А (310 м³/ч)"] }
+        ]
+      }
+    }
+  },
   "semitrailerCharacteristics": {
     "vacuum": {
       "briefCharacteristics": {
         "title": "Краткие характеристики",
         "items": [
+          { "id": "crossSection", "label": "Сечение", "values": ["Круг"] },
+          { "id": "suspension", "label": "Подвеска", "values": ["Пневмо", "Рессорная"] },
+          { "id": "brakes", "label": "Тормоза", "values": ["Дисковые", "Барабанные"] },
+          { "id": "axleCount", "label": "Количество осей", "byVolume": true },
+          { "id": "axles", "label": "Оси", "values": ["BPW", "PLT"] },
+          { "id": "tyres", "label": "Шины", "values": ["385/65R22,5", "425/85R21"] },
+          { "id": "construction", "label": "Особенность конструкции", "values": ["Рамная"] },
+          { "id": "ssuHeight", "label": "Высота ССУ", "fromSource": true },
+          { "id": "material", "label": "Материал", "values": ["Сталь 09Г2С"] },
+          { "id": "thickness", "label": "Толщина", "values": ["5 мм"] },
           {
-            "id": "crossSection",
-            "label": "Сечение",
-            "values": ["Круг"]
+            "id": "openingRear",
+            "label": "Открывающееся заднее дно",
+            "values": ["Отсутствует", "Имеется"]
           },
-          {
-            "id": "suspension",
-            "label": "Подвеска",
-            "values": ["Пневмо", "Рессорная"]
-          },
-          {
-            "id": "brakes",
-            "label": "Тормоза",
-            "values": ["Дисковые", "Барабанные"]
-          },
-          {
-            "id": "axleCount",
-            "label": "Количество осей",
-            "byVolume": true
-          },
-          {
-            "id": "axles",
-            "label": "Оси",
-            "values": ["BPW", "PLT"]
-          },
-          {
-            "id": "tyres",
-            "label": "Шины",
-            "values": ["385/65R22,5", "425/85R21"]
-          },
-          {
-            "id": "construction",
-            "label": "Особенность конструкции",
-            "values": ["Рамная"]
-          },
-          {
-            "id": "ssuHeight",
-            "label": "Высота ССУ",
-            "fromSource": true
-          },
-          {
-            "id": "material",
-            "label": "Материал",
-            "values": ["Сталь 09Г2С"]
-          },
-          {
-            "id": "thickness",
-            "label": "Толщина",
-            "values": ["5 мм"]
-          },
-          {
-            "id": "pump",
-            "label": "Насос",
-            "values": ["ВР-8/3", "PNR-124", "PVT-200"]
-          },
+          { "id": "pump", "label": "Насос", "values": ["ВР-8/3", "PNR-124", "PVT-200"] },
           {
             "id": "dangerousGoodsEquipment",
             "label": "Оборудование для перевозки ЛВЖ (ДОПОГ)",
@@ -66,50 +179,19 @@
           }
         ]
       },
-      "optionalEquipment": {
-        "title": "Опции",
-        "items": []
-      },
-      "axleCountsByVolume": {
-        "20": [2],
-        "24": [2],
-        "30": [3]
-      }
+      "optionalEquipment": { "title": "Опции", "items": [] },
+      "axleCountsByVolume": { "20": [2], "24": [2], "30": [3] }
     },
     "fuel": {
       "briefCharacteristics": {
         "title": "Краткие характеристики",
         "items": [
-          {
-            "id": "crossSection",
-            "label": "Сечение",
-            "values": ["Круг", "Чемодан"]
-          },
-          {
-            "id": "suspension",
-            "label": "Подвеска",
-            "values": ["Пневмо", "Рессорная"]
-          },
-          {
-            "id": "brakes",
-            "label": "Тормоза",
-            "values": ["Дисковые", "Барабанные"]
-          },
-          {
-            "id": "axleCount",
-            "label": "Количество осей",
-            "byVolume": true
-          },
-          {
-            "id": "axles",
-            "label": "Оси",
-            "values": ["BPW", "PLT"]
-          },
-          {
-            "id": "tyres",
-            "label": "Шины",
-            "values": ["385/65R22,5", "425/85R21"]
-          },
+          { "id": "crossSection", "label": "Сечение", "values": ["Круг", "Чемодан"] },
+          { "id": "suspension", "label": "Подвеска", "values": ["Пневмо", "Рессорная"] },
+          { "id": "brakes", "label": "Тормоза", "values": ["Дисковые", "Барабанные"] },
+          { "id": "axleCount", "label": "Количество осей", "byVolume": true },
+          { "id": "axles", "label": "Оси", "values": ["BPW", "PLT"] },
+          { "id": "tyres", "label": "Шины", "values": ["385/65R22,5", "425/85R21"] },
           {
             "id": "construction",
             "label": "Особенность конструкции",
@@ -120,16 +202,8 @@
             "label": "Высота ССУ",
             "values": ["1250 мм", "1350 мм", "1400 мм", "1450 мм", "1500 мм"]
           },
-          {
-            "id": "material",
-            "label": "Материал",
-            "values": ["Сталь 09Г2С"]
-          },
-          {
-            "id": "thickness",
-            "label": "Толщина",
-            "values": ["4 мм", "5 мм"]
-          },
+          { "id": "material", "label": "Материал", "values": ["Сталь 09Г2С"] },
+          { "id": "thickness", "label": "Толщина", "values": ["4 мм", "5 мм"] },
           {
             "id": "dangerousGoodsEquipment",
             "label": "Оборудование для перевозки ЛВЖ (ДОПОГ)",
@@ -172,61 +246,17 @@
       "briefCharacteristics": {
         "title": "Краткие характеристики",
         "items": [
-          {
-            "id": "shape",
-            "label": "Тип сечения цистерны",
-            "values": ["Чемодан", "Круглое"]
-          },
-          {
-            "id": "suspension",
-            "label": "Подвеска",
-            "fromSource": true
-          },
-          {
-            "id": "brakes",
-            "label": "Тормозная система",
-            "values": ["Дисковые", "Барабанные"]
-          },
-          {
-            "id": "axleCount",
-            "label": "Количество осей",
-            "fromSource": true
-          },
-          {
-            "id": "axle",
-            "label": "Оси",
-            "fromSource": true
-          },
-          {
-            "id": "tyres",
-            "label": "Шины",
-            "fromSource": true
-          },
-          {
-            "id": "construction",
-            "label": "Особенность конструкции",
-            "fromSource": true
-          },
-          {
-            "id": "ssuHeight",
-            "label": "Высота ССУ",
-            "fromSource": true
-          },
-          {
-            "id": "material",
-            "label": "Материал цистерны",
-            "values": ["Сталь 09Г2С"]
-          },
-          {
-            "id": "thickness",
-            "label": "Толщина обечайки и днищ",
-            "values": ["4 мм", "5 мм"]
-          },
-          {
-            "id": "insulated",
-            "label": "Термоизоляция",
-            "values": ["Нет", "100 мм (ППУ)"]
-          },
+          { "id": "shape", "label": "Тип сечения цистерны", "values": ["Чемодан", "Круглое"] },
+          { "id": "suspension", "label": "Подвеска", "fromSource": true },
+          { "id": "brakes", "label": "Тормозная система", "values": ["Дисковые", "Барабанные"] },
+          { "id": "axleCount", "label": "Количество осей", "fromSource": true },
+          { "id": "axle", "label": "Оси", "fromSource": true },
+          { "id": "tyres", "label": "Шины", "fromSource": true },
+          { "id": "construction", "label": "Особенность конструкции", "fromSource": true },
+          { "id": "ssuHeight", "label": "Высота ССУ", "fromSource": true },
+          { "id": "material", "label": "Материал цистерны", "values": ["Сталь 09Г2С"] },
+          { "id": "thickness", "label": "Толщина обечайки и днищ", "values": ["4 мм", "5 мм"] },
+          { "id": "insulated", "label": "Термоизоляция", "values": ["Нет", "100 мм (ППУ)"] },
           {
             "id": "dangerousGoodsEquipment",
             "label": "Оборудование для перевозки ЛВЖ (ДОПОГ)",
@@ -257,61 +287,17 @@
       "briefCharacteristics": {
         "title": "Краткие характеристики",
         "items": [
-          {
-            "id": "shape",
-            "label": "Тип сечения цистерны",
-            "values": ["Чемодан", "Круглое"]
-          },
-          {
-            "id": "suspension",
-            "label": "Подвеска",
-            "fromSource": true
-          },
-          {
-            "id": "brakes",
-            "label": "Тормозная система",
-            "values": ["Дисковые", "Барабанные"]
-          },
-          {
-            "id": "axleCount",
-            "label": "Количество осей",
-            "fromSource": true
-          },
-          {
-            "id": "axle",
-            "label": "Оси",
-            "fromSource": true
-          },
-          {
-            "id": "tyres",
-            "label": "Шины",
-            "fromSource": true
-          },
-          {
-            "id": "construction",
-            "label": "Особенность конструкции",
-            "fromSource": true
-          },
-          {
-            "id": "ssuHeight",
-            "label": "Высота ССУ",
-            "fromSource": true
-          },
-          {
-            "id": "material",
-            "label": "Материал цистерны",
-            "values": ["Сталь 09Г2С"]
-          },
-          {
-            "id": "thickness",
-            "label": "Толщина обечайки и днищ",
-            "values": ["4 мм", "5 мм"]
-          },
-          {
-            "id": "insulated",
-            "label": "Термоизоляция",
-            "values": ["Нет", "100 мм (ППУ)"]
-          }
+          { "id": "shape", "label": "Тип сечения цистерны", "values": ["Чемодан", "Круглое"] },
+          { "id": "suspension", "label": "Подвеска", "fromSource": true },
+          { "id": "brakes", "label": "Тормозная система", "values": ["Дисковые", "Барабанные"] },
+          { "id": "axleCount", "label": "Количество осей", "fromSource": true },
+          { "id": "axle", "label": "Оси", "fromSource": true },
+          { "id": "tyres", "label": "Шины", "fromSource": true },
+          { "id": "construction", "label": "Особенность конструкции", "fromSource": true },
+          { "id": "ssuHeight", "label": "Высота ССУ", "fromSource": true },
+          { "id": "material", "label": "Материал цистерны", "values": ["Сталь 09Г2С"] },
+          { "id": "thickness", "label": "Толщина обечайки и днищ", "values": ["4 мм", "5 мм"] },
+          { "id": "insulated", "label": "Термоизоляция", "values": ["Нет", "100 мм (ППУ)"] }
         ]
       },
       "optionalEquipment": {

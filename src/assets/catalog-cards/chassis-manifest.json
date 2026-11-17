@@ -2,8 +2,8 @@
   "source": "src/assets/models",
   "catalog": "public/data/catalog.json",
   "cardsSource": "src/data/catalog-cards/chassis.json",
-  "totalCards": 60,
-  "totalPhotos": 145,
+  "totalCards": 61,
+  "totalPhotos": 147,
   "cards": [
     {
       "id": "chassis-fuel-10-1",
@@ -475,8 +475,8 @@
       "volume": 10,
       "photoCount": 2,
       "photos": [
-        { "file": "DSC_0066.webp", "sourceItemIds": ["model-394"] },
-        { "file": "DSC_0072.webp", "sourceItemIds": ["model-555"] }
+        { "file": "chassis-retouched-d5e7c9cb394f.webp", "sourceItemIds": ["model-394"] },
+        { "file": "chassis-retouched-bdce2656ba5f.webp", "sourceItemIds": ["model-555"] }
       ]
     },
     {
@@ -486,8 +486,8 @@
       "volume": 11,
       "photoCount": 2,
       "photos": [
-        { "file": "АЦН-15-65115 лето -2-.webp", "sourceItemIds": ["model-396"] },
-        { "file": "DSC_0061.webp", "sourceItemIds": ["model-554"] }
+        { "file": "chassis-retouched-81b18815e34e.webp", "sourceItemIds": ["model-396"] },
+        { "file": "chassis-retouched-86ecaaa163e0.webp", "sourceItemIds": ["model-554"] }
       ]
     },
     {
@@ -497,8 +497,8 @@
       "volume": 12,
       "photoCount": 2,
       "photos": [
-        { "file": "DSC_0036.webp", "sourceItemIds": ["model-397"] },
-        { "file": "DSC_0066_0.webp", "sourceItemIds": ["model-556"] }
+        { "file": "chassis-retouched-9c75fbd9bdfb.webp", "sourceItemIds": ["model-397"] },
+        { "file": "chassis-retouched-d5e7c9cb394f.webp", "sourceItemIds": ["model-556"] }
       ]
     },
     {
@@ -508,8 +508,8 @@
       "volume": 14,
       "photoCount": 2,
       "photos": [
-        { "file": "АЦН-15-65115 зима -9-.webp", "sourceItemIds": ["model-398"] },
-        { "file": "АЦН-15-65115 зима -4-.webp", "sourceItemIds": ["model-557"] }
+        { "file": "chassis-retouched-2ff413d0b335.webp", "sourceItemIds": ["model-398"] },
+        { "file": "chassis-retouched-85b643d6253e.webp", "sourceItemIds": ["model-557"] }
       ]
     },
     {
@@ -519,8 +519,8 @@
       "volume": 16,
       "photoCount": 2,
       "photos": [
-        { "file": "IMG_0414.webp", "sourceItemIds": ["model-399"] },
-        { "file": "IMG_0387.webp", "sourceItemIds": ["model-558"] }
+        { "file": "chassis-retouched-563b01bad62d.webp", "sourceItemIds": ["model-399"] },
+        { "file": "chassis-retouched-c281e5325549.webp", "sourceItemIds": ["model-558"] }
       ]
     },
     {
@@ -530,8 +530,8 @@
       "volume": 10,
       "photoCount": 2,
       "photos": [
-        { "file": "АЦН-10 -3-.webp", "sourceItemIds": ["model-37"] },
-        { "file": "IMG_0687.webp", "sourceItemIds": ["model-559"] }
+        { "file": "chassis-retouched-70d4bfa24c40.webp", "sourceItemIds": ["model-37"] },
+        { "file": "chassis-retouched-8513981b26b6.webp", "sourceItemIds": ["model-559"] }
       ]
     },
     {
@@ -541,8 +541,8 @@
       "volume": 11,
       "photoCount": 2,
       "photos": [
-        { "file": "АЦН-10 -1-.webp", "sourceItemIds": ["model-275"] },
-        { "file": "АЦН-12С-53228 техвода зима -8-.webp", "sourceItemIds": ["model-560"] }
+        { "file": "chassis-retouched-2f6b0941de6a.webp", "sourceItemIds": ["model-275"] },
+        { "file": "chassis-retouched-b86cd0901e43.webp", "sourceItemIds": ["model-560"] }
       ]
     },
     {
@@ -552,8 +552,8 @@
       "volume": 12,
       "photoCount": 2,
       "photos": [
-        { "file": "АЦН-10С-65115 техвода лето -5-.webp", "sourceItemIds": ["model-276"] },
-        { "file": "АЦН-12С-65111 техвода лето -1-.webp", "sourceItemIds": ["model-561"] }
+        { "file": "chassis-retouched-ffff35eb2c42.webp", "sourceItemIds": ["model-276"] },
+        { "file": "chassis-retouched-a26ad665a947.webp", "sourceItemIds": ["model-561"] }
       ]
     },
     {
@@ -563,8 +563,8 @@
       "volume": 14,
       "photoCount": 2,
       "photos": [
-        { "file": "АЦН-14С 65115 техвода март -7-.webp", "sourceItemIds": ["model-277"] },
-        { "file": "АЦН-14С 65115 техвода март -4-.webp", "sourceItemIds": ["model-562"] }
+        { "file": "chassis-retouched-d0017d7cc7b1.webp", "sourceItemIds": ["model-277"] },
+        { "file": "chassis-retouched-0c96787fae09.webp", "sourceItemIds": ["model-562"] }
       ]
     },
     {
@@ -574,8 +574,21 @@
       "volume": 16,
       "photoCount": 2,
       "photos": [
-        { "file": "АЦН-16.webp", "sourceItemIds": ["model-278"] },
-        { "file": "IMG_0429.webp", "sourceItemIds": ["model-563"] }
+        { "file": "chassis-retouched-ec006ec6e65d.webp", "sourceItemIds": ["model-278"] },
+        { "file": "chassis-retouched-3b783740cbf2.webp", "sourceItemIds": ["model-563"] }
+      ]
+    },
+    {
+      "id": "chassis-drinking-water-10",
+      "purpose": "drinking-water",
+      "designation": "10",
+      "volume": 10,
+      "photoCount": 4,
+      "photos": [
+        { "file": "chassis-retouched-13a1cee32007.webp", "sourceItemIds": ["model-542"] },
+        { "file": "chassis-retouched-2b387d068184.webp", "sourceItemIds": ["model-542"] },
+        { "file": "chassis-retouched-5065ad2faf57.webp", "sourceItemIds": ["model-542"] },
+        { "file": "chassis-retouched-9ca8a3952b6a.webp", "sourceItemIds": ["model-542"] }
       ]
     },
     {
@@ -583,18 +596,20 @@
       "purpose": "oil-gathering",
       "designation": "10",
       "volume": 10,
-      "photoCount": 10,
+      "photoCount": 9,
       "photos": [
-        { "file": "IMG_5060.webp", "sourceItemIds": ["model-447"] },
-        { "file": "IMG_5052.webp", "sourceItemIds": ["model-447"] },
-        { "file": "IMG_5054.webp", "sourceItemIds": ["model-447"] },
-        { "file": "IMG_0619.webp", "sourceItemIds": ["model-448"] },
-        { "file": "IMG_3470_0.webp", "sourceItemIds": ["model-449"] },
-        { "file": "IMG_5524.webp", "sourceItemIds": ["model-459"] },
-        { "file": "IMG_5503.webp", "sourceItemIds": ["model-460"] },
-        { "file": "IMG_3470.webp", "sourceItemIds": ["model-461"] },
-        { "file": "IMG_9800.webp", "sourceItemIds": ["model-473"] },
-        { "file": "IMG_0024.webp", "sourceItemIds": ["model-474"] }
+        { "file": "service-retouched-473c433b8bcb.webp", "sourceItemIds": ["model-447"] },
+        { "file": "service-retouched-7e53aacc7614.webp", "sourceItemIds": ["model-447"] },
+        { "file": "service-retouched-6aacbd80eb28.webp", "sourceItemIds": ["model-447"] },
+        { "file": "service-retouched-c61cd51fc99f.webp", "sourceItemIds": ["model-448"] },
+        {
+          "file": "service-retouched-96600f8e3a3c.webp",
+          "sourceItemIds": ["model-449", "model-461"]
+        },
+        { "file": "service-retouched-dc125f194b0a.webp", "sourceItemIds": ["model-459"] },
+        { "file": "service-retouched-c988c05128b7.webp", "sourceItemIds": ["model-460"] },
+        { "file": "service-retouched-0ffc8cfac0dd.webp", "sourceItemIds": ["model-473"] },
+        { "file": "service-retouched-997526e6467e.webp", "sourceItemIds": ["model-474"] }
       ]
     },
     {
@@ -604,11 +619,11 @@
       "volume": 11,
       "photoCount": 5,
       "photos": [
-        { "file": "20201001_125658.webp", "sourceItemIds": ["model-462"] },
-        { "file": "20201001_125554.webp", "sourceItemIds": ["model-463"] },
-        { "file": "27_.webp", "sourceItemIds": ["model-475"] },
-        { "file": "IMG_4087.webp", "sourceItemIds": ["model-476"] },
-        { "file": "IMG_4083.webp", "sourceItemIds": ["model-477"] }
+        { "file": "service-retouched-7b8ea8ade1af.webp", "sourceItemIds": ["model-462"] },
+        { "file": "service-retouched-366712085bb7.webp", "sourceItemIds": ["model-463"] },
+        { "file": "service-retouched-3160ab9d2104.webp", "sourceItemIds": ["model-475"] },
+        { "file": "service-retouched-a89578b7c299.webp", "sourceItemIds": ["model-476"] },
+        { "file": "service-retouched-66ec394f86a8.webp", "sourceItemIds": ["model-477"] }
       ]
     },
     {
@@ -618,14 +633,14 @@
       "volume": 12,
       "photoCount": 8,
       "photos": [
-        { "file": "IMG_4206.webp", "sourceItemIds": ["model-453"] },
-        { "file": "20210618_163328.webp", "sourceItemIds": ["model-454"] },
-        { "file": "20210618_163304.webp", "sourceItemIds": ["model-455"] },
-        { "file": "IMG_4190.webp", "sourceItemIds": ["model-465"] },
-        { "file": "IMG_4210.webp", "sourceItemIds": ["model-466"] },
-        { "file": "IMG_4207.webp", "sourceItemIds": ["model-467"] },
-        { "file": "31__1_1.webp", "sourceItemIds": ["model-478"] },
-        { "file": "20211020_161200.webp", "sourceItemIds": ["model-479"] }
+        { "file": "service-retouched-06c943d06d37.webp", "sourceItemIds": ["model-453"] },
+        { "file": "service-retouched-068ada16726d.webp", "sourceItemIds": ["model-454"] },
+        { "file": "service-retouched-795ef6e64915.webp", "sourceItemIds": ["model-455"] },
+        { "file": "service-retouched-b5dee4a5a587.webp", "sourceItemIds": ["model-465"] },
+        { "file": "service-retouched-26773290beda.webp", "sourceItemIds": ["model-466"] },
+        { "file": "service-retouched-2837b42ab96b.webp", "sourceItemIds": ["model-467"] },
+        { "file": "service-retouched-22a9dc33c92d.webp", "sourceItemIds": ["model-478"] },
+        { "file": "service-retouched-0c509d5f5c7d.webp", "sourceItemIds": ["model-479"] }
       ]
     },
     {
@@ -635,13 +650,13 @@
       "volume": 15,
       "photoCount": 7,
       "photos": [
-        { "file": "IMG_9319.webp", "sourceItemIds": ["model-456"] },
-        { "file": "IMG_9325.webp", "sourceItemIds": ["model-457"] },
-        { "file": "IMG_8900.webp", "sourceItemIds": ["model-458"] },
-        { "file": "IMG_9320.webp", "sourceItemIds": ["model-469"] },
-        { "file": "IMG_9324.webp", "sourceItemIds": ["model-471"] },
-        { "file": "акнс-16 2.webp", "sourceItemIds": ["model-481"] },
-        { "file": "IMG_6973.webp", "sourceItemIds": ["model-483"] }
+        { "file": "service-retouched-55f0d3cdc729.webp", "sourceItemIds": ["model-456"] },
+        { "file": "service-retouched-726b99c7ac91.webp", "sourceItemIds": ["model-457"] },
+        { "file": "service-retouched-1eb598820032.webp", "sourceItemIds": ["model-458"] },
+        { "file": "service-retouched-170dc74c2e49.webp", "sourceItemIds": ["model-469"] },
+        { "file": "service-retouched-a10b04f650d7.webp", "sourceItemIds": ["model-471"] },
+        { "file": "service-retouched-8a01b3a30fd4.webp", "sourceItemIds": ["model-481"] },
+        { "file": "service-retouched-9674133d85af.webp", "sourceItemIds": ["model-483"] }
       ]
     },
     {
@@ -651,9 +666,9 @@
       "volume": 10,
       "photoCount": 3,
       "photos": [
-        { "file": "IMG_0170_0.webp", "sourceItemIds": ["model-525"] },
-        { "file": "IMG_9593.webp", "sourceItemIds": ["model-540"] },
-        { "file": "IMG_9571.webp", "sourceItemIds": ["model-544"] }
+        { "file": "service-retouched-4cc59bb87a65.webp", "sourceItemIds": ["model-525"] },
+        { "file": "service-retouched-4f06733cc6dd.webp", "sourceItemIds": ["model-540"] },
+        { "file": "service-retouched-138e51171563.webp", "sourceItemIds": ["model-544"] }
       ]
     },
     {
@@ -663,10 +678,10 @@
       "volume": 11,
       "photoCount": 3,
       "photos": [
-        { "file": "IMG_0055.webp", "sourceItemIds": ["model-422"] },
-        { "file": "IMG_0303.webp", "sourceItemIds": ["model-545"] },
+        { "file": "service-retouched-d0784a89e297.webp", "sourceItemIds": ["model-422"] },
+        { "file": "service-retouched-aa1fc0e30013.webp", "sourceItemIds": ["model-545"] },
         {
-          "file": "МВ 10 43118 бел ая цистерна май -11-.webp",
+          "file": "service-retouched-cc74d63fa51d.webp",
           "sourceItemIds": ["model-546", "model-547"]
         }
       ]
@@ -676,12 +691,14 @@
       "purpose": "municipal",
       "designation": "12",
       "volume": 12,
-      "photoCount": 4,
+      "photoCount": 3,
       "photos": [
-        { "file": "IMG_4179.webp", "sourceItemIds": ["model-423"] },
-        { "file": "IMG_4180.webp", "sourceItemIds": ["model-548"] },
-        { "file": "IMG_4182.webp", "sourceItemIds": ["model-549"] },
-        { "file": "IMG_4179_0.webp", "sourceItemIds": ["model-550"] }
+        {
+          "file": "service-retouched-155dbc08a2bd.webp",
+          "sourceItemIds": ["model-423", "model-550"]
+        },
+        { "file": "service-retouched-6321d5d9b808.webp", "sourceItemIds": ["model-548"] },
+        { "file": "service-retouched-7309b5715747.webp", "sourceItemIds": ["model-549"] }
       ]
     },
     {
@@ -691,8 +708,14 @@
       "volume": 15,
       "photoCount": 2,
       "photos": [
-        { "file": "IMG_9469.webp", "sourceItemIds": ["model-424", "model-552"] },
-        { "file": "IMG_6732.webp", "sourceItemIds": ["model-551", "model-553"] }
+        {
+          "file": "service-retouched-1921224368e4.webp",
+          "sourceItemIds": ["model-424", "model-552"]
+        },
+        {
+          "file": "service-retouched-69097d4dc5fe.webp",
+          "sourceItemIds": ["model-551", "model-553"]
+        }
       ]
     }
   ]

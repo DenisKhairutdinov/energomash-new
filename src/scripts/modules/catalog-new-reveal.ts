@@ -40,6 +40,8 @@ export const initNewCatalogReveal = (): void => {
   )
 
   for (const card of cards) {
+    // Уже показанные карточки не должны исчезать при запуске отложенного JS.
+    if (!card.hidden && card.getBoundingClientRect().top < window.innerHeight) continue
     card.classList.add('is-pending')
     observer.observe(card)
   }

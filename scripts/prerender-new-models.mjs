@@ -1,0 +1,111 @@
+// Одна готовая модель вместо HTML всех моделей и настройки скрытых конфигураторов.
+// В dev и для сохранённых ссылок продолжает работать product-new.html?id=.
+import { mkdirSync, readdirSync, readFileSync, writeFileSync } from 'node:fs'
+import { join } from 'node:path'
+import { semitrailerModel } from '../src/scripts/modules/semitrailer-model.ts'
+import { refuelerModel } from '../src/scripts/modules/refueler-model.ts'
+import { oilGatheringModel } from '../src/scripts/modules/oil-gathering-model.ts'
+
+const dist = process.argv[2] ?? 'dist'
+const template = readFileSync(join(dist, 'product-new.html'), 'utf8')
+const articlePattern = /<article\b[^>]*\bdata-new-product="([^"]+)"[^>]*>[\s\S]*?<\/article>/g
+const articles = [...template.matchAll(articlePattern)]
+const collections = ['semitrailers', 'chassis'].map(
+  (name) =>
+    Object.values(JSON.parse(readFileSync(`src/data/catalog-cards/${name}.json`, 'utf8')))[0],
+)
+const cards = new Map(
+  collections.flatMap((collection) =>
+    collection.categories.flatMap((category) =>
+      category.cards.map((card) => [card.id, { card, category }]),
+    ),
+  ),
+)
+
+if (articles.length !== cards.size)
+  throw new Error('prerender-new-models: не все модели найдены в HTML')
+
+const escape = (value) =>
+  String(value)
+    .replaceAll('&', '&amp;')
+    .replaceAll('<', '&lt;')
+    .replaceAll('>', '&gt;')
+    .replaceAll('"', '&quot;')
+const initialName = (card, category) => {
+  const selected = Object.fromEntries(
+    card.briefCharacteristics.items.map((item) => [
+      item.id,
+      String(item.id === 'ssuHeight' ? `${card.availableSsuMm[0]} мм` : item.values[0]),
+    ]),
+  )
+  const config = {
+    prefix: category.modelPrefix,
+    volume: String(card.volume),
+    sections: String(card.sections ?? ''),
+    openingRear: selected.openingRear ?? '',
+    hydraulicLift: selected.hydraulicLift ?? '',
+    uvtLocation: selected.uvtLocation ?? '',
+    suspension: selected.suspension ?? '',
+    axleCount: selected.axleCount ?? '',
+    axle: selected.axles ?? selected.axle ?? '',
+    ssuHeight: selected.ssuHeight ?? '',
+    shape: selected.crossSection ?? selected.shape ?? '',
+    insulated: selected.insulated ?? '',
+  }
+  return (
+    oilGatheringModel(config) ??
+    (['АЦН', 'АЦВ'].includes(config.prefix)
+      ? `${config.prefix}-${config.volume}${config.insulated === 'Пенополиуретан 100 мм' ? 'Т' : ''}`
+      : undefined) ??
+    refuelerModel(config) ??
+    semitrailerModel(config) ??
+    `${category.modelPrefix}-${card.designation}`
+  )
+}
+
+mkdirSync(join(dist, 'models'), { recursive: true })
+let totalBytes = 0
+for (const [article, id] of articles) {
+  const entry = cards.get(id)
+  if (!entry) throw new Error(`prerender-new-models: нет данных для ${id}`)
+  const name = escape(initialName(entry.card, entry.category))
+  let selected = article
+    .replace(/^(<article\b[^>]*?)\s+hidden(?=[\s>])/, '$1')
+    .replace('data-new-product=', `data-new-product-id="${id}" data-new-product=`)
+    .replace(/(<h1\b[^>]*>)[\s\S]*?(<\/h1>)/, (_, start, end) => `${start}${name}${end}`)
+    .replace(
+      /(<img\b[^>]*\bdata-gallery-photo\b[^>]*?)loading="lazy"/,
+      '$1loading="eager" fetchpriority="high"',
+    )
+  if (['АКН', 'ППЦВ'].includes(entry.category.modelPrefix)) {
+    selected = selected.replace(
+      /(<p class="product-specifications__model">)[\s\S]*?(<\/p>)/g,
+      (_, start, end) => `${start}${name}${end}`,
+    )
+  }
+  const html = template
+    .replace(articlePattern, (_, articleId) => (articleId === id ? selected : ''))
+    .replace(/<title>[\s\S]*?<\/title>/, () => `<title>${name} — Энергомаш</title>`)
+    .replace(/(<p\b[^>]*\bdata-new-product-missing)([^>]*>)/, '$1 hidden$2')
+  writeFileSync(join(dist, 'models', `${id}.html`), html)
+  totalBytes += Buffer.byteLength(html)
+}
+
+// Адреса меняем только в сборке: локальный Vite использует прежнюю оболочку.
+const rewriteLinks = (directory) => {
+  for (const entry of readdirSync(directory, { withFileTypes: true })) {
+    const path = join(directory, entry.name)
+    if (entry.isDirectory()) rewriteLinks(path)
+    else if (entry.name.endsWith('.html')) {
+      const html = readFileSync(path, 'utf8')
+      const updated = html.replace(/\/product-new\.html\?id=([a-z0-9-]+)/g, (url, id) =>
+        cards.has(id) ? `/models/${id}.html` : url,
+      )
+      if (updated !== html) writeFileSync(path, updated)
+    }
+  }
+}
+rewriteLinks(dist)
+console.log(
+  `prerender-new-models: ${articles.length} страниц, в среднем ${Math.round(totalBytes / articles.length / 1024)} КБ вместо ${Math.round(Buffer.byteLength(template) / 1024)} КБ`,
+)

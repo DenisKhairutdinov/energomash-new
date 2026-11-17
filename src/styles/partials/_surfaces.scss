@@ -63,7 +63,9 @@
     border-radius: 0 0 var(--section-radius) var(--section-radius);
   }
 
-  main > .classic-scope {
+  main > .classic-scope,
+  main > .pdp,
+  main > .pdp > .pdp__hero {
     border-start-start-radius: 0;
     border-start-end-radius: 0;
   }

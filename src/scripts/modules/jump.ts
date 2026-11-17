@@ -1,6 +1,6 @@
 /**
  * Навигация по разделам страницы в тёмной шапке: ссылки собираются из заголовков секций `.ip__sec h2[id]`.
- * Плавный переход к якорю делает общий обработчик в smooth.ts.
+ * Переход к якорю выполняет браузер.
  */
 export const initJump = (): void => {
   const nav = document.querySelector<HTMLElement>('[data-jump]')

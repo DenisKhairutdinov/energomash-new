@@ -1,5 +1,7 @@
 // Редизайн 2026-10-17: плоский минимализм. Заголовки Oswald, текст и данные Manrope.
 @use 'partials/layers';
+@use '@fontsource-variable/oswald/wght.css' as oswald;
+@use '@fontsource-variable/manrope/wght.css' as manrope;
 @use 'partials/fonts';
 @use 'partials/tokens';
 @use 'partials/base';

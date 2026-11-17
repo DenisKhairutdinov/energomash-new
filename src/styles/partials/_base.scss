@@ -1,4 +1,4 @@
-// Шрифты (Oswald для заголовков, Manrope для текста) и стили Lenis подключаются в scripts/main.ts
+// Шрифты (Oswald для заголовков, Manrope для текста) подключаются в styles/main.scss
 @layer reset {
   *,
   *::before,
@@ -51,6 +51,10 @@
     overflow-x: clip;
     scroll-padding-block-start: var(--header-h);
     text-size-adjust: 100%;
+  }
+
+  html:is([data-page='catalog'], [data-page='catalog-new'], [data-page='product']) {
+    scrollbar-gutter: stable;
   }
 
   html[data-page='home'] {

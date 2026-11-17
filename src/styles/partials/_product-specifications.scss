@@ -107,6 +107,10 @@
     margin: 0;
   }
 
+  .product-specifications__grid.product-specifications__grid--pump-variants {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
   .product-specifications__item {
     display: grid;
     gap: 0.375rem;
@@ -118,6 +122,10 @@
     border: 1px solid transparent;
     border-radius: var(--radius-control);
     transition: border-color 0.2s;
+  }
+
+  .product-specifications__item:only-child {
+    grid-column: 1 / -1;
   }
 
   .product-specifications__item:hover {

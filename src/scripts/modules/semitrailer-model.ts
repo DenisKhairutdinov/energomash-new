@@ -8,9 +8,15 @@ export interface SemitrailerConfiguration {
   ssuHeight: string
   shape: string
   insulated: string
+  openingRear?: string
 }
 
 export const semitrailerModel = (config: SemitrailerConfiguration): string | undefined => {
+  if (config.prefix === 'ППЦВ') {
+    if (!/^\d+(?:[.,]\d+)?$/.test(config.volume)) return
+    if (!['Отсутствует', 'Имеется'].includes(config.openingRear ?? '')) return
+    return `${config.prefix}-${config.volume}${config.openingRear === 'Имеется' ? '-ОД' : ''}`
+  }
   if (!['ППЦ', 'ППЦН', 'ППЦТВ'].includes(config.prefix)) return
   const suspension = config.suspension.startsWith('Пнев')
     ? 'П'

@@ -9,7 +9,7 @@
     "product:documents": "node scripts/build-semitrailer-cards.mjs && node scripts/build-chassis-cards.mjs && node scripts/build-product-documents.mjs",
     "sitemap": "node scripts/sitemap.mjs",
     "requisites:pdf": "node scripts/requisites-pdf.mjs",
-    "prerender": "node scripts/prerender-models.mjs dist && node scripts/seo-postbuild.mjs dist",
+    "prerender": "node scripts/prerender-models.mjs dist && node scripts/prerender-new-models.mjs dist && node scripts/seo-postbuild.mjs dist",
     "preview": "vite preview",
     "deploy": "sh scripts/deploy-ghpages.sh",
     "typecheck": "tsc --noEmit",

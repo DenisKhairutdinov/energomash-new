@@ -22,7 +22,6 @@ import { initRequestTone } from './request-tone'
 import { initReveal } from './reveal'
 import { initSearch } from './search'
 import { initSlider } from './slider'
-import { initSmoothScroll } from './smooth'
 import { initText } from './text'
 import { initVariants } from './variants'
 import { initTheme } from './theme'
@@ -31,7 +30,6 @@ import { initWow } from './wow'
 /** Общий запуск всех модулей страницы. Возвращает промис, который разрешается, когда интро открыло страницу (без интро сразу). */
 export const startApp = (): Promise<void> => {
   initPerformance()
-  initSmoothScroll()
   initGridOverlay()
   initHeader()
   initTheme()

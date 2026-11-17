@@ -34,7 +34,7 @@ test('Обозначение комплектации по правилам на
     assert.equal(semitrailerModel({ ...base, ...changes }), expected)
 })
 
-test('Вакуумные, автоцистерны и неполные комплектации не получают выдуманный артикул', () => {
+test('Автоцистерны и неполные комплектации не получают выдуманный артикул', () => {
   for (const changes of [
     { prefix: 'ППЦВ' },
     { prefix: 'АЦ' },
@@ -44,6 +44,28 @@ test('Вакуумные, автоцистерны и неполные комп�
     { axle: '' },
   ])
     assert.equal(semitrailerModel({ ...base, ...changes }), undefined)
+})
+
+test('Вакуумные карточки переключают обозначение заднего дна без суффиксов ходовой части', () => {
+  const { semitrailerCards } = JSON.parse(
+    readFileSync(new URL('../src/data/catalog-cards/semitrailers.json', import.meta.url), 'utf8'),
+  )
+  const cards = semitrailerCards.categories.find((category) => category.purpose === 'vacuum').cards
+  assert.ok(cards.length)
+  for (const card of cards) {
+    const rear = card.briefCharacteristics.items.find((item) => item.id === 'openingRear')
+    assert.deepEqual(rear.values, ['Отсутствует', 'Имеется'])
+    for (const openingRear of rear.values) {
+      assert.equal(
+        semitrailerModel({ ...base, prefix: 'ППЦВ', volume: String(card.volume), openingRear }),
+        `ППЦВ-${card.volume}${openingRear === 'Имеется' ? '-ОД' : ''}`,
+      )
+    }
+  }
+  assert.equal(
+    semitrailerModel({ ...base, prefix: 'ППЦВ', volume: '', openingRear: 'Имеется' }),
+    undefined,
+  )
 })
 
 test('Все текущие невакуумные карточки формируют артикул из начальной комплектации', () => {

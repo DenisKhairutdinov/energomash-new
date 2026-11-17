@@ -1,8 +1,3 @@
-// Два шрифта на весь сайт: Oswald (заголовки) и Manrope (текст и данные)
-import '@fontsource-variable/oswald/wght.css'
-import '@fontsource-variable/manrope/wght.css'
-import 'lenis/dist/lenis.css'
-
 import { startApp } from './modules/app'
 import { initAssistant, warmAssistant } from './modules/assistant'
 import { initBlogVideo } from './modules/blog-video'
