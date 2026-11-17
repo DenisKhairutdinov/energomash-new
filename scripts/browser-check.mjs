@@ -171,13 +171,24 @@ try {
   assert.equal(await form.locator('[name="phone"]').getAttribute('aria-invalid'), 'true')
   await form.locator('[name="phone"]').fill('+7 900 000-00-00')
   await form.locator('[name="consent"]').check({ force: true })
-  await page.route('**/api/requests', (route) => route.fulfill({ status: 503, body: '{}' }))
+  let failedRequestId
+  await page.route('**/api/requests', (route) => {
+    failedRequestId = route.request().headers()['x-request-id']
+    return route.fulfill({ status: 503, body: '{}' })
+  })
   await form.locator('button[type="submit"]').click()
   await form.locator('[role="alert"]').waitFor({ state: 'visible' })
   assert.equal(await form.locator('[name="phone"]').inputValue(), '+7 900 000-00-00')
   assert(!(await form.locator('[data-form-done]').isVisible()))
   await page.unroute('**/api/requests')
+  const retriedRequest = page.waitForRequest((request) => request.url().endsWith('/api/requests'))
   await form.locator('button[type="submit"]').click()
+  assert(failedRequestId)
+  assert.equal(
+    (await retriedRequest).headers()['x-request-id'],
+    failedRequestId,
+    'Повтор формы изменил ID заявки',
+  )
   await form.locator('[data-form-done]').waitFor({ state: 'visible' })
   const saved = await readdir(storage)
   assert.equal(saved.length, 1)

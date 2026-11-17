@@ -38,3 +38,8 @@ __pycache__/
 /output/
 /reports/
 /src/assets/catalog-cards.rar
+
+# Private Timeweb mail settings, dependencies and lead storage
+/server/timeweb/vendor/
+/server/timeweb/config.php
+/server/timeweb/storage/
