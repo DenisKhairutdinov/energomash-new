@@ -101,8 +101,8 @@ export function initPhotobank(): void {
   let opener: HTMLElement | null = null
   let built = 0
   let previewSelected = 0
-  let pointerType = ''
-  const touchLayout = matchMedia('(hover: none), (pointer: coarse), (max-width: 767px)')
+  // Превью под логотипом нужно только узкому макету: сенсорный ввод бывает и на Full HD.
+  const touchLayout = matchMedia('(width < 768px)')
 
   const hideInspection = (): void => {
     lens.hidden = true
@@ -295,9 +295,6 @@ export function initPhotobank(): void {
     moveLens(event.clientX, event.clientY)
   })
   stage.addEventListener('pointerleave', hideInspection)
-  grid.addEventListener('pointerdown', (event) => {
-    pointerType = event.pointerType
-  })
   grid.addEventListener('focusin', (event) => {
     const tile = (event.target as HTMLElement).closest<HTMLButtonElement>('.photobank__tile')
     if (!tile) return
@@ -310,7 +307,7 @@ export function initPhotobank(): void {
   grid.addEventListener('click', (event) => {
     const tile = (event.target as HTMLElement).closest<HTMLButtonElement>('.photobank__tile')
     if (!tile) return
-    if (event.detail !== 0 && (touchLayout.matches || pointerType === 'touch')) {
+    if (event.detail !== 0 && touchLayout.matches) {
       selectPreview(Number(tile.dataset['photo']))
     } else {
       openPhoto(Number(tile.dataset['photo']), tile)

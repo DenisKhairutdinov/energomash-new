@@ -341,7 +341,7 @@
     }
   }
 
-  @media (hover: none), (pointer: coarse), (width < 768px) {
+  @media (width < 768px) {
     .photobank__hint-desktop,
     .photobank__lens {
       display: none;
