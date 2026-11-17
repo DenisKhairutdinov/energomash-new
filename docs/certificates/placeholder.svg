@@ -1,0 +1,20 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 600 800" width="600" height="800" role="img" aria-label="Бланк документа: скан будет добавлен">
+  <rect width="600" height="800" fill="#f4f4f6"/>
+  <rect x="60" y="48" width="480" height="704" rx="10" fill="#ffffff" stroke="#c9c9cf" stroke-width="2"/>
+  <rect x="100" y="96" width="200" height="22" rx="4" fill="#b85533"/>
+  <rect x="100" y="140" width="400" height="10" rx="5" fill="#d9d9de"/>
+  <rect x="100" y="164" width="340" height="10" rx="5" fill="#d9d9de"/>
+  <rect x="100" y="232" width="400" height="10" rx="5" fill="#e6e6ea"/>
+  <rect x="100" y="256" width="400" height="10" rx="5" fill="#e6e6ea"/>
+  <rect x="100" y="280" width="400" height="10" rx="5" fill="#e6e6ea"/>
+  <rect x="100" y="304" width="360" height="10" rx="5" fill="#e6e6ea"/>
+  <rect x="100" y="352" width="400" height="10" rx="5" fill="#e6e6ea"/>
+  <rect x="100" y="376" width="380" height="10" rx="5" fill="#e6e6ea"/>
+  <rect x="100" y="400" width="400" height="10" rx="5" fill="#e6e6ea"/>
+  <rect x="100" y="424" width="320" height="10" rx="5" fill="#e6e6ea"/>
+  <circle cx="440" cy="640" r="52" fill="none" stroke="#d9d9de" stroke-width="4"/>
+  <circle cx="440" cy="640" r="36" fill="none" stroke="#e6e6ea" stroke-width="3"/>
+  <rect x="100" y="620" width="180" height="10" rx="5" fill="#d9d9de"/>
+  <rect x="100" y="646" width="140" height="10" rx="5" fill="#e6e6ea"/>
+  <text x="300" y="540" text-anchor="middle" font-family="Arial, sans-serif" font-size="26" fill="#8a8a92" letter-spacing="2">СКАН СКОРО</text>
+</svg>

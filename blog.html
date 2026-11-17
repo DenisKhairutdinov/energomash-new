@@ -14,12 +14,21 @@
 <meta property="og:description" content="Статьи завода «Энергомаш»: как выбрать полуприцеп-цистерну или автоцистерну, подвеску, шины, тормоза, термоизоляцию, нижний налив, оформить лизинг и субсидию." />    <meta property="og:image" content="https://bik55.ru/og/default.jpg" />
     <meta name="twitter:card" content="summary_large_image" />
     <meta name="theme-color" content="#fcfdfe" />
-    <link rel="icon" href="/energomash-new/src/assets/favicon.svg" type="image/svg+xml" />
+    <link rel="icon" href="/energomash-new/assets/favicon-CF6GTRpt.svg" type="image/svg+xml" />
+    <link rel="preload" href="/energomash-new/assets/oswald-cyrillic-wght-normal-C8sJyxwB.woff2" as="font" type="font/woff2" crossorigin />
+    <link rel="preload" href="/energomash-new/assets/oswald-latin-wght-normal-CzS3kehr.woff2" as="font" type="font/woff2" crossorigin />
+    <link rel="preload" href="/energomash-new/assets/manrope-cyrillic-wght-normal-Dvxsihut.woff2" as="font" type="font/woff2" crossorigin />
+    <link rel="preload" href="/energomash-new/assets/manrope-latin-wght-normal-DHIcAJRg.woff2" as="font" type="font/woff2" crossorigin />
     
     <script>
       ;(function () {
         var root = document.documentElement
         root.classList.add('js')
+        // Въезд шапки при загрузке показываем только при первом заходе за сессию: при переходах по меню она не дёргается
+        try {
+          if (sessionStorage.getItem('energomash-header-v1') === 'seen') root.setAttribute('data-header-seen', '')
+          else sessionStorage.setItem('energomash-header-v1', 'seen')
+        } catch (error) { /* storage disabled */ }
         if (root.dataset.page === 'home' && !location.hash) {
           var repeatIntro = new URLSearchParams(location.search).get('intro') === '1'
           var seenIntro = false
@@ -48,7 +57,7 @@
         "name": "Энергомаш",
         "legalName": "ООО «Предприятие по производству энергосберегающего оборудования «Энергомаш»",
         "url": "https://bik55.ru",
-        "logo": "https://bik55.ru/src/assets/images/logo.svg",
+        "logo": "https://bik55.ru/og/logo.svg",
         "email": "1@bik55.ru",
         "telephone": "+7-800-101-22-00",
         "contactPoint": [{ "@type": "ContactPoint", "telephone": "+7-800-101-22-00", "contactType": "sales", "areaServed": "RU", "availableLanguage": "Russian" }],
@@ -57,9 +66,8 @@
       }
     </script>
     <script type="module" crossorigin src="/energomash-new/assets/modulepreload-polyfill-P2Xu9kJm.js"></script>
-    <script type="module" crossorigin src="/energomash-new/assets/main-BCDo8RQd.js"></script>
-    <link rel="stylesheet" crossorigin href="/energomash-new/assets/main-QTRMr-PK.css">
-    <link rel="stylesheet" crossorigin href="/energomash-new/assets/main-CX_dJSCg.css">
+    <script type="module" crossorigin src="/energomash-new/assets/main-BBVI5FNb.js"></script>
+    <link rel="stylesheet" crossorigin href="/energomash-new/assets/main-COLcLImc.css">
   </head>
   <body class="page page--blog-index">
     <a class="skip-link" href="#main">Перейти к содержимому</a>
@@ -91,17 +99,17 @@
       <li class="menu__item menu__item--wide">
         <a
           class="menu__link"
-          href="/energomash-new/catalog.html"
+          href="/energomash-new/catalog-new.html"
         >Каталог</a>
           <div class="menu__dropdown">
             <div class="menu__inner menu__inner--catalog">
-              <a class="menu__lead" href="/energomash-new/catalog.html">
+              <a class="menu__lead" href="/energomash-new/catalog-new.html">
                 <span class="menu__lead-title">Каталог</span>
                 <span class="menu__lead-link">Открыть раздел <svg class="menu__arrow" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M4 12h15M13 6l6 6-6 6" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="square"/></svg></span>
               </a>
                 <div class="menu__groups">
                     <div class="menu__group">
-                      <a class="menu__group-head menu__cell" style="--i: 0" href="/energomash-new/catalog.html?type=semitrailer">
+                      <a class="menu__group-head menu__cell" style="--i: 0" href="/energomash-new/catalog-new.html?type=semitrailer">
                         <span>Полуприцепы-цистерны</span>
                         <span class="menu__group-all">Все модели <svg class="menu__arrow" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M4 12h15M13 6l6 6-6 6" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="square"/></svg></span>
                       </a>
@@ -111,29 +119,29 @@
                       </span>
                       <ul class="menu__tiles">
                           <li class="menu__cell" style="--i: 2">
-                            <a class="menu__tile" href="/energomash-new/catalog.html?type=semitrailer&amp;purpose=fuel">
+                            <a class="menu__tile" href="/energomash-new/catalog-new.html?type=semitrailer&amp;purpose=fuel">
                               <span>Для светлых нефтепродуктов</span><svg class="menu__arrow" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M4 12h15M13 6l6 6-6 6" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="square"/></svg>
                             </a>
                           </li>
                           <li class="menu__cell" style="--i: 3">
-                            <a class="menu__tile" href="/energomash-new/catalog.html?type=semitrailer&amp;purpose=oil">
+                            <a class="menu__tile" href="/energomash-new/catalog-new.html?type=semitrailer&amp;purpose=oil">
                               <span>Для тёмных нефтепродуктов</span><svg class="menu__arrow" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M4 12h15M13 6l6 6-6 6" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="square"/></svg>
                             </a>
                           </li>
                           <li class="menu__cell" style="--i: 4">
-                            <a class="menu__tile" href="/energomash-new/catalog.html?type=semitrailer&amp;purpose=tech-water">
+                            <a class="menu__tile" href="/energomash-new/catalog-new.html?type=semitrailer&amp;purpose=tech-water">
                               <span>Для технической воды</span><svg class="menu__arrow" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M4 12h15M13 6l6 6-6 6" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="square"/></svg>
                             </a>
                           </li>
                           <li class="menu__cell" style="--i: 5">
-                            <a class="menu__tile" href="/energomash-new/catalog.html?type=semitrailer&amp;purpose=vacuum">
+                            <a class="menu__tile" href="/energomash-new/catalog-new.html?type=semitrailer&amp;purpose=vacuum">
                               <span>Вакуумные</span><svg class="menu__arrow" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M4 12h15M13 6l6 6-6 6" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="square"/></svg>
                             </a>
                           </li>
                       </ul>
                     </div>
                     <div class="menu__group">
-                      <a class="menu__group-head menu__cell" style="--i: 1" href="/energomash-new/catalog.html?type=chassis">
+                      <a class="menu__group-head menu__cell" style="--i: 1" href="/energomash-new/catalog-new.html?type=chassis">
                         <span>Автоцистерны</span>
                         <span class="menu__group-all">Все модели <svg class="menu__arrow" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M4 12h15M13 6l6 6-6 6" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="square"/></svg></span>
                       </a>
@@ -143,132 +151,37 @@
                       </span>
                       <ul class="menu__tiles">
                           <li class="menu__cell" style="--i: 2">
-                            <a class="menu__tile" href="/energomash-new/catalog.html?type=chassis&amp;purpose=refueler">
+                            <a class="menu__tile" href="/energomash-new/catalog-new.html?type=chassis&amp;purpose=refueler">
                               <span>Автотопливозаправщики</span><svg class="menu__arrow" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M4 12h15M13 6l6 6-6 6" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="square"/></svg>
                             </a>
                           </li>
                           <li class="menu__cell" style="--i: 3">
-                            <a class="menu__tile" href="/energomash-new/catalog.html?type=chassis&amp;purpose=fuel">
+                            <a class="menu__tile" href="/energomash-new/catalog-new.html?type=chassis&amp;purpose=fuel">
                               <span>Для светлых нефтепродуктов</span><svg class="menu__arrow" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M4 12h15M13 6l6 6-6 6" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="square"/></svg>
                             </a>
                           </li>
                           <li class="menu__cell" style="--i: 4">
-                            <a class="menu__tile" href="/energomash-new/catalog.html?type=chassis&amp;purpose=oil">
+                            <a class="menu__tile" href="/energomash-new/catalog-new.html?type=chassis&amp;purpose=oil">
                               <span>Для тёмных нефтепродуктов</span><svg class="menu__arrow" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M4 12h15M13 6l6 6-6 6" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="square"/></svg>
                             </a>
                           </li>
                           <li class="menu__cell" style="--i: 5">
-                            <a class="menu__tile" href="/energomash-new/catalog.html?type=chassis&amp;purpose=tech-water">
+                            <a class="menu__tile" href="/energomash-new/catalog-new.html?type=chassis&amp;purpose=tech-water">
                               <span>Для технической воды</span><svg class="menu__arrow" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M4 12h15M13 6l6 6-6 6" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="square"/></svg>
                             </a>
                           </li>
                           <li class="menu__cell" style="--i: 6">
-                            <a class="menu__tile" href="/energomash-new/catalog.html?type=chassis&amp;purpose=drinking-water">
+                            <a class="menu__tile" href="/energomash-new/catalog-new.html?type=chassis&amp;purpose=drinking-water">
                               <span>Для питьевой воды</span><svg class="menu__arrow" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M4 12h15M13 6l6 6-6 6" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="square"/></svg>
                             </a>
                           </li>
                           <li class="menu__cell" style="--i: 7">
-                            <a class="menu__tile" href="/energomash-new/catalog.html?type=chassis&amp;purpose=oil-gathering">
+                            <a class="menu__tile" href="/energomash-new/catalog-new.html?type=chassis&amp;purpose=oil-gathering">
                               <span>Для сбора нефти</span><svg class="menu__arrow" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M4 12h15M13 6l6 6-6 6" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="square"/></svg>
                             </a>
                           </li>
                           <li class="menu__cell" style="--i: 8">
-                            <a class="menu__tile" href="/energomash-new/catalog.html?type=chassis&amp;purpose=municipal">
-                              <span>Коммунальные</span><svg class="menu__arrow" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M4 12h15M13 6l6 6-6 6" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="square"/></svg>
-                            </a>
-                          </li>
-                      </ul>
-                    </div>
-                </div>
-            </div>
-          </div>
-      </li>
-      <li class="menu__item menu__item--wide">
-        <a
-          class="menu__link"
-          href="/energomash-new/catalog.html?in-stock=1"
-        >В наличии</a>
-          <div class="menu__dropdown">
-            <div class="menu__inner menu__inner--catalog">
-              <a class="menu__lead" href="/energomash-new/catalog.html?in-stock=1">
-                <span class="menu__lead-title">В наличии</span>
-                <span class="menu__lead-link">Открыть раздел <svg class="menu__arrow" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M4 12h15M13 6l6 6-6 6" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="square"/></svg></span>
-              </a>
-                <div class="menu__groups">
-                    <div class="menu__group">
-                      <a class="menu__group-head menu__cell" style="--i: 0" href="/energomash-new/catalog.html?type=semitrailer&amp;in-stock=1">
-                        <span>Полуприцепы-цистерны</span>
-                        <span class="menu__group-all">Все модели <svg class="menu__arrow" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M4 12h15M13 6l6 6-6 6" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="square"/></svg></span>
-                      </a>
-                      <span class="menu__sketch menu__cell" style="--i: 1" aria-hidden="true">
-                        <span class="drawing drawing--ppc menu__sketch-base"></span>
-                        <span class="drawing drawing--ppc menu__sketch-line"></span>
-                      </span>
-                      <ul class="menu__tiles">
-                          <li class="menu__cell" style="--i: 2">
-                            <a class="menu__tile" href="/energomash-new/catalog.html?type=semitrailer&amp;purpose=fuel&amp;in-stock=1">
-                              <span>Для светлых нефтепродуктов</span><svg class="menu__arrow" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M4 12h15M13 6l6 6-6 6" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="square"/></svg>
-                            </a>
-                          </li>
-                          <li class="menu__cell" style="--i: 3">
-                            <a class="menu__tile" href="/energomash-new/catalog.html?type=semitrailer&amp;purpose=oil&amp;in-stock=1">
-                              <span>Для тёмных нефтепродуктов</span><svg class="menu__arrow" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M4 12h15M13 6l6 6-6 6" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="square"/></svg>
-                            </a>
-                          </li>
-                          <li class="menu__cell" style="--i: 4">
-                            <a class="menu__tile" href="/energomash-new/catalog.html?type=semitrailer&amp;purpose=tech-water&amp;in-stock=1">
-                              <span>Для технической воды</span><svg class="menu__arrow" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M4 12h15M13 6l6 6-6 6" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="square"/></svg>
-                            </a>
-                          </li>
-                          <li class="menu__cell" style="--i: 5">
-                            <a class="menu__tile" href="/energomash-new/catalog.html?type=semitrailer&amp;purpose=vacuum&amp;in-stock=1">
-                              <span>Вакуумные</span><svg class="menu__arrow" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M4 12h15M13 6l6 6-6 6" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="square"/></svg>
-                            </a>
-                          </li>
-                      </ul>
-                    </div>
-                    <div class="menu__group">
-                      <a class="menu__group-head menu__cell" style="--i: 1" href="/energomash-new/catalog.html?type=chassis&amp;in-stock=1">
-                        <span>Автоцистерны</span>
-                        <span class="menu__group-all">Все модели <svg class="menu__arrow" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M4 12h15M13 6l6 6-6 6" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="square"/></svg></span>
-                      </a>
-                      <span class="menu__sketch menu__cell" style="--i: 2" aria-hidden="true">
-                        <span class="drawing drawing--chassis menu__sketch-base"></span>
-                        <span class="drawing drawing--chassis menu__sketch-line"></span>
-                      </span>
-                      <ul class="menu__tiles">
-                          <li class="menu__cell" style="--i: 2">
-                            <a class="menu__tile" href="/energomash-new/catalog.html?type=chassis&amp;purpose=refueler&amp;in-stock=1">
-                              <span>Автотопливозаправщики</span><svg class="menu__arrow" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M4 12h15M13 6l6 6-6 6" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="square"/></svg>
-                            </a>
-                          </li>
-                          <li class="menu__cell" style="--i: 3">
-                            <a class="menu__tile" href="/energomash-new/catalog.html?type=chassis&amp;purpose=fuel&amp;in-stock=1">
-                              <span>Для светлых нефтепродуктов</span><svg class="menu__arrow" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M4 12h15M13 6l6 6-6 6" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="square"/></svg>
-                            </a>
-                          </li>
-                          <li class="menu__cell" style="--i: 4">
-                            <a class="menu__tile" href="/energomash-new/catalog.html?type=chassis&amp;purpose=oil&amp;in-stock=1">
-                              <span>Для тёмных нефтепродуктов</span><svg class="menu__arrow" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M4 12h15M13 6l6 6-6 6" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="square"/></svg>
-                            </a>
-                          </li>
-                          <li class="menu__cell" style="--i: 5">
-                            <a class="menu__tile" href="/energomash-new/catalog.html?type=chassis&amp;purpose=tech-water&amp;in-stock=1">
-                              <span>Для технической воды</span><svg class="menu__arrow" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M4 12h15M13 6l6 6-6 6" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="square"/></svg>
-                            </a>
-                          </li>
-                          <li class="menu__cell" style="--i: 6">
-                            <a class="menu__tile" href="/energomash-new/catalog.html?type=chassis&amp;purpose=drinking-water&amp;in-stock=1">
-                              <span>Для питьевой воды</span><svg class="menu__arrow" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M4 12h15M13 6l6 6-6 6" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="square"/></svg>
-                            </a>
-                          </li>
-                          <li class="menu__cell" style="--i: 7">
-                            <a class="menu__tile" href="/energomash-new/catalog.html?type=chassis&amp;purpose=oil-gathering&amp;in-stock=1">
-                              <span>Для сбора нефти</span><svg class="menu__arrow" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M4 12h15M13 6l6 6-6 6" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="square"/></svg>
-                            </a>
-                          </li>
-                          <li class="menu__cell" style="--i: 8">
-                            <a class="menu__tile" href="/energomash-new/catalog.html?type=chassis&amp;purpose=municipal&amp;in-stock=1">
+                            <a class="menu__tile" href="/energomash-new/catalog-new.html?type=chassis&amp;purpose=municipal">
                               <span>Коммунальные</span><svg class="menu__arrow" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M4 12h15M13 6l6 6-6 6" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="square"/></svg>
                             </a>
                           </li>
@@ -347,8 +260,8 @@
                       </a>
                     </li>
                     <li class="menu__cell" style="--i: 2">
-                      <a class="menu__tile" href="/energomash-new/guide.html">
-                        <span>Как выбрать цистерну</span><svg class="menu__arrow" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M4 12h15M13 6l6 6-6 6" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="square"/></svg>
+                      <a class="menu__tile" href="/energomash-new/reviews.html">
+                        <span>Отзывы</span><svg class="menu__arrow" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M4 12h15M13 6l6 6-6 6" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="square"/></svg>
                       </a>
                     </li>
                     <li class="menu__cell" style="--i: 3">
@@ -413,26 +326,31 @@ aria-current="page"        >Блог</a>
                       </a>
                     </li>
                     <li class="menu__cell" style="--i: 3">
+                      <a class="menu__tile" href="/energomash-new/guide.html">
+                        <span>Как выбрать цистерну</span><svg class="menu__arrow" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M4 12h15M13 6l6 6-6 6" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="square"/></svg>
+                      </a>
+                    </li>
+                    <li class="menu__cell" style="--i: 4">
                       <a class="menu__tile" href="/energomash-new/blog.html?rubric=service-guide">
                         <span>Гид по сервису</span><svg class="menu__arrow" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M4 12h15M13 6l6 6-6 6" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="square"/></svg>
                       </a>
                     </li>
-                    <li class="menu__cell" style="--i: 4">
+                    <li class="menu__cell" style="--i: 5">
                       <a class="menu__tile" href="/energomash-new/blog.html?rubric=transport-safety">
                         <span>Транспортная безопасность</span><svg class="menu__arrow" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M4 12h15M13 6l6 6-6 6" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="square"/></svg>
                       </a>
                     </li>
-                    <li class="menu__cell" style="--i: 5">
+                    <li class="menu__cell" style="--i: 6">
                       <a class="menu__tile" href="/energomash-new/blog.html?rubric=factory-rhythm">
                         <span>Заводской ритм</span><svg class="menu__arrow" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M4 12h15M13 6l6 6-6 6" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="square"/></svg>
                       </a>
                     </li>
-                    <li class="menu__cell" style="--i: 6">
+                    <li class="menu__cell" style="--i: 7">
                       <a class="menu__tile" href="/energomash-new/blog.html?rubric=events">
                         <span>Мероприятия</span><svg class="menu__arrow" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M4 12h15M13 6l6 6-6 6" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="square"/></svg>
                       </a>
                     </li>
-                    <li class="menu__cell" style="--i: 7">
+                    <li class="menu__cell" style="--i: 8">
                       <a class="menu__tile" href="/energomash-new/blog.html?rubric=experience">
                         <span>Опыт эксплуатации</span><svg class="menu__arrow" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M4 12h15M13 6l6 6-6 6" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="square"/></svg>
                       </a>
@@ -477,7 +395,7 @@ aria-current="page"        >Блог</a>
       </div>
     </div>
   </div>
-  <form class="header__search container" id="site-search" action="/energomash-new/catalog.html" method="get" role="search" data-search>
+  <form class="header__search container" id="site-search" action="/energomash-new/catalog-new.html" method="get" role="search" data-search>
     <div class="header__search-inner">
       <label class="visually-hidden" for="site-search-input">Поиск по каталогу</label>
       <svg class="header__search-icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M10.5 4.5a6 6 0 1 1 0 12 6 6 0 0 1 0-12zM15 15l5 5" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="square"/></svg>
@@ -511,408 +429,594 @@ aria-current="page"        >Блог</a>
       "url": "https://bik55.ru/blog.html",
       "inLanguage": "ru",
       "hasPart": [
-{ "@type": "Article", "headline": "Окупаемость цистерны: как посчитать до покупки", "url": "https://bik55.ru/blog-okupaemost-cisterny.html", "datePublished": "2026-10-17" },{ "@type": "Article", "headline": "Как выбрать полуприцеп-цистерну для нефтепродуктов: чек-лист", "url": "https://bik55.ru/blog-kak-vybrat-polupricep-cisternu-dlya-nefteproduktov.html", "datePublished": "2026-10-16" },{ "@type": "Article", "headline": "Цистерна для питьевой воды: материал, подготовка и документы", "url": "https://bik55.ru/blog-cisterna-dlya-pitevoy-vody-trebovaniya.html", "datePublished": "2026-10-15" },{ "@type": "Article", "headline": "Субсидия на технику Энергомаш: что успеть до 30 ноября 2026", "url": "https://bik55.ru/blog-subsidiya-do-30-noyabrya.html", "datePublished": "2026-10-14" },{ "@type": "Article", "headline": "Лизинг цистерны: документы, аванс и расчёт переплаты", "url": "https://bik55.ru/blog-lizing-cisterny-dokumenty-i-raschet.html", "datePublished": "2026-10-13" },{ "@type": "Article", "headline": "Вакуумная цистерна или вакуумная машина: в чём разница", "url": "https://bik55.ru/blog-vakuumnaya-cisterna-ili-vakuumnaya-mashina.html", "datePublished": "2026-10-12" },{ "@type": "Article", "headline": "Автотопливозаправщик: из чего состоит и как выбрать", "url": "https://bik55.ru/blog-avtotoplivozapravschik-ustroystvo-i-vybor.html", "datePublished": "2026-10-10" },{ "@type": "Article", "headline": "Цистерна под техническое задание: что можно менять", "url": "https://bik55.ru/blog-cisterna-pod-tehzadanie.html", "datePublished": "2026-10-09" },{ "@type": "Article", "headline": "Из чего делают корпус цистерны: сталь, алюминий, нержавейка", "url": "https://bik55.ru/blog-material-cisterny-stal-aluminiy-nerzhaveyka.html", "datePublished": "2026-10-06" },{ "@type": "Article", "headline": "Лизинг, кредит или прямая покупка: как выбрать способ", "url": "https://bik55.ru/blog-lizing-kredit-ili-pokupka.html", "datePublished": "2026-10-02" },{ "@type": "Article", "headline": "Термоизоляция цистерны: пенополиуретан или минеральная вата", "url": "https://bik55.ru/blog-termoizolyaciya-poliuretan-ili-minvata.html", "datePublished": "2026-09-30" },{ "@type": "Article", "headline": "Гарантия на технику: что покрывает завод, а что нет", "url": "https://bik55.ru/blog-garantiya-chto-pokryvaet.html", "datePublished": "2026-09-25" },{ "@type": "Article", "headline": "Как оформить технику по субсидии: порядок действий", "url": "https://bik55.ru/blog-subsidiya-poshagovo.html", "datePublished": "2026-09-22" },{ "@type": "Article", "headline": "ДОПОГ и регламенты: что нужно для перевозки нефтепродуктов", "url": "https://bik55.ru/blog-dopog-i-reglamenty.html", "datePublished": "2026-09-18" },{ "@type": "Article", "headline": "Рессорная или пневматическая подвеска: различия и преимущества", "url": "https://bik55.ru/blog-podveska-ressornaya-ili-pnevmaticheskaya.html", "datePublished": "2026-09-17" },{ "@type": "Article", "headline": "Путь заказа: от заявки до отгрузки", "url": "https://bik55.ru/blog-put-zakaza.html", "datePublished": "2026-09-12" },{ "@type": "Article", "headline": "Магистральные и внедорожные шины: различия и преимущества", "url": "https://bik55.ru/blog-shiny-magistralnye-ili-vnedorozhnye.html", "datePublished": "2026-09-10" },{ "@type": "Article", "headline": "Как стать дилером завода", "url": "https://bik55.ru/blog-kak-stat-dilerom.html", "datePublished": "2026-09-05" },{ "@type": "Article", "headline": "Барабанные и дисковые тормоза: что выбрать для цистерны", "url": "https://bik55.ru/blog-tormoza-barabannye-ili-diskovye.html", "datePublished": "2026-09-03" },{ "@type": "Article", "headline": "Заземление и статическое электричество при наливе и сливе", "url": "https://bik55.ru/blog-zazemlenie-i-staticheskoe-electrichestvo.html", "datePublished": "2026-08-29" },{ "@type": "Article", "headline": "Нижний налив и рекуперация паров: как устроены и зачем нужны", "url": "https://bik55.ru/blog-nizhniy-nalivi-rekuperaciya-parov.html", "datePublished": "2026-08-26" },{ "@type": "Article", "headline": "ГРСИ и «Аршин»: зачем нужны и как проверить цистерну", "url": "https://bik55.ru/blog-grsi-i-arshin.html", "datePublished": "2026-08-22" },{ "@type": "Article", "headline": "Как выбрать ССУ: высота, нагрузка и совместимость с тягачом", "url": "https://bik55.ru/blog-kak-vybrat-ssu.html", "datePublished": "2026-08-19" },{ "@type": "Article", "headline": "Техническое обслуживание цистерны: что проверять и когда", "url": "https://bik55.ru/blog-to-cisterny-chto-i-kogda.html", "datePublished": "2026-08-12" },{ "@type": "Article", "headline": "Как выбрать объём и количество секций цистерны", "url": "https://bik55.ru/blog-kak-vybrat-obem-i-sekcii.html", "datePublished": "2026-08-05" },{ "@type": "Article", "headline": "Зимняя эксплуатация цистерны: что сделать до морозов", "url": "https://bik55.ru/blog-zimnyaya-ekspluataciya-cisterny.html", "datePublished": "2026-07-28" },{ "@type": "Article", "headline": "Волнорезы и устойчивость цистерны на дороге", "url": "https://bik55.ru/blog-volnorezy-i-ustoychivost-cisterny.html", "datePublished": "2026-07-21" },{ "@type": "Article", "headline": "Как делается цистерна: этапы изготовления", "url": "https://bik55.ru/blog-kak-delaetsya-cisterna.html", "datePublished": "2026-07-14" },{ "@type": "Article", "headline": "Типичные ошибки при эксплуатации цистерн", "url": "https://bik55.ru/blog-tipichnye-oshibki-ekspluatacii.html", "datePublished": "2026-07-10" },{ "@type": "Article", "headline": "Приёмка техники на заводе: что проверить покупателю", "url": "https://bik55.ru/blog-priemka-tehniki-na-zavode.html", "datePublished": "2026-07-07" },{ "@type": "Article", "headline": "Контроль качества и испытания цистерны перед отгрузкой", "url": "https://bik55.ru/blog-kontrol-kachestva-i-ispytaniya.html", "datePublished": "2026-06-30" },{ "@type": "Article", "headline": "Срок службы и модернизация цистерны", "url": "https://bik55.ru/blog-srok-sluzhby-i-modernizaciya.html", "datePublished": "2026-06-24" },{ "@type": "Article", "headline": "Из чего складывается цена цистерны", "url": "https://bik55.ru/blog-iz-chego-skladyvaetsya-cena-cisterny.html", "datePublished": "2026-06-17" },{ "@type": "Article", "headline": "Как подобрать тягач для полуприцепа-цистерны", "url": "https://bik55.ru/blog-kak-podobrat-tyagach-dlya-polupricepa-cisterny.html", "datePublished": "2026-06-10" },{ "@type": "Article", "headline": "ОТТС и электронный ПТС на цистерну: как оформить", "url": "https://bik55.ru/blog-ottc-i-elektronnyy-ptc-na-cisternu.html", "datePublished": "2026-06-03" },{ "@type": "Article", "headline": "Мойка и дегазация цистерны при смене продукта", "url": "https://bik55.ru/blog-myka-i-degazaciya-cisterny.html", "datePublished": "2026-05-27" },{ "@type": "Article", "headline": "Осевые нагрузки и допустимая масса автопоезда", "url": "https://bik55.ru/blog-osevye-nagruzki-i-dopustimaya-massa.html", "datePublished": "2026-05-20" },{ "@type": "Article", "headline": "Бензовоз или автоцистерна: что выбрать для доставки топлива", "url": "https://bik55.ru/blog-benzovoz-ili-avtocisterna-chto-vybrat.html", "datePublished": "2026-05-13" }      ]
+{ "@type": "Article", "headline": "Окупаемость цистерны: как посчитать до покупки", "url": "https://bik55.ru/blog-okupaemost-cisterny.html", "datePublished": "2026-10-17" },{ "@type": "Article", "headline": "Как выбрать полуприцеп-цистерну для нефтепродуктов: чек-лист", "url": "https://bik55.ru/blog-kak-vybrat-polupricep-cisternu-dlya-nefteproduktov.html", "datePublished": "2026-10-16" },{ "@type": "Article", "headline": "Цистерна для питьевой воды: материал, подготовка и документы", "url": "https://bik55.ru/blog-cisterna-dlya-pitevoy-vody-trebovaniya.html", "datePublished": "2026-10-15" },{ "@type": "Article", "headline": "Субсидия на технику Энергомаш: что успеть до 30 ноября 2026", "url": "https://bik55.ru/blog-subsidiya-do-30-noyabrya.html", "datePublished": "2026-10-14" },{ "@type": "Article", "headline": "Лизинг цистерны: документы, аванс и расчёт переплаты", "url": "https://bik55.ru/blog-lizing-cisterny-dokumenty-i-raschet.html", "datePublished": "2026-10-13" },{ "@type": "Article", "headline": "Вакуумная цистерна или вакуумная машина: в чём разница", "url": "https://bik55.ru/blog-vakuumnaya-cisterna-ili-vakuumnaya-mashina.html", "datePublished": "2026-10-12" },{ "@type": "Article", "headline": "Автотопливозаправщик: из чего состоит и как выбрать", "url": "https://bik55.ru/blog-avtotoplivozapravschik-ustroystvo-i-vybor.html", "datePublished": "2026-10-10" },{ "@type": "Article", "headline": "Цистерна под техническое задание: что можно менять", "url": "https://bik55.ru/blog-cisterna-pod-tehzadanie.html", "datePublished": "2026-10-09" },{ "@type": "Article", "headline": "Из чего делают корпус цистерны: сталь, алюминий, нержавейка", "url": "https://bik55.ru/blog-material-cisterny-stal-aluminiy-nerzhaveyka.html", "datePublished": "2026-10-06" },{ "@type": "Article", "headline": "Лизинг, кредит или прямая покупка: как выбрать способ", "url": "https://bik55.ru/blog-lizing-kredit-ili-pokupka.html", "datePublished": "2026-10-02" },{ "@type": "Article", "headline": "Термоизоляция цистерны: пенополиуретан или минеральная вата", "url": "https://bik55.ru/blog-termoizolyaciya-poliuretan-ili-minvata.html", "datePublished": "2026-09-30" },{ "@type": "Article", "headline": "Гарантия на технику: что покрывает завод, а что нет", "url": "https://bik55.ru/blog-garantiya-chto-pokryvaet.html", "datePublished": "2026-09-25" },{ "@type": "Article", "headline": "Как оформить технику по субсидии: порядок действий", "url": "https://bik55.ru/blog-subsidiya-poshagovo.html", "datePublished": "2026-09-22" },{ "@type": "Article", "headline": "ДОПОГ и регламенты: что нужно для перевозки нефтепродуктов", "url": "https://bik55.ru/blog-dopog-i-reglamenty.html", "datePublished": "2026-09-18" },{ "@type": "Article", "headline": "Рессорная или пневматическая подвеска: различия и преимущества", "url": "https://bik55.ru/blog-podveska-ressornaya-ili-pnevmaticheskaya.html", "datePublished": "2026-09-17" },{ "@type": "Article", "headline": "Путь заказа: от заявки до отгрузки", "url": "https://bik55.ru/blog-put-zakaza.html", "datePublished": "2026-09-12" },{ "@type": "Article", "headline": "Магистральные и внедорожные шины: различия и преимущества", "url": "https://bik55.ru/blog-shiny-magistralnye-ili-vnedorozhnye.html", "datePublished": "2026-09-10" },{ "@type": "Article", "headline": "Как стать дилером завода", "url": "https://bik55.ru/blog-kak-stat-dilerom.html", "datePublished": "2026-09-05" },{ "@type": "Article", "headline": "Барабанные и дисковые тормоза: что выбрать для цистерны", "url": "https://bik55.ru/blog-tormoza-barabannye-ili-diskovye.html", "datePublished": "2026-09-03" },{ "@type": "Article", "headline": "Заземление и статическое электричество при наливе и сливе", "url": "https://bik55.ru/blog-zazemlenie-i-staticheskoe-electrichestvo.html", "datePublished": "2026-08-29" },{ "@type": "Article", "headline": "Нижний налив и рекуперация паров: как устроены и зачем нужны", "url": "https://bik55.ru/blog-nizhniy-nalivi-rekuperaciya-parov.html", "datePublished": "2026-08-26" },{ "@type": "Article", "headline": "ГРСИ и «Аршин»: зачем нужны и как проверить цистерну", "url": "https://bik55.ru/blog-grsi-i-arshin.html", "datePublished": "2026-08-22" },{ "@type": "Article", "headline": "Как выбрать ССУ: высота, нагрузка и совместимость с тягачом", "url": "https://bik55.ru/blog-kak-vybrat-ssu.html", "datePublished": "2026-08-19" },{ "@type": "Article", "headline": "Техническое обслуживание цистерны: что проверять и когда", "url": "https://bik55.ru/blog-to-cisterny-chto-i-kogda.html", "datePublished": "2026-08-12" },{ "@type": "Article", "headline": "Как выбрать объём и количество секций цистерны", "url": "https://bik55.ru/blog-kak-vybrat-obem-i-sekcii.html", "datePublished": "2026-08-05" },{ "@type": "Article", "headline": "Зимняя эксплуатация цистерны: что сделать до морозов", "url": "https://bik55.ru/blog-zimnyaya-ekspluataciya-cisterny.html", "datePublished": "2026-07-28" },{ "@type": "Article", "headline": "Волнорезы и устойчивость цистерны на дороге", "url": "https://bik55.ru/blog-volnorezy-i-ustoychivost-cisterny.html", "datePublished": "2026-07-21" },{ "@type": "Article", "headline": "Как делается цистерна: этапы изготовления", "url": "https://bik55.ru/blog-kak-delaetsya-cisterna.html", "datePublished": "2026-07-14" },{ "@type": "Article", "headline": "Типичные ошибки при эксплуатации цистерн", "url": "https://bik55.ru/blog-tipichnye-oshibki-ekspluatacii.html", "datePublished": "2026-07-10" },{ "@type": "Article", "headline": "Приёмка техники на заводе: что проверить покупателю", "url": "https://bik55.ru/blog-priemka-tehniki-na-zavode.html", "datePublished": "2026-07-07" },{ "@type": "Article", "headline": "Контроль качества и испытания цистерны перед отгрузкой", "url": "https://bik55.ru/blog-kontrol-kachestva-i-ispytaniya.html", "datePublished": "2026-06-30" },{ "@type": "Article", "headline": "Срок службы и модернизация цистерны", "url": "https://bik55.ru/blog-srok-sluzhby-i-modernizaciya.html", "datePublished": "2026-06-24" },{ "@type": "Article", "headline": "Из чего складывается цена цистерны", "url": "https://bik55.ru/blog-iz-chego-skladyvaetsya-cena-cisterny.html", "datePublished": "2026-06-17" },{ "@type": "Article", "headline": "Как подобрать тягач для полуприцепа-цистерны", "url": "https://bik55.ru/blog-kak-podobrat-tyagach-dlya-polupricepa-cisterny.html", "datePublished": "2026-06-10" },{ "@type": "Article", "headline": "ОТТС и электронный ПТС на цистерну: как оформить", "url": "https://bik55.ru/blog-ottc-i-elektronnyy-ptc-na-cisternu.html", "datePublished": "2026-06-03" },{ "@type": "Article", "headline": "Мойка и дегазация цистерны при смене продукта", "url": "https://bik55.ru/blog-myka-i-degazaciya-cisterny.html", "datePublished": "2026-05-27" },{ "@type": "Article", "headline": "Осевые нагрузки и допустимая масса автопоезда", "url": "https://bik55.ru/blog-osevye-nagruzki-i-dopustimaya-massa.html", "datePublished": "2026-05-20" },{ "@type": "Article", "headline": "Бензовоз или автоцистерна: что выбрать для доставки топлива", "url": "https://bik55.ru/blog-benzovoz-ili-avtocisterna-chto-vybrat.html", "datePublished": "2026-05-13" },{ "@type": "Article", "headline": "Как сделана цистерна: видео", "url": "https://bik55.ru/blog-video-kak-sdelana-cisterna.html", "datePublished": "2026-11-16" },{ "@type": "Article", "headline": "Дисковые тормоза: видео", "url": "https://bik55.ru/blog-video-diskovye-tormoza.html", "datePublished": "2026-11-16" },{ "@type": "Article", "headline": "Цистерна тормозит. А нефть внутри?", "url": "https://bik55.ru/blog-video-neft-pri-tormozhenii.html", "datePublished": "2026-11-16" },{ "@type": "Article", "headline": "Пример фотоальбома: техника на площадке", "url": "https://bik55.ru/blog-foto-primer-fotoalbom.html", "datePublished": "2026-11-16" }      ]
     }
   </script>
   <header class="ip__head ip__head--plain ip__head--mega">
     <div class="ip__head-in">
       <div class="ip__head-main">
-        <p class="ip__kicker"><span>38 статей</span><span>8 рубрик</span></p>
+        <p class="ip__kicker"><span>42 материала</span><span>8 рубрик</span><span>статьи, видео и фото</span></p>
         <h1 class="ip__title" data-split>Блог</h1>
       </div>
       <div class="ip__head-side">
-        <p class="ip__lead">Статьи завода о цистернах: как выбрать технику, из чего она состоит, как её обслуживать и перевозить опасные грузы по правилам.</p>
+        <p class="ip__lead">Статьи, видео и фотоальбомы завода о цистернах: как выбрать технику, из чего она состоит, как её обслуживать и перевозить опасные грузы по правилам.</p>
       </div>
     </div>
   </header>
 
-  <div class="bl__filter" role="group" aria-label="Рубрики блога" data-blog-filter>
-    <button class="bl__chip is-active" type="button" data-rubric="all">Все статьи<span class="bl__chip-n">38</span></button>
-      <button class="bl__chip" type="button" data-rubric="news">Новости и акции<span class="bl__chip-n">2</span></button>
-      <button class="bl__chip" type="button" data-rubric="engineering">Инженерные решения<span class="bl__chip-n">5</span></button>
-      <button class="bl__chip" type="button" data-rubric="selection-guide">Гид по подбору<span class="bl__chip-n">14</span></button>
-      <button class="bl__chip" type="button" data-rubric="service-guide">Гид по сервису<span class="bl__chip-n">4</span></button>
-      <button class="bl__chip" type="button" data-rubric="transport-safety">Транспортная безопасность<span class="bl__chip-n">5</span></button>
-      <button class="bl__chip" type="button" data-rubric="factory-rhythm">Заводской ритм<span class="bl__chip-n">3</span></button>
-      <button class="bl__chip" type="button" data-rubric="events">Мероприятия<span class="bl__chip-n">2</span></button>
-      <button class="bl__chip" type="button" data-rubric="experience">Опыт эксплуатации<span class="bl__chip-n">3</span></button>
+  
+  <div class="bl__filter" data-blog-filter>
+    <div class="bl__row">
+      <span class="bl__label" id="bl-types-label">Показать</span>
+      <div class="bl__types" role="group" aria-labelledby="bl-types-label">
+        <button class="bl__chip bl__chip--type is-active" type="button" data-type="all">Всё<span class="bl__chip-n">42</span></button>
+        <button class="bl__chip bl__chip--type" type="button" data-type="article">Статьи<span class="bl__chip-n">38</span></button>
+        <button class="bl__chip bl__chip--type" type="button" data-type="video">Видео<span class="bl__chip-n">3</span></button>
+        <button class="bl__chip bl__chip--type" type="button" data-type="photo">Фото<span class="bl__chip-n">1</span></button>
+      </div>
+      <div class="bl__tools">
+        <p class="bl__status" role="status" aria-live="polite"><span data-blog-count>42 материала</span><button class="bl__reset" type="button" hidden data-blog-reset>Сбросить</button></p>
+        <div class="bl__sort" role="group" aria-label="Порядок" data-sort-group data-sort-value="new">
+          <button class="bl__sort-btn is-active" type="button" data-sort="new" title="Сначала новые"><span aria-hidden="true">↓</span> Новые</button>
+          <button class="bl__sort-btn" type="button" data-sort="old" title="Сначала старые"><span aria-hidden="true">↑</span> Старые</button>
+        </div>
+      </div>
+    </div>
+    <div class="bl__row">
+      <span class="bl__label" id="bl-rubrics-label">Рубрика</span>
+      <div class="bl__rubrics" role="group" aria-labelledby="bl-rubrics-label">
+        <button class="bl__chip is-active" type="button" data-rubric="all">Все рубрики<span class="bl__chip-n"></span></button>
+          <button class="bl__chip" type="button" data-rubric="news">Новости и акции<span class="bl__chip-n"></span></button>
+          <button class="bl__chip" type="button" data-rubric="engineering">Инженерные решения<span class="bl__chip-n"></span></button>
+          <button class="bl__chip" type="button" data-rubric="selection-guide">Гид по подбору<span class="bl__chip-n"></span></button>
+          <button class="bl__chip" type="button" data-rubric="service-guide">Гид по сервису<span class="bl__chip-n"></span></button>
+          <button class="bl__chip" type="button" data-rubric="transport-safety">Транспортная безопасность<span class="bl__chip-n"></span></button>
+          <button class="bl__chip" type="button" data-rubric="factory-rhythm">Заводской ритм<span class="bl__chip-n"></span></button>
+          <button class="bl__chip" type="button" data-rubric="events">Мероприятия<span class="bl__chip-n"></span></button>
+          <button class="bl__chip" type="button" data-rubric="experience">Опыт эксплуатации<span class="bl__chip-n"></span></button>
+      </div>
+    </div>
   </div>
 
+  
+
+
+  
+  <section class="blx blx--blueprints" aria-label="Подборка: статья и видео" data-blog-bento>
+    <a class="bl__card blx__feature" href="/energomash-new/blog-okupaemost-cisterny.html">
+        <img class="bl__image" src="/energomash-new/assets/blog-tanker-payback-jA7AKl2O.png" width="1122" height="1402" alt="" loading="lazy" decoding="async" />
+      <span class="bl__meta"><time datetime="2026-10-17">17 октября</time> · Гид по подбору</span>
+      <span class="bl__text">
+        <span class="bl__title">Окупаемость цистерны: как посчитать до покупки</span>
+        <span class="bl__excerpt">Из чего состоит расчёт, пример с цифрами и параметры, которые сильнее всего меняют срок окупаемости.</span>
+        <span class="blx__more-link">Читать статью</span>
+      </span>
+    </a>
+    <ul class="blx__videos">
+          <li>
+            <a class="bl__card" href="/energomash-new/blog-video-kak-sdelana-cisterna.html">
+              <img class="bl__image" src="/energomash-new/assets/tank-blender-cover-DHGY38Ux.png" width="1448" height="1086" alt="" loading="lazy" decoding="async" />
+              <span class="bl__badge bl__badge--video"><span class="bl__play" aria-hidden="true"></span>Видео · 0:49</span>
+              <span class="bl__text"><span class="bl__title">Как сделана цистерна: видео</span></span>
+            </a>
+          </li>
+          <li>
+            <a class="bl__card" href="/energomash-new/blog-video-diskovye-tormoza.html">
+              <img class="bl__image" src="/energomash-new/assets/disc-brakes-cover-pUAVoyz4.png" width="1448" height="1086" alt="" loading="lazy" decoding="async" />
+              <span class="bl__badge bl__badge--video"><span class="bl__play" aria-hidden="true"></span>Видео · 0:59</span>
+              <span class="bl__text"><span class="bl__title">Дисковые тормоза: видео</span></span>
+            </a>
+          </li>
+          <li>
+            <a class="bl__card" href="/energomash-new/blog-video-neft-pri-tormozhenii.html">
+              <img class="bl__image" src="/energomash-new/assets/oil-braking-cover-CfYGga57.png" width="1448" height="1086" alt="" loading="lazy" decoding="async" />
+              <span class="bl__badge bl__badge--video"><span class="bl__play" aria-hidden="true"></span>Видео · 0:52</span>
+              <span class="bl__text"><span class="bl__title">Цистерна тормозит. А нефть внутри?</span></span>
+            </a>
+          </li>
+      <li class="blx__all">
+        <a class="bl__card blx__video-archive" href="/energomash-new/blog.html?type=video">
+          <img class="bl__image" src="/energomash-new/assets/all-videos-cover-BMCUgVKD.png" width="1448" height="1086" alt="" loading="lazy" decoding="async" />
+          <span class="bl__text">
+            <span class="bl__title">Все видео</span>
+          </span>
+        </a>
+      </li>
+    </ul>
+  </section>
+
+  
+  <section class="blx blx--mirror blx--sheet blx--contacts" aria-label="Подборка: соцсети и статья" data-blog-bento>
+    <ul class="blx__videos">
+      <li class="blx__keep"><a class="bl__card blx__sheet-link" href="https://vk.com" target="_blank" rel="noopener"><span class="blx__sheet-art" aria-hidden="true"><span class="blx__social-mark blx__social-mark--vk"><img src="data:image/svg+xml,%3csvg%20width='21'%20height='21'%20viewBox='0%200%2021%2021'%20xmlns='http://www.w3.org/2000/svg'%3e%3cpath%20d='M13.0693%200C18.6727%200%2020%201.32644%2020%206.92969V13.0693C20%2018.6727%2018.6727%2020%2013.0693%2020H6.92969C1.3265%2020%200%2018.6726%200%2013.0693V6.92969C2.70046e-05%201.32653%201.32656%203.82476e-05%206.92969%200H13.0693ZM3.85254%206.33691C3.42972%206.33706%203.35944%206.53456%203.35938%206.74609C3.35938%207.12718%203.85256%209.04732%205.65918%2011.5879C6.85885%2013.3239%208.56706%2014.2548%2010.1055%2014.2549C11.037%2014.2549%2011.1504%2014.0433%2011.1504%2013.6904V12.3779C11.1504%2011.9546%2011.2349%2011.8838%2011.5312%2011.8838C11.743%2011.8838%2012.1244%2011.9974%2012.9854%2012.8301C13.9727%2013.8175%2014.1423%2014.2693%2014.6924%2014.2695H16.1465C16.5699%2014.2695%2016.7672%2014.0577%2016.6543%2013.6484C16.5273%2013.2391%2016.0478%2012.6461%2015.4268%2011.9404C15.088%2011.5452%2014.5801%2011.1072%2014.4248%2010.8955C14.2133%2010.6135%2014.2697%2010.5009%2014.4248%2010.2471C14.4107%2010.2471%2016.1883%207.7348%2016.3721%206.8877C16.4709%206.57718%2016.3721%206.35156%2015.9346%206.35156H14.4814C14.1145%206.35156%2013.9445%206.54903%2013.8457%206.76074C13.8345%206.78777%2013.0901%208.57566%2012.0537%209.73828C11.715%2010.077%2011.5595%2010.1904%2011.376%2010.1904C11.2772%2010.1904%2011.1504%2010.0771%2011.1504%209.7666V6.87305C11.1503%206.50632%2011.037%206.33691%2010.7266%206.33691H8.44043C8.21461%206.33691%208.07325%206.50642%208.07324%206.67578C8.07324%207.02864%208.59589%207.11356%208.65234%208.10156V10.2471C8.6523%2010.7125%208.56718%2010.7969%208.38379%2010.7969C7.88979%2010.7969%206.68956%208.97617%205.96973%206.90137C5.82867%206.49247%205.68787%206.33702%205.32129%206.33691H3.85254Z'/%3e%3c/svg%3e" width="21" height="21" alt="" /></span></span><span class="bl__text"><span class="bl__title">ВКонтакте</span><span class="blx__link-text">Новости завода, фото и видео с площадки.</span></span></a></li>
+      <li class="blx__keep"><a class="bl__card blx__sheet-link" href="https://max.ru" target="_blank" rel="noopener"><span class="blx__sheet-art" aria-hidden="true"><span class="blx__social-mark blx__social-mark--max"><img src="/energomash-new/assets/max-CTCQnKaR.svg" width="21" height="21" alt="" /></span></span><span class="bl__text"><span class="bl__title">Max</span><span class="blx__link-text">Напишите нам в мессенджере: ответим в рабочее время.</span></span></a></li>
+      <li class="blx__keep"><a class="bl__card blx__sheet-link" href="https://yandex.ru/maps/org/energomash/166459082618/reviews/" target="_blank" rel="noopener"><span class="blx__sheet-art" aria-hidden="true"></span><span class="bl__text"><span class="bl__title">Яндекс Карты</span><span class="blx__link-text">Отзывы покупателей и как нас найти.</span></span></a></li>
+      <li class="blx__keep"><a class="bl__card blx__sheet-link" href="mailto:1@bik55.ru"><span class="blx__sheet-art" aria-hidden="true"></span><span class="bl__text"><span class="bl__title">Почта</span><span class="blx__link-text">1@bik55.ru</span></span></a></li>
+    </ul>
+    <a class="bl__card blx__feature" href="/energomash-new/blog-kak-vybrat-polupricep-cisternu-dlya-nefteproduktov.html">
+        <span class="blx__sheet-art blx__sheet-art--feature-2" aria-hidden="true"></span>
+      <span class="bl__meta"><time datetime="2026-10-16">16 октября</time> · Гид по подбору</span>
+      <span class="bl__text">
+        <span class="bl__title">Как выбрать полуприцеп-цистерну для нефтепродуктов: чек-лист</span>
+        <span class="bl__excerpt">Девять шагов от продуктов и маршрутов до оплаты: что проверить, чтобы не ошибиться с объёмом, секциями, наливом и допусками.</span>
+        <span class="blx__more-link">Читать статью</span>
+      </span>
+    </a>
+  </section>
+
+  
+  <section class="blx blx--sheet blx--photos" aria-label="Подборка: статья и фото" data-blog-bento>
+    <a class="bl__card blx__feature" href="/energomash-new/blog-cisterna-dlya-pitevoy-vody-trebovaniya.html">
+        <img class="bl__image" src="/energomash-new/assets/drinking-water-cuUNiRXb.webp" width="1122" height="1402" alt="" loading="lazy" decoding="async" />
+      <span class="bl__meta"><time datetime="2026-10-15">15 октября</time> · Гид по подбору</span>
+      <span class="bl__text">
+        <span class="bl__title">Цистерна для питьевой воды: материал, подготовка и документы</span>
+        <span class="bl__excerpt">Какая внутренняя поверхность допустима, как мыть и дезинфицировать цистерну и какие документы держать под рукой.</span>
+        <span class="blx__more-link">Читать статью</span>
+      </span>
+    </a>
+    <ul class="blx__videos">
+              <li>
+                <a class="bl__card" href="/energomash-new/blog-foto-primer-fotoalbom.html">
+                  <img class="bl__image" src="/energomash-new/assets/img_4530-BiL4TksG.webp" width="1448" height="1086" alt="Фото 1" loading="lazy" decoding="async" />
+                  <span class="bl__badge">Фото · 1 из 6</span>
+                </a>
+              </li>
+              <li>
+                <a class="bl__card" href="/energomash-new/blog-foto-primer-fotoalbom.html">
+                  <img class="bl__image" src="/energomash-new/assets/img_2119-DX3uSnAW.webp" width="1448" height="1086" alt="Фото 2" loading="lazy" decoding="async" />
+                  <span class="bl__badge">Фото · 2 из 6</span>
+                </a>
+              </li>
+              <li>
+                <a class="bl__card" href="/energomash-new/blog-foto-primer-fotoalbom.html">
+                  <img class="bl__image" src="/energomash-new/assets/img_4431-DYLb7l_x.webp" width="1448" height="1086" alt="Фото 3" loading="lazy" decoding="async" />
+                  <span class="bl__badge">Фото · 3 из 6</span>
+                </a>
+              </li>
+          <li class="blx__all">
+            <a class="bl__card blx__sheet-link" href="/energomash-new/blog.html?type=photo">
+              <span class="blx__sheet-art blx__sheet-art--gallery" aria-hidden="true"></span>
+              <span class="bl__text"><span class="bl__title">Все фото</span></span>
+            </a>
+          </li>
+    </ul>
+  </section>
+
+  
+  <section class="blx blx--mirror blx--sheet blx--topics" aria-label="Подборка: рубрики и статья" data-blog-bento>
+    <ul class="blx__videos">
+          <li class="blx__keep"><a class="bl__card blx__sheet-link" data-cover="engineering" href="/energomash-new/blog.html?rubric=engineering"><span class="blx__sheet-art" aria-hidden="true"></span><span class="bl__text"><span class="bl__title">Инженерные решения</span><span class="blx__link-text">7 материалов</span></span></a></li>
+          <li class="blx__keep"><a class="bl__card blx__sheet-link" data-cover="selection-guide" href="/energomash-new/blog.html?rubric=selection-guide"><span class="blx__sheet-art" aria-hidden="true"></span><span class="bl__text"><span class="bl__title">Гид по подбору</span><span class="blx__link-text">14 материалов</span></span></a></li>
+          <li class="blx__keep"><a class="bl__card blx__sheet-link" data-cover="service-guide" href="/energomash-new/blog.html?rubric=service-guide"><span class="blx__sheet-art" aria-hidden="true"></span><span class="bl__text"><span class="bl__title">Гид по сервису</span><span class="blx__link-text">4 материала</span></span></a></li>
+          <li class="blx__keep"><a class="bl__card blx__sheet-link" data-cover="transport-safety" href="/energomash-new/blog.html?rubric=transport-safety"><span class="blx__sheet-art" aria-hidden="true"></span><span class="bl__text"><span class="bl__title">Транспортная безопасность</span><span class="blx__link-text">5 материалов</span></span></a></li>
+    </ul>
+    <a class="bl__card blx__feature" href="/energomash-new/blog-subsidiya-do-30-noyabrya.html">
+        <span class="blx__sheet-art blx__sheet-art--feature-4" aria-hidden="true"></span>
+      <span class="bl__meta"><time datetime="2026-10-14">14 октября</time> · Новости и акции</span>
+      <span class="bl__text">
+        <span class="bl__title">Субсидия на технику Энергомаш: что успеть до 30 ноября 2026</span>
+        <span class="bl__excerpt">10% стоимости и до 500 000 ₽ на единицу: условия программы, сроки и порядок оформления через лизинг.</span>
+        <span class="blx__more-link">Читать статью</span>
+      </span>
+    </a>
+  </section>
+
   <ul class="bl__list" data-blog-list>
-      <li data-rubric="selection-guide">
+      <li data-rubric="factory-rhythm" data-type="video" data-date="2026-11-16" data-bento>
+        <a class="bl__card" href="/energomash-new/blog-video-kak-sdelana-cisterna.html">
+          <img class="bl__image" src="/energomash-new/assets/tank-blender-cover-DHGY38Ux.png" width="1200" height="800" alt=""  decoding="async" />
+<span class="bl__badge bl__badge--video"><span class="bl__play" aria-hidden="true"></span>Видео · 0:49</span>          <span class="bl__meta"><time datetime="2026-11-16">16 ноября</time> · Заводской ритм</span>
+          <span class="bl__text">
+            <span class="bl__title">Как сделана цистерна: видео</span>
+            <span class="bl__excerpt">Цистерна в 3D: ролик создан в Blender.</span>
+          </span>
+        </a>
+      </li>
+      <li data-rubric="engineering" data-type="video" data-date="2026-11-16" data-bento>
+        <a class="bl__card" href="/energomash-new/blog-video-diskovye-tormoza.html">
+          <img class="bl__image" src="/energomash-new/assets/disc-brakes-cover-pUAVoyz4.png" width="1200" height="800" alt="" loading="lazy" decoding="async" />
+<span class="bl__badge bl__badge--video"><span class="bl__play" aria-hidden="true"></span>Видео · 0:59</span>          <span class="bl__meta"><time datetime="2026-11-16">16 ноября</time> · Инженерные решения</span>
+          <span class="bl__text">
+            <span class="bl__title">Дисковые тормоза: видео</span>
+            <span class="bl__excerpt">Спуск, полная цистерна. Что вас остановит?</span>
+          </span>
+        </a>
+      </li>
+      <li data-rubric="engineering" data-type="video" data-date="2026-11-16" data-bento>
+        <a class="bl__card" href="/energomash-new/blog-video-neft-pri-tormozhenii.html">
+          <img class="bl__image" src="/energomash-new/assets/oil-braking-cover-CfYGga57.png" width="1200" height="800" alt="" loading="lazy" decoding="async" />
+<span class="bl__badge bl__badge--video"><span class="bl__play" aria-hidden="true"></span>Видео · 0:52</span>          <span class="bl__meta"><time datetime="2026-11-16">16 ноября</time> · Инженерные решения</span>
+          <span class="bl__text">
+            <span class="bl__title">Цистерна тормозит. А нефть внутри?</span>
+            <span class="bl__excerpt">Что происходит с жидкостью в цистерне, когда водитель тормозит.</span>
+          </span>
+        </a>
+      </li>
+      <li data-rubric="factory-rhythm" data-type="photo" data-date="2026-11-16">
+        <a class="bl__card" href="/energomash-new/blog-foto-primer-fotoalbom.html">
+          <img class="bl__image" src="/energomash-new/assets/IMG_4530-BNHPR8zJ.webp" width="1200" height="800" alt="" loading="lazy" decoding="async" />
+<span class="bl__badge">Фото · 6</span>          <span class="bl__meta"><time datetime="2026-11-16">16 ноября</time> · Заводской ритм</span>
+          <span class="bl__text">
+            <span class="bl__title">Пример фотоальбома: техника на площадке</span>
+            <span class="bl__excerpt">Пример записи-фотоальбома: снимки с подписями, просмотр во весь экран и листание. Настоящие фото и подписи добавим по мере поступления.</span>
+          </span>
+        </a>
+      </li>
+      <li data-rubric="selection-guide" data-type="article" data-date="2026-10-17" data-bento>
         <a class="bl__card" href="/energomash-new/blog-okupaemost-cisterny.html">
-          <img class="bl__image" src="/energomash-new/assets/IMG_2134-BTuZPpRE.webp" width="1200" height="800" alt=""  decoding="async" />
-          <span class="bl__meta"><time datetime="2026-10-17">17 октября</time> · Гид по подбору</span>
+          <img class="bl__image" src="/energomash-new/assets/blog-tanker-payback-jA7AKl2O.png" width="1200" height="800" alt="" loading="lazy" decoding="async" />
+          <span class="bl__meta"><time datetime="2026-10-17">17 октября</time> · Гид по подбору</span>
           <span class="bl__text">
             <span class="bl__title">Окупаемость цистерны: как посчитать до покупки</span>
             <span class="bl__excerpt">Из чего состоит расчёт, пример с цифрами и параметры, которые сильнее всего меняют срок окупаемости.</span>
           </span>
         </a>
       </li>
-      <li data-rubric="selection-guide">
+      <li data-rubric="selection-guide" data-type="article" data-date="2026-10-16" data-bento>
         <a class="bl__card" href="/energomash-new/blog-kak-vybrat-polupricep-cisternu-dlya-nefteproduktov.html">
           <img class="bl__image" src="/energomash-new/assets/IMG_2128-J3Jms6R7.webp" width="1200" height="800" alt="" loading="lazy" decoding="async" />
-          <span class="bl__meta"><time datetime="2026-10-16">16 октября</time> · Гид по подбору</span>
+          <span class="bl__meta"><time datetime="2026-10-16">16 октября</time> · Гид по подбору</span>
           <span class="bl__text">
             <span class="bl__title">Как выбрать полуприцеп-цистерну для нефтепродуктов: чек-лист</span>
             <span class="bl__excerpt">Девять шагов от продуктов и маршрутов до оплаты: что проверить, чтобы не ошибиться с объёмом, секциями, наливом и допусками.</span>
           </span>
         </a>
       </li>
-      <li data-rubric="selection-guide">
+      <li data-rubric="selection-guide" data-type="article" data-date="2026-10-15" data-bento>
         <a class="bl__card" href="/energomash-new/blog-cisterna-dlya-pitevoy-vody-trebovaniya.html">
-          <img class="bl__image" src="/energomash-new/assets/IMG_4997-BRaxziQU.webp" width="1200" height="800" alt="" loading="lazy" decoding="async" />
-          <span class="bl__meta"><time datetime="2026-10-15">15 октября</time> · Гид по подбору</span>
+          <img class="bl__image" src="/energomash-new/assets/drinking-water-cuUNiRXb.webp" width="1200" height="800" alt="" loading="lazy" decoding="async" />
+          <span class="bl__meta"><time datetime="2026-10-15">15 октября</time> · Гид по подбору</span>
           <span class="bl__text">
             <span class="bl__title">Цистерна для питьевой воды: материал, подготовка и документы</span>
             <span class="bl__excerpt">Какая внутренняя поверхность допустима, как мыть и дезинфицировать цистерну и какие документы держать под рукой.</span>
           </span>
         </a>
       </li>
-      <li data-rubric="news">
+      <li data-rubric="news" data-type="article" data-date="2026-10-14" data-bento>
         <a class="bl__card" href="/energomash-new/blog-subsidiya-do-30-noyabrya.html">
           <img class="bl__image" src="/energomash-new/assets/20200924_144531-ByNsMJa8.webp" width="1200" height="800" alt="" loading="lazy" decoding="async" />
-          <span class="bl__meta"><time datetime="2026-10-14">14 октября</time> · Новости и акции</span>
+          <span class="bl__meta"><time datetime="2026-10-14">14 октября</time> · Новости и акции</span>
           <span class="bl__text">
-            <span class="bl__title">Субсидия на технику Энергомаш: что успеть до 30 ноября 2026</span>
-            <span class="bl__excerpt">10% стоимости и до 500 000 ₽ на единицу: условия программы, сроки и порядок оформления через лизинг.</span>
+            <span class="bl__title">Субсидия на технику Энергомаш: что успеть до 30 ноября 2026</span>
+            <span class="bl__excerpt">10% стоимости и до 500 000 ₽ на единицу: условия программы, сроки и порядок оформления через лизинг.</span>
           </span>
         </a>
       </li>
-      <li data-rubric="selection-guide">
+      <li data-rubric="selection-guide" data-type="article" data-date="2026-10-13">
         <a class="bl__card" href="/energomash-new/blog-lizing-cisterny-dokumenty-i-raschet.html">
           <img class="bl__image" src="/energomash-new/assets/IMG_4525-CNKqw75P.webp" width="1200" height="800" alt="" loading="lazy" decoding="async" />
-          <span class="bl__meta"><time datetime="2026-10-13">13 октября</time> · Гид по подбору</span>
+          <span class="bl__meta"><time datetime="2026-10-13">13 октября</time> · Гид по подбору</span>
           <span class="bl__text">
             <span class="bl__title">Лизинг цистерны: документы, аванс и расчёт переплаты</span>
             <span class="bl__excerpt">Из чего состоит платёж, как сравнить предложения лизинговых компаний и какие документы подготовить заранее.</span>
           </span>
         </a>
       </li>
-      <li data-rubric="selection-guide">
+      <li data-rubric="selection-guide" data-type="article" data-date="2026-10-12">
         <a class="bl__card" href="/energomash-new/blog-vakuumnaya-cisterna-ili-vakuumnaya-mashina.html">
           <img class="bl__image" src="/energomash-new/assets/IMG_5052-CWDJ5jtM.webp" width="1200" height="800" alt="" loading="lazy" decoding="async" />
-          <span class="bl__meta"><time datetime="2026-10-12">12 октября</time> · Гид по подбору</span>
+          <span class="bl__meta"><time datetime="2026-10-12">12 октября</time> · Гид по подбору</span>
           <span class="bl__text">
             <span class="bl__title">Вакуумная цистерна или вакуумная машина: в чём разница</span>
             <span class="bl__excerpt">Нефть и нефтешлам или бытовые стоки: чем отличается техника, какое исполнение нужно и как выбрать объём и шасси.</span>
           </span>
         </a>
       </li>
-      <li data-rubric="selection-guide">
+      <li data-rubric="selection-guide" data-type="article" data-date="2026-10-10">
         <a class="bl__card" href="/energomash-new/blog-avtotoplivozapravschik-ustroystvo-i-vybor.html">
           <img class="bl__image" src="/energomash-new/assets/IMG_0166-Duj2wOos.webp" width="1200" height="800" alt="" loading="lazy" decoding="async" />
-          <span class="bl__meta"><time datetime="2026-10-10">10 октября</time> · Гид по подбору</span>
+          <span class="bl__meta"><time datetime="2026-10-10">10 октября</time> · Гид по подбору</span>
           <span class="bl__text">
             <span class="bl__title">Автотопливозаправщик: из чего состоит и как выбрать</span>
             <span class="bl__excerpt">Цистерна, насос, счётчик, рукава и безопасность: как устроен АТЗ, что даёт поверка счётчика и по каким параметрам выбирать машину.</span>
           </span>
         </a>
       </li>
-      <li data-rubric="engineering">
+      <li data-rubric="engineering" data-type="article" data-date="2026-10-09">
         <a class="bl__card" href="/energomash-new/blog-cisterna-pod-tehzadanie.html">
           <img class="bl__image" src="/energomash-new/assets/DSC_0061-Cwt_tcUr.webp" width="1200" height="800" alt="" loading="lazy" decoding="async" />
-          <span class="bl__meta"><time datetime="2026-10-09">9 октября</time> · Инженерные решения</span>
+          <span class="bl__meta"><time datetime="2026-10-09">9 октября</time> · Инженерные решения</span>
           <span class="bl__text">
             <span class="bl__title">Цистерна под техническое задание: что можно менять</span>
             <span class="bl__excerpt">Объём, секции, оси, подвеска, термоизоляция, насосы и покрытия: какие параметры завод подстраивает под закупку.</span>
           </span>
         </a>
       </li>
-      <li data-rubric="engineering">
+      <li data-rubric="engineering" data-type="article" data-date="2026-10-06">
         <a class="bl__card" href="/energomash-new/blog-material-cisterny-stal-aluminiy-nerzhaveyka.html">
           <img class="bl__image" src="/energomash-new/assets/IMG_4568-DIiseGTw.webp" width="1200" height="800" alt="" loading="lazy" decoding="async" />
-          <span class="bl__meta"><time datetime="2026-10-06">6 октября</time> · Инженерные решения</span>
+          <span class="bl__meta"><time datetime="2026-10-06">6 октября</time> · Инженерные решения</span>
           <span class="bl__text">
             <span class="bl__title">Из чего делают корпус цистерны: сталь, алюминий, нержавейка</span>
             <span class="bl__excerpt">Сравнение материалов по массе, цене, стойкости и ремонту, и какие продукты подходят каждому из них.</span>
           </span>
         </a>
       </li>
-      <li data-rubric="selection-guide">
+      <li data-rubric="selection-guide" data-type="article" data-date="2026-10-02">
         <a class="bl__card" href="/energomash-new/blog-lizing-kredit-ili-pokupka.html">
           <img class="bl__image" src="/energomash-new/assets/IMG_0517-DW4k3Tb2.webp" width="1200" height="800" alt="" loading="lazy" decoding="async" />
-          <span class="bl__meta"><time datetime="2026-10-02">2 октября</time> · Гид по подбору</span>
+          <span class="bl__meta"><time datetime="2026-10-02">2 октября</time> · Гид по подбору</span>
           <span class="bl__text">
             <span class="bl__title">Лизинг, кредит или прямая покупка: как выбрать способ</span>
             <span class="bl__excerpt">Сравнение по первоначальному взносу, налогам, срокам и рискам. Что выгоднее при покупке цистерны для парка.</span>
           </span>
         </a>
       </li>
-      <li data-rubric="engineering">
+      <li data-rubric="engineering" data-type="article" data-date="2026-09-30">
         <a class="bl__card" href="/energomash-new/blog-termoizolyaciya-poliuretan-ili-minvata.html">
           <img class="bl__image" src="/energomash-new/assets/IMG_0048-BHxTke9q.webp" width="1200" height="800" alt="" loading="lazy" decoding="async" />
-          <span class="bl__meta"><time datetime="2026-09-30">30 сентября</time> · Инженерные решения</span>
+          <span class="bl__meta"><time datetime="2026-09-30">30 сентября</time> · Инженерные решения</span>
           <span class="bl__text">
             <span class="bl__title">Термоизоляция цистерны: пенополиуретан или минеральная вата</span>
             <span class="bl__excerpt">Чем отличаются два типа теплоизоляции кузова, как они ведут себя в мороз и при ремонте и какой выбрать под ваш продукт.</span>
           </span>
         </a>
       </li>
-      <li data-rubric="service-guide">
+      <li data-rubric="service-guide" data-type="article" data-date="2026-09-25">
         <a class="bl__card" href="/energomash-new/blog-garantiya-chto-pokryvaet.html">
           <img class="bl__image" src="/energomash-new/assets/IMG_3516-BEbzdbVq.webp" width="1200" height="800" alt="" loading="lazy" decoding="async" />
-          <span class="bl__meta"><time datetime="2026-09-25">25 сентября</time> · Гид по сервису</span>
+          <span class="bl__meta"><time datetime="2026-09-25">25 сентября</time> · Гид по сервису</span>
           <span class="bl__text">
             <span class="bl__title">Гарантия на технику: что покрывает завод, а что нет</span>
-            <span class="bl__excerpt">12 месяцев или 30 000 км: на что распространяется гарантия, что отвечает производитель шасси и комплектующих.</span>
+            <span class="bl__excerpt">12 месяцев или 30 000 км: на что распространяется гарантия, что отвечает производитель шасси и комплектующих.</span>
           </span>
         </a>
       </li>
-      <li data-rubric="news">
+      <li data-rubric="news" data-type="article" data-date="2026-09-22">
         <a class="bl__card" href="/energomash-new/blog-subsidiya-poshagovo.html">
           <img class="bl__image" src="/energomash-new/assets/20211020_161200-BWV9Oeoh.webp" width="1200" height="800" alt="" loading="lazy" decoding="async" />
-          <span class="bl__meta"><time datetime="2026-09-22">22 сентября</time> · Новости и акции</span>
+          <span class="bl__meta"><time datetime="2026-09-22">22 сентября</time> · Новости и акции</span>
           <span class="bl__text">
             <span class="bl__title">Как оформить технику по субсидии: порядок действий</span>
             <span class="bl__excerpt">От выбора модели до перечисления субсидии: кто участвует, какие документы нужны и где чаще всего теряется время.</span>
           </span>
         </a>
       </li>
-      <li data-rubric="transport-safety">
+      <li data-rubric="transport-safety" data-type="article" data-date="2026-09-18">
         <a class="bl__card" href="/energomash-new/blog-dopog-i-reglamenty.html">
           <img class="bl__image" src="/energomash-new/assets/IMG_4210-BppDvYod.webp" width="1200" height="800" alt="" loading="lazy" decoding="async" />
-          <span class="bl__meta"><time datetime="2026-09-18">18 сентября</time> · Транспортная безопасность</span>
+          <span class="bl__meta"><time datetime="2026-09-18">18 сентября</time> · Транспортная безопасность</span>
           <span class="bl__text">
             <span class="bl__title">ДОПОГ и регламенты: что нужно для перевозки нефтепродуктов</span>
             <span class="bl__excerpt">Допуск транспортного средства, оборудование, маркировка и документы. Что проверяют на дороге и при загрузке.</span>
           </span>
         </a>
       </li>
-      <li data-rubric="engineering">
+      <li data-rubric="engineering" data-type="article" data-date="2026-09-17">
         <a class="bl__card" href="/energomash-new/blog-podveska-ressornaya-ili-pnevmaticheskaya.html">
           <img class="bl__image" src="/energomash-new/assets/IMG_0232-YTR3ui8Y.webp" width="1200" height="800" alt="" loading="lazy" decoding="async" />
-          <span class="bl__meta"><time datetime="2026-09-17">17 сентября</time> · Инженерные решения</span>
+          <span class="bl__meta"><time datetime="2026-09-17">17 сентября</time> · Инженерные решения</span>
           <span class="bl__text">
             <span class="bl__title">Рессорная или пневматическая подвеска: различия и преимущества</span>
             <span class="bl__excerpt">Как подвеска влияет на ресурс шин, сохранность груза, обслуживание и стоимость владения полуприцепа-цистерны.</span>
           </span>
         </a>
       </li>
-      <li data-rubric="factory-rhythm">
+      <li data-rubric="factory-rhythm" data-type="article" data-date="2026-09-12">
         <a class="bl__card" href="/energomash-new/blog-put-zakaza.html">
-          <img class="bl__image" src="/energomash-new/assets/IMG_4443-DAYbQ_H2.webp" width="1200" height="800" alt="" loading="lazy" decoding="async" />
-          <span class="bl__meta"><time datetime="2026-09-12">12 сентября</time> · Заводской ритм</span>
+          <img class="bl__image" src="/energomash-new/assets/IMG_4443_0-DAYbQ_H2.webp" width="1200" height="800" alt="" loading="lazy" decoding="async" />
+          <span class="bl__meta"><time datetime="2026-09-12">12 сентября</time> · Заводской ритм</span>
           <span class="bl__text">
             <span class="bl__title">Путь заказа: от заявки до отгрузки</span>
             <span class="bl__excerpt">Пять шагов, из которых состоит покупка: заявка, подбор, оплата или лизинг, отгрузка и документы. Что происходит на каждом.</span>
           </span>
         </a>
       </li>
-      <li data-rubric="selection-guide">
+      <li data-rubric="selection-guide" data-type="article" data-date="2026-09-10">
         <a class="bl__card" href="/energomash-new/blog-shiny-magistralnye-ili-vnedorozhnye.html">
           <img class="bl__image" src="/energomash-new/assets/IMG_1723-Dg00HFql.webp" width="1200" height="800" alt="" loading="lazy" decoding="async" />
-          <span class="bl__meta"><time datetime="2026-09-10">10 сентября</time> · Гид по подбору</span>
+          <span class="bl__meta"><time datetime="2026-09-10">10 сентября</time> · Гид по подбору</span>
           <span class="bl__text">
             <span class="bl__title">Магистральные и внедорожные шины: различия и преимущества</span>
             <span class="bl__excerpt">Рисунок протектора, размер, нагрузка и цена: какие шины ставить на цистерну по дорогам общего пользования и по промыслам.</span>
           </span>
         </a>
       </li>
-      <li data-rubric="events">
+      <li data-rubric="events" data-type="article" data-date="2026-09-05">
         <a class="bl__card" href="/energomash-new/blog-kak-stat-dilerom.html">
           <img class="bl__image" src="/energomash-new/assets/IMG_4522-b-o-XEfl.webp" width="1200" height="800" alt="" loading="lazy" decoding="async" />
-          <span class="bl__meta"><time datetime="2026-09-05">5 сентября</time> · Мероприятия</span>
+          <span class="bl__meta"><time datetime="2026-09-05">5 сентября</time> · Мероприятия</span>
           <span class="bl__text">
             <span class="bl__title">Как стать дилером завода</span>
             <span class="bl__excerpt">Для кого подходит дилерская программа, какие документы и условия потребуются, как проходит запуск партнёрства.</span>
           </span>
         </a>
       </li>
-      <li data-rubric="selection-guide">
+      <li data-rubric="selection-guide" data-type="article" data-date="2026-09-03">
         <a class="bl__card" href="/energomash-new/blog-tormoza-barabannye-ili-diskovye.html">
           <img class="bl__image" src="/energomash-new/assets/IMG_2140-DsdQRHyE.webp" width="1200" height="800" alt="" loading="lazy" decoding="async" />
-          <span class="bl__meta"><time datetime="2026-09-03">3 сентября</time> · Гид по подбору</span>
+          <span class="bl__meta"><time datetime="2026-09-03">3 сентября</time> · Гид по подбору</span>
           <span class="bl__text">
             <span class="bl__title">Барабанные и дисковые тормоза: что выбрать для цистерны</span>
             <span class="bl__excerpt">Как работают оба типа, где сильнее нагрев, чем отличается обслуживание и когда дисковые тормоза окупаются.</span>
           </span>
         </a>
       </li>
-      <li data-rubric="transport-safety">
+      <li data-rubric="transport-safety" data-type="article" data-date="2026-08-29">
         <a class="bl__card" href="/energomash-new/blog-zazemlenie-i-staticheskoe-electrichestvo.html">
           <img class="bl__image" src="/energomash-new/assets/IMG_4230-CwJZeKhu.webp" width="1200" height="800" alt="" loading="lazy" decoding="async" />
-          <span class="bl__meta"><time datetime="2026-08-29">29 августа</time> · Транспортная безопасность</span>
+          <span class="bl__meta"><time datetime="2026-08-29">29 августа</time> · Транспортная безопасность</span>
           <span class="bl__text">
             <span class="bl__title">Заземление и статическое электричество при наливе и сливе</span>
             <span class="bl__excerpt">Откуда берётся заряд, чем он опасен для топлива и как правильно заземлять цистерну на нефтебазе и на площадке.</span>
           </span>
         </a>
       </li>
-      <li data-rubric="engineering">
+      <li data-rubric="engineering" data-type="article" data-date="2026-08-26">
         <a class="bl__card" href="/energomash-new/blog-nizhniy-nalivi-rekuperaciya-parov.html">
           <img class="bl__image" src="/energomash-new/assets/IMG_0361-DDkGv3Ys.webp" width="1200" height="800" alt="" loading="lazy" decoding="async" />
-          <span class="bl__meta"><time datetime="2026-08-26">26 августа</time> · Инженерные решения</span>
+          <span class="bl__meta"><time datetime="2026-08-26">26 августа</time> · Инженерные решения</span>
           <span class="bl__text">
             <span class="bl__title">Нижний налив и рекуперация паров: как устроены и зачем нужны</span>
             <span class="bl__excerpt">Сухоразъёмные муфты, донные клапаны и газоуравнительная система: что требуют нефтебазы и как это собирается на цистерне.</span>
           </span>
         </a>
       </li>
-      <li data-rubric="experience">
+      <li data-rubric="experience" data-type="article" data-date="2026-08-22">
         <a class="bl__card" href="/energomash-new/blog-grsi-i-arshin.html">
           <img class="bl__image" src="/energomash-new/assets/IMG_4557-BccXQUKb.webp" width="1200" height="800" alt="" loading="lazy" decoding="async" />
-          <span class="bl__meta"><time datetime="2026-08-22">22 августа</time> · Опыт эксплуатации</span>
+          <span class="bl__meta"><time datetime="2026-08-22">22 августа</time> · Опыт эксплуатации</span>
           <span class="bl__text">
             <span class="bl__title">ГРСИ и «Аршин»: зачем нужны и как проверить цистерну</span>
             <span class="bl__excerpt">Сертификат типа, реестр средств измерений и данные поверки: что смотреть покупателю и эксплуатанту для коммерческого учёта.</span>
           </span>
         </a>
       </li>
-      <li data-rubric="selection-guide">
+      <li data-rubric="selection-guide" data-type="article" data-date="2026-08-19">
         <a class="bl__card" href="/energomash-new/blog-kak-vybrat-ssu.html">
           <img class="bl__image" src="/energomash-new/assets/IMG_2765-BPGGy0Qt.webp" width="1200" height="800" alt="" loading="lazy" decoding="async" />
-          <span class="bl__meta"><time datetime="2026-08-19">19 августа</time> · Гид по подбору</span>
+          <span class="bl__meta"><time datetime="2026-08-19">19 августа</time> · Гид по подбору</span>
           <span class="bl__text">
             <span class="bl__title">Как выбрать ССУ: высота, нагрузка и совместимость с тягачом</span>
             <span class="bl__excerpt">Почему высота седельно-сцепного устройства важна для устойчивости и износа и как проверить совместимость до покупки.</span>
           </span>
         </a>
       </li>
-      <li data-rubric="service-guide">
+      <li data-rubric="service-guide" data-type="article" data-date="2026-08-12">
         <a class="bl__card" href="/energomash-new/blog-to-cisterny-chto-i-kogda.html">
           <img class="bl__image" src="/energomash-new/assets/IMG_3644-DbuYLkil.webp" width="1200" height="800" alt="" loading="lazy" decoding="async" />
-          <span class="bl__meta"><time datetime="2026-08-12">12 августа</time> · Гид по сервису</span>
+          <span class="bl__meta"><time datetime="2026-08-12">12 августа</time> · Гид по сервису</span>
           <span class="bl__text">
             <span class="bl__title">Техническое обслуживание цистерны: что проверять и когда</span>
             <span class="bl__excerpt">Перечень регулярных работ по ходовой части, тормозам, ССУ и оборудованию кузова. Как не пропустить важное.</span>
           </span>
         </a>
       </li>
-      <li data-rubric="selection-guide">
+      <li data-rubric="selection-guide" data-type="article" data-date="2026-08-05">
         <a class="bl__card" href="/energomash-new/blog-kak-vybrat-obem-i-sekcii.html">
           <img class="bl__image" src="/energomash-new/assets/IMG_2925-C-dkIdw5.webp" width="1200" height="800" alt="" loading="lazy" decoding="async" />
-          <span class="bl__meta"><time datetime="2026-08-05">5 августа</time> · Гид по подбору</span>
+          <span class="bl__meta"><time datetime="2026-08-05">5 августа</time> · Гид по подбору</span>
           <span class="bl__text">
             <span class="bl__title">Как выбрать объём и количество секций цистерны</span>
             <span class="bl__excerpt">Допустимые нагрузки, перевозка нескольких продуктов, гидроудары в частично заполненной секции и экономика рейса.</span>
           </span>
         </a>
       </li>
-      <li data-rubric="service-guide">
+      <li data-rubric="service-guide" data-type="article" data-date="2026-07-28">
         <a class="bl__card" href="/energomash-new/blog-zimnyaya-ekspluataciya-cisterny.html">
           <img class="bl__image" src="/energomash-new/assets/IMG_4164_0-wUi6jf-A.webp" width="1200" height="800" alt="" loading="lazy" decoding="async" />
-          <span class="bl__meta"><time datetime="2026-07-28">28 июля</time> · Гид по сервису</span>
+          <span class="bl__meta"><time datetime="2026-07-28">28 июля</time> · Гид по сервису</span>
           <span class="bl__text">
             <span class="bl__title">Зимняя эксплуатация цистерны: что сделать до морозов</span>
             <span class="bl__excerpt">Пневмосистема, подогрев продукта, арматура и слив: чек-лист подготовки к зиме и частые причины зимних отказов.</span>
           </span>
         </a>
       </li>
-      <li data-rubric="transport-safety">
+      <li data-rubric="transport-safety" data-type="article" data-date="2026-07-21">
         <a class="bl__card" href="/energomash-new/blog-volnorezy-i-ustoychivost-cisterny.html">
           <img class="bl__image" src="/energomash-new/assets/IMG_4428-hpv8O7hz.webp" width="1200" height="800" alt="" loading="lazy" decoding="async" />
-          <span class="bl__meta"><time datetime="2026-07-21">21 июля</time> · Транспортная безопасность</span>
+          <span class="bl__meta"><time datetime="2026-07-21">21 июля</time> · Транспортная безопасность</span>
           <span class="bl__text">
             <span class="bl__title">Волнорезы и устойчивость цистерны на дороге</span>
             <span class="bl__excerpt">Как перегородки гасят удары жидкости при торможении и поворотах и почему не стоит возить частично заполненную секцию.</span>
           </span>
         </a>
       </li>
-      <li data-rubric="factory-rhythm">
+      <li data-rubric="factory-rhythm" data-type="article" data-date="2026-07-14">
         <a class="bl__card" href="/energomash-new/blog-kak-delaetsya-cisterna.html">
           <img class="bl__image" src="/energomash-new/assets/IMG_4492-BJBtyzEn.webp" width="1200" height="800" alt="" loading="lazy" decoding="async" />
-          <span class="bl__meta"><time datetime="2026-07-14">14 июля</time> · Заводской ритм</span>
+          <span class="bl__meta"><time datetime="2026-07-14">14 июля</time> · Заводской ритм</span>
           <span class="bl__text">
             <span class="bl__title">Как делается цистерна: этапы изготовления</span>
             <span class="bl__excerpt">От раскроя металла до покраски: основные операции производства кузова и сборки на раме или шасси.</span>
           </span>
         </a>
       </li>
-      <li data-rubric="experience">
+      <li data-rubric="experience" data-type="article" data-date="2026-07-10">
         <a class="bl__card" href="/energomash-new/blog-tipichnye-oshibki-ekspluatacii.html">
           <img class="bl__image" src="/energomash-new/assets/IMG_4620_0-DuFXtJGZ.webp" width="1200" height="800" alt="" loading="lazy" decoding="async" />
-          <span class="bl__meta"><time datetime="2026-07-10">10 июля</time> · Опыт эксплуатации</span>
+          <span class="bl__meta"><time datetime="2026-07-10">10 июля</time> · Опыт эксплуатации</span>
           <span class="bl__text">
             <span class="bl__title">Типичные ошибки при эксплуатации цистерн</span>
             <span class="bl__excerpt">Перегруз осей, неполные секции, пропущенное обслуживание и другие ошибки, которые сокращают срок службы техники.</span>
           </span>
         </a>
       </li>
-      <li data-rubric="events">
+      <li data-rubric="events" data-type="article" data-date="2026-07-07">
         <a class="bl__card" href="/energomash-new/blog-priemka-tehniki-na-zavode.html">
           <img class="bl__image" src="/energomash-new/assets/IMG_4535-CUEh1fO0.webp" width="1200" height="800" alt="" loading="lazy" decoding="async" />
-          <span class="bl__meta"><time datetime="2026-07-07">7 июля</time> · Мероприятия</span>
+          <span class="bl__meta"><time datetime="2026-07-07">7 июля</time> · Мероприятия</span>
           <span class="bl__text">
             <span class="bl__title">Приёмка техники на заводе: что проверить покупателю</span>
             <span class="bl__excerpt">Список проверок при приёмке: комплектность, документы, лакокрасочное покрытие, ходовая и оборудование. Как оформляется акт.</span>
           </span>
         </a>
       </li>
-      <li data-rubric="factory-rhythm">
+      <li data-rubric="factory-rhythm" data-type="article" data-date="2026-06-30">
         <a class="bl__card" href="/energomash-new/blog-kontrol-kachestva-i-ispytaniya.html">
-          <img class="bl__image" src="/energomash-new/assets/IMG_4509-BMqOTuE_.webp" width="1200" height="800" alt="" loading="lazy" decoding="async" />
-          <span class="bl__meta"><time datetime="2026-06-30">30 июня</time> · Заводской ритм</span>
+          <img class="bl__image" src="/energomash-new/assets/IMG_4509_1-BMqOTuE_.webp" width="1200" height="800" alt="" loading="lazy" decoding="async" />
+          <span class="bl__meta"><time datetime="2026-06-30">30 июня</time> · Заводской ритм</span>
           <span class="bl__text">
             <span class="bl__title">Контроль качества и испытания цистерны перед отгрузкой</span>
             <span class="bl__excerpt">Проверка сварных швов, герметичности, работы арматуры и ходовой части. Что входит в приёмку и какие документы выдают.</span>
           </span>
         </a>
       </li>
-      <li data-rubric="experience">
+      <li data-rubric="experience" data-type="article" data-date="2026-06-24">
         <a class="bl__card" href="/energomash-new/blog-srok-sluzhby-i-modernizaciya.html">
           <img class="bl__image" src="/energomash-new/assets/IMG_5376-GSsxEdv5.webp" width="1200" height="800" alt="" loading="lazy" decoding="async" />
-          <span class="bl__meta"><time datetime="2026-06-24">24 июня</time> · Опыт эксплуатации</span>
+          <span class="bl__meta"><time datetime="2026-06-24">24 июня</time> · Опыт эксплуатации</span>
           <span class="bl__text">
             <span class="bl__title">Срок службы и модернизация цистерны</span>
             <span class="bl__excerpt">Что определяет ресурс кузова и ходовой, когда выгоднее ремонт, а когда замена оборудования или всей техники.</span>
           </span>
         </a>
       </li>
-      <li data-rubric="selection-guide">
+      <li data-rubric="selection-guide" data-type="article" data-date="2026-06-17">
         <a class="bl__card" href="/energomash-new/blog-iz-chego-skladyvaetsya-cena-cisterny.html">
           <img class="bl__image" src="/energomash-new/assets/IMG_5527-PXPoa-Ti.webp" width="1200" height="800" alt="" loading="lazy" decoding="async" />
-          <span class="bl__meta"><time datetime="2026-06-17">17 июня</time> · Гид по подбору</span>
+          <span class="bl__meta"><time datetime="2026-06-17">17 июня</time> · Гид по подбору</span>
           <span class="bl__text">
             <span class="bl__title">Из чего складывается цена цистерны</span>
             <span class="bl__excerpt">Какие параметры формируют стоимость полуприцепа-цистерны и автоцистерны: кузов, ходовая часть, оборудование, допуск и способ покупки.</span>
           </span>
         </a>
       </li>
-      <li data-rubric="selection-guide">
+      <li data-rubric="selection-guide" data-type="article" data-date="2026-06-10">
         <a class="bl__card" href="/energomash-new/blog-kak-podobrat-tyagach-dlya-polupricepa-cisterny.html">
           <img class="bl__image" src="/energomash-new/assets/IMG_8925-CEiKmaMs.webp" width="1200" height="800" alt="" loading="lazy" decoding="async" />
-          <span class="bl__meta"><time datetime="2026-06-10">10 июня</time> · Гид по подбору</span>
+          <span class="bl__meta"><time datetime="2026-06-10">10 июня</time> · Гид по подбору</span>
           <span class="bl__text">
             <span class="bl__title">Как подобрать тягач для полуприцепа-цистерны</span>
             <span class="bl__excerpt">Какие параметры сверить: высота седла и ССУ, нагрузка, допустимая масса, тормоза и пневмосистема, шкворень, подвеска.</span>
           </span>
         </a>
       </li>
-      <li data-rubric="transport-safety">
+      <li data-rubric="transport-safety" data-type="article" data-date="2026-06-03">
         <a class="bl__card" href="/energomash-new/blog-ottc-i-elektronnyy-ptc-na-cisternu.html">
           <img class="bl__image" src="/energomash-new/assets/IMG_9324-In3mased.webp" width="1200" height="800" alt="" loading="lazy" decoding="async" />
-          <span class="bl__meta"><time datetime="2026-06-03">3 июня</time> · Транспортная безопасность</span>
+          <span class="bl__meta"><time datetime="2026-06-03">3 июня</time> · Транспортная безопасность</span>
           <span class="bl__text">
             <span class="bl__title">ОТТС и электронный ПТС на цистерну: как оформить</span>
             <span class="bl__excerpt">Что такое ОТТС и ЭПТС, какие документы нужны для регистрации цистерны и допуска на перевозку опасных грузов.</span>
           </span>
         </a>
       </li>
-      <li data-rubric="service-guide">
+      <li data-rubric="service-guide" data-type="article" data-date="2026-05-27">
         <a class="bl__card" href="/energomash-new/blog-myka-i-degazaciya-cisterny.html">
           <img class="bl__image" src="/energomash-new/assets/IMG_9468-B2IybBbm.webp" width="1200" height="800" alt="" loading="lazy" decoding="async" />
-          <span class="bl__meta"><time datetime="2026-05-27">27 мая</time> · Гид по сервису</span>
+          <span class="bl__meta"><time datetime="2026-05-27">27 мая</time> · Гид по сервису</span>
           <span class="bl__text">
             <span class="bl__title">Мойка и дегазация цистерны при смене продукта</span>
             <span class="bl__excerpt">Как очищать цистерну: зачистка, дегазация нефтепродуктов, мойка для воды и пищевых жидкостей, меры безопасности.</span>
           </span>
         </a>
       </li>
-      <li data-rubric="transport-safety">
+      <li data-rubric="transport-safety" data-type="article" data-date="2026-05-20">
         <a class="bl__card" href="/energomash-new/blog-osevye-nagruzki-i-dopustimaya-massa.html">
           <img class="bl__image" src="/energomash-new/assets/IMG_9667-C9vihbqN.webp" width="1200" height="800" alt="" loading="lazy" decoding="async" />
-          <span class="bl__meta"><time datetime="2026-05-20">20 мая</time> · Транспортная безопасность</span>
+          <span class="bl__meta"><time datetime="2026-05-20">20 мая</time> · Транспортная безопасность</span>
           <span class="bl__text">
             <span class="bl__title">Осевые нагрузки и допустимая масса автопоезда</span>
             <span class="bl__excerpt">Как рассчитать допустимую загрузку цистерны: масса автопоезда, нагрузка на оси, плотность продукта, примеры расчёта.</span>
           </span>
         </a>
       </li>
-      <li data-rubric="selection-guide">
+      <li data-rubric="selection-guide" data-type="article" data-date="2026-05-13">
         <a class="bl__card" href="/energomash-new/blog-benzovoz-ili-avtocisterna-chto-vybrat.html">
           <img class="bl__image" src="/energomash-new/assets/IMG_9904_0-aCo_an_K.webp" width="1200" height="800" alt="" loading="lazy" decoding="async" />
-          <span class="bl__meta"><time datetime="2026-05-13">13 мая</time> · Гид по подбору</span>
+          <span class="bl__meta"><time datetime="2026-05-13">13 мая</time> · Гид по подбору</span>
           <span class="bl__text">
             <span class="bl__title">Бензовоз или автоцистерна: что выбрать для доставки топлива</span>
             <span class="bl__excerpt">Сравнение полуприцепа-цистерны и автоцистерны на шасси по объёму, тяге, насосу, манёвренности и стоимости тонны груза.</span>
@@ -923,87 +1027,7 @@ aria-current="page"        >Блог</a>
 
 </div>
     </main>
-
-<section class="request" id="request" aria-labelledby="request-title" data-chapter="Заявка">
-  <div class="request__photo">
-    <div class="request__intro">
-      <h2 class="section-title request__title" id="request-title" data-split>Расскажите<br />о задаче</h2>
-      <div class="request__contact">
-        <p class="request__lead">Какой груз возите, на каком шасси и в каком регионе работаете. Подберём модель и пришлём предложение с ценой и сроками.</p>
-        <ul class="request__contacts">
-          <li><a class="request__phone" href="tel:88001012200">8 (800) 101-22-00</a></li>
-          <li><a class="request__mail" href="mailto:1@bik55.ru">1@bik55.ru</a></li>
-        </ul>
-      </div>
-    </div>
-  </div>
-  <div class="request__panel">
-    <form class="request__form" action="#" method="post" novalidate data-request-form>
-        <input type="hidden" name="kind" value="request" />
-        <input type="hidden" name="model" value="" />
-        <fieldset class="request__group">
-          <legend class="request__legend">Тип техники</legend>
-          <div class="opts">
-              <label class="opt">
-                <input class="opt__input" type="radio" name="type" value="semitrailer" />
-                <span class="opt__label">Полуприцеп-цистерна</span>
-              </label>
-              <label class="opt">
-                <input class="opt__input" type="radio" name="type" value="chassis" />
-                <span class="opt__label">Автоцистерна</span>
-              </label>
-          </div>
-        </fieldset>
-        <fieldset class="request__group">
-          <legend class="request__legend">Что возите</legend>
-          <div class="opts">
-            
-              <label class="opt">
-                <input class="opt__input" type="checkbox" name="cargo" value="Тёмные нефтепродукты" />
-                <span class="opt__label">Тёмные нефтепродукты</span>
-              </label>
-              <label class="opt">
-                <input class="opt__input" type="checkbox" name="cargo" value="Светлые нефтепродукты" />
-                <span class="opt__label">Светлые нефтепродукты</span>
-              </label>
-              <label class="opt">
-                <input class="opt__input" type="checkbox" name="cargo" value="Техническая вода" />
-                <span class="opt__label">Техническая вода</span>
-              </label>
-              <label class="opt">
-                <input class="opt__input" type="checkbox" name="cargo" value="Пищевые жидкости" />
-                <span class="opt__label">Пищевые жидкости</span>
-              </label>
-          </div>
-        </fieldset>
-        <div class="request__fields">
-          <label class="field">
-            <span class="field__label">Имя</span>
-            <input class="field__control" type="text" name="name" autocomplete="name" />
-          </label>
-          <label class="field">
-            <span class="field__label">Телефон <span aria-hidden="true">*</span></span>
-            <input class="field__control" type="tel" name="phone" inputmode="tel" autocomplete="tel" placeholder="+7 (___) ___-__-__" required aria-describedby="request-phone-error" />
-            <span class="field__error" id="request-phone-error" hidden data-error="phone">Укажите телефон, чтобы мы могли перезвонить</span>
-          </label>
-          <label class="field field--wide">
-            <span class="field__label">Задача</span>
-            <textarea class="field__control field__control--area" name="comment" rows="2" placeholder="Объём, шасси, регион"></textarea>
-          </label>
-        </div>
-        <div class="request__footer">
-          <label class="check">
-            <input class="check__input" type="checkbox" name="consent" required />
-            <span class="check__box" aria-hidden="true"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M5 12.5l4.5 4.5L19 7.5" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="square"/></svg></span>
-            <span class="check__text">Согласен на <a href="/energomash-new/privacy.html" target="_blank" rel="noopener">обработку персональных данных</a></span>
-          </label>
-          <span class="field__error" hidden data-error="consent">Нужно согласие на обработку данных</span>
-          <button class="button" type="submit">Отправить заявку</button>
-        </div>
-        <p class="request__done" hidden data-form-done role="status">Заявка отправлена. Мы свяжемся с вами в ближайшее рабочее время.</p>
-      </form>
-  </div>
-</section>
+    
 
 <footer class="footer theme-dark" data-footer>
   <div class="footer__top container grid">
@@ -1034,8 +1058,8 @@ aria-current="page"        >Блог</a>
       <div class="footer__col">
       <h2 class="footer__title">Разделы</h2>
       <ul class="footer__list">
-        <li><a class="link-arrow" href="/energomash-new/catalog.html">Каталог</a></li>
-        <li><a class="link-arrow" href="/energomash-new/catalog.html?in-stock=1">В наличии</a></li>
+        <li><a class="link-arrow" href="/energomash-new/catalog-new.html">Каталог</a></li>
+        <li><a class="link-arrow" href="/energomash-new/catalog-new.html?in-stock=1">В наличии</a></li>
         <li><a class="link-arrow" href="/energomash-new/terms.html">Условия</a></li>
         <li><a class="link-arrow" href="/energomash-new/about.html">О заводе</a></li>
         <li><a class="link-arrow" href="/energomash-new/blog.html">Блог</a></li>
@@ -1068,7 +1092,7 @@ aria-current="page"        >Блог</a>
           </div>
           <div>
             <dt>Производство</dt>
-            <dd>Челябинская область, Мисяш, 5 км автодороги Чебаркуль-Архангельское</dd>
+            <dd>Челябинская область, Мисяш, 5 км автодороги Чебаркуль-Архангельское</dd>
           </div>
       </dl>
     </div>
@@ -1107,7 +1131,7 @@ aria-current="page"        >Блог</a>
       <svg class="icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M5 5l14 14M19 5L5 19" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="square"/></svg>
     </button>
     <div class="modal__aside">
-      <img class="modal__photo" src="/energomash-new/assets/IMG_4530-uPWfdBDv.webp" width="2400" height="1600" alt="" loading="lazy" />
+      <img class="modal__photo" src="/energomash-new/assets/IMG_4530-BNHPR8zJ.webp" width="1600" height="1067" alt="" loading="lazy" decoding="async" />
       <div class="modal__aside-in">
         <h2 class="modal__title" id="request-modal-title" data-modal-title>Заказать звонок</h2>
         <p class="modal__text" data-modal-text>

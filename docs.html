@@ -14,12 +14,21 @@
 <meta property="og:description" content="Документы на технику «Энергомаш»: ОТТС и электронный ПТС, соответствие ТР ТС 018/2011 и 032/2013, допуск ДОПОГ категории FL, ГРСИ и «Аршин». Что передаём заказчику." />    <meta property="og:image" content="https://bik55.ru/og/default.jpg" />
     <meta name="twitter:card" content="summary_large_image" />
     <meta name="theme-color" content="#fcfdfe" />
-    <link rel="icon" href="/energomash-new/src/assets/favicon.svg" type="image/svg+xml" />
+    <link rel="icon" href="/energomash-new/assets/favicon-CF6GTRpt.svg" type="image/svg+xml" />
+    <link rel="preload" href="/energomash-new/assets/oswald-cyrillic-wght-normal-C8sJyxwB.woff2" as="font" type="font/woff2" crossorigin />
+    <link rel="preload" href="/energomash-new/assets/oswald-latin-wght-normal-CzS3kehr.woff2" as="font" type="font/woff2" crossorigin />
+    <link rel="preload" href="/energomash-new/assets/manrope-cyrillic-wght-normal-Dvxsihut.woff2" as="font" type="font/woff2" crossorigin />
+    <link rel="preload" href="/energomash-new/assets/manrope-latin-wght-normal-DHIcAJRg.woff2" as="font" type="font/woff2" crossorigin />
     
     <script>
       ;(function () {
         var root = document.documentElement
         root.classList.add('js')
+        // Въезд шапки при загрузке показываем только при первом заходе за сессию: при переходах по меню она не дёргается
+        try {
+          if (sessionStorage.getItem('energomash-header-v1') === 'seen') root.setAttribute('data-header-seen', '')
+          else sessionStorage.setItem('energomash-header-v1', 'seen')
+        } catch (error) { /* storage disabled */ }
         if (root.dataset.page === 'home' && !location.hash) {
           var repeatIntro = new URLSearchParams(location.search).get('intro') === '1'
           var seenIntro = false
@@ -48,7 +57,7 @@
         "name": "Энергомаш",
         "legalName": "ООО «Предприятие по производству энергосберегающего оборудования «Энергомаш»",
         "url": "https://bik55.ru",
-        "logo": "https://bik55.ru/src/assets/images/logo.svg",
+        "logo": "https://bik55.ru/og/logo.svg",
         "email": "1@bik55.ru",
         "telephone": "+7-800-101-22-00",
         "contactPoint": [{ "@type": "ContactPoint", "telephone": "+7-800-101-22-00", "contactType": "sales", "areaServed": "RU", "availableLanguage": "Russian" }],
@@ -57,9 +66,8 @@
       }
     </script>
     <script type="module" crossorigin src="/energomash-new/assets/modulepreload-polyfill-P2Xu9kJm.js"></script>
-    <script type="module" crossorigin src="/energomash-new/assets/main-BCDo8RQd.js"></script>
-    <link rel="stylesheet" crossorigin href="/energomash-new/assets/main-QTRMr-PK.css">
-    <link rel="stylesheet" crossorigin href="/energomash-new/assets/main-CX_dJSCg.css">
+    <script type="module" crossorigin src="/energomash-new/assets/main-BBVI5FNb.js"></script>
+    <link rel="stylesheet" crossorigin href="/energomash-new/assets/main-COLcLImc.css">
   </head>
   <body class="page page--inner">
     <a class="skip-link" href="#main">Перейти к содержимому</a>
@@ -91,17 +99,17 @@
       <li class="menu__item menu__item--wide">
         <a
           class="menu__link"
-          href="/energomash-new/catalog.html"
+          href="/energomash-new/catalog-new.html"
         >Каталог</a>
           <div class="menu__dropdown">
             <div class="menu__inner menu__inner--catalog">
-              <a class="menu__lead" href="/energomash-new/catalog.html">
+              <a class="menu__lead" href="/energomash-new/catalog-new.html">
                 <span class="menu__lead-title">Каталог</span>
                 <span class="menu__lead-link">Открыть раздел <svg class="menu__arrow" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M4 12h15M13 6l6 6-6 6" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="square"/></svg></span>
               </a>
                 <div class="menu__groups">
                     <div class="menu__group">
-                      <a class="menu__group-head menu__cell" style="--i: 0" href="/energomash-new/catalog.html?type=semitrailer">
+                      <a class="menu__group-head menu__cell" style="--i: 0" href="/energomash-new/catalog-new.html?type=semitrailer">
                         <span>Полуприцепы-цистерны</span>
                         <span class="menu__group-all">Все модели <svg class="menu__arrow" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M4 12h15M13 6l6 6-6 6" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="square"/></svg></span>
                       </a>
@@ -111,29 +119,29 @@
                       </span>
                       <ul class="menu__tiles">
                           <li class="menu__cell" style="--i: 2">
-                            <a class="menu__tile" href="/energomash-new/catalog.html?type=semitrailer&amp;purpose=fuel">
+                            <a class="menu__tile" href="/energomash-new/catalog-new.html?type=semitrailer&amp;purpose=fuel">
                               <span>Для светлых нефтепродуктов</span><svg class="menu__arrow" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M4 12h15M13 6l6 6-6 6" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="square"/></svg>
                             </a>
                           </li>
                           <li class="menu__cell" style="--i: 3">
-                            <a class="menu__tile" href="/energomash-new/catalog.html?type=semitrailer&amp;purpose=oil">
+                            <a class="menu__tile" href="/energomash-new/catalog-new.html?type=semitrailer&amp;purpose=oil">
                               <span>Для тёмных нефтепродуктов</span><svg class="menu__arrow" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M4 12h15M13 6l6 6-6 6" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="square"/></svg>
                             </a>
                           </li>
                           <li class="menu__cell" style="--i: 4">
-                            <a class="menu__tile" href="/energomash-new/catalog.html?type=semitrailer&amp;purpose=tech-water">
+                            <a class="menu__tile" href="/energomash-new/catalog-new.html?type=semitrailer&amp;purpose=tech-water">
                               <span>Для технической воды</span><svg class="menu__arrow" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M4 12h15M13 6l6 6-6 6" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="square"/></svg>
                             </a>
                           </li>
                           <li class="menu__cell" style="--i: 5">
-                            <a class="menu__tile" href="/energomash-new/catalog.html?type=semitrailer&amp;purpose=vacuum">
+                            <a class="menu__tile" href="/energomash-new/catalog-new.html?type=semitrailer&amp;purpose=vacuum">
                               <span>Вакуумные</span><svg class="menu__arrow" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M4 12h15M13 6l6 6-6 6" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="square"/></svg>
                             </a>
                           </li>
                       </ul>
                     </div>
                     <div class="menu__group">
-                      <a class="menu__group-head menu__cell" style="--i: 1" href="/energomash-new/catalog.html?type=chassis">
+                      <a class="menu__group-head menu__cell" style="--i: 1" href="/energomash-new/catalog-new.html?type=chassis">
                         <span>Автоцистерны</span>
                         <span class="menu__group-all">Все модели <svg class="menu__arrow" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M4 12h15M13 6l6 6-6 6" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="square"/></svg></span>
                       </a>
@@ -143,132 +151,37 @@
                       </span>
                       <ul class="menu__tiles">
                           <li class="menu__cell" style="--i: 2">
-                            <a class="menu__tile" href="/energomash-new/catalog.html?type=chassis&amp;purpose=refueler">
+                            <a class="menu__tile" href="/energomash-new/catalog-new.html?type=chassis&amp;purpose=refueler">
                               <span>Автотопливозаправщики</span><svg class="menu__arrow" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M4 12h15M13 6l6 6-6 6" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="square"/></svg>
                             </a>
                           </li>
                           <li class="menu__cell" style="--i: 3">
-                            <a class="menu__tile" href="/energomash-new/catalog.html?type=chassis&amp;purpose=fuel">
+                            <a class="menu__tile" href="/energomash-new/catalog-new.html?type=chassis&amp;purpose=fuel">
                               <span>Для светлых нефтепродуктов</span><svg class="menu__arrow" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M4 12h15M13 6l6 6-6 6" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="square"/></svg>
                             </a>
                           </li>
                           <li class="menu__cell" style="--i: 4">
-                            <a class="menu__tile" href="/energomash-new/catalog.html?type=chassis&amp;purpose=oil">
+                            <a class="menu__tile" href="/energomash-new/catalog-new.html?type=chassis&amp;purpose=oil">
                               <span>Для тёмных нефтепродуктов</span><svg class="menu__arrow" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M4 12h15M13 6l6 6-6 6" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="square"/></svg>
                             </a>
                           </li>
                           <li class="menu__cell" style="--i: 5">
-                            <a class="menu__tile" href="/energomash-new/catalog.html?type=chassis&amp;purpose=tech-water">
+                            <a class="menu__tile" href="/energomash-new/catalog-new.html?type=chassis&amp;purpose=tech-water">
                               <span>Для технической воды</span><svg class="menu__arrow" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M4 12h15M13 6l6 6-6 6" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="square"/></svg>
                             </a>
                           </li>
                           <li class="menu__cell" style="--i: 6">
-                            <a class="menu__tile" href="/energomash-new/catalog.html?type=chassis&amp;purpose=drinking-water">
+                            <a class="menu__tile" href="/energomash-new/catalog-new.html?type=chassis&amp;purpose=drinking-water">
                               <span>Для питьевой воды</span><svg class="menu__arrow" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M4 12h15M13 6l6 6-6 6" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="square"/></svg>
                             </a>
                           </li>
                           <li class="menu__cell" style="--i: 7">
-                            <a class="menu__tile" href="/energomash-new/catalog.html?type=chassis&amp;purpose=oil-gathering">
+                            <a class="menu__tile" href="/energomash-new/catalog-new.html?type=chassis&amp;purpose=oil-gathering">
                               <span>Для сбора нефти</span><svg class="menu__arrow" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M4 12h15M13 6l6 6-6 6" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="square"/></svg>
                             </a>
                           </li>
                           <li class="menu__cell" style="--i: 8">
-                            <a class="menu__tile" href="/energomash-new/catalog.html?type=chassis&amp;purpose=municipal">
-                              <span>Коммунальные</span><svg class="menu__arrow" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M4 12h15M13 6l6 6-6 6" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="square"/></svg>
-                            </a>
-                          </li>
-                      </ul>
-                    </div>
-                </div>
-            </div>
-          </div>
-      </li>
-      <li class="menu__item menu__item--wide">
-        <a
-          class="menu__link"
-          href="/energomash-new/catalog.html?in-stock=1"
-        >В наличии</a>
-          <div class="menu__dropdown">
-            <div class="menu__inner menu__inner--catalog">
-              <a class="menu__lead" href="/energomash-new/catalog.html?in-stock=1">
-                <span class="menu__lead-title">В наличии</span>
-                <span class="menu__lead-link">Открыть раздел <svg class="menu__arrow" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M4 12h15M13 6l6 6-6 6" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="square"/></svg></span>
-              </a>
-                <div class="menu__groups">
-                    <div class="menu__group">
-                      <a class="menu__group-head menu__cell" style="--i: 0" href="/energomash-new/catalog.html?type=semitrailer&amp;in-stock=1">
-                        <span>Полуприцепы-цистерны</span>
-                        <span class="menu__group-all">Все модели <svg class="menu__arrow" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M4 12h15M13 6l6 6-6 6" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="square"/></svg></span>
-                      </a>
-                      <span class="menu__sketch menu__cell" style="--i: 1" aria-hidden="true">
-                        <span class="drawing drawing--ppc menu__sketch-base"></span>
-                        <span class="drawing drawing--ppc menu__sketch-line"></span>
-                      </span>
-                      <ul class="menu__tiles">
-                          <li class="menu__cell" style="--i: 2">
-                            <a class="menu__tile" href="/energomash-new/catalog.html?type=semitrailer&amp;purpose=fuel&amp;in-stock=1">
-                              <span>Для светлых нефтепродуктов</span><svg class="menu__arrow" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M4 12h15M13 6l6 6-6 6" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="square"/></svg>
-                            </a>
-                          </li>
-                          <li class="menu__cell" style="--i: 3">
-                            <a class="menu__tile" href="/energomash-new/catalog.html?type=semitrailer&amp;purpose=oil&amp;in-stock=1">
-                              <span>Для тёмных нефтепродуктов</span><svg class="menu__arrow" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M4 12h15M13 6l6 6-6 6" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="square"/></svg>
-                            </a>
-                          </li>
-                          <li class="menu__cell" style="--i: 4">
-                            <a class="menu__tile" href="/energomash-new/catalog.html?type=semitrailer&amp;purpose=tech-water&amp;in-stock=1">
-                              <span>Для технической воды</span><svg class="menu__arrow" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M4 12h15M13 6l6 6-6 6" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="square"/></svg>
-                            </a>
-                          </li>
-                          <li class="menu__cell" style="--i: 5">
-                            <a class="menu__tile" href="/energomash-new/catalog.html?type=semitrailer&amp;purpose=vacuum&amp;in-stock=1">
-                              <span>Вакуумные</span><svg class="menu__arrow" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M4 12h15M13 6l6 6-6 6" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="square"/></svg>
-                            </a>
-                          </li>
-                      </ul>
-                    </div>
-                    <div class="menu__group">
-                      <a class="menu__group-head menu__cell" style="--i: 1" href="/energomash-new/catalog.html?type=chassis&amp;in-stock=1">
-                        <span>Автоцистерны</span>
-                        <span class="menu__group-all">Все модели <svg class="menu__arrow" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M4 12h15M13 6l6 6-6 6" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="square"/></svg></span>
-                      </a>
-                      <span class="menu__sketch menu__cell" style="--i: 2" aria-hidden="true">
-                        <span class="drawing drawing--chassis menu__sketch-base"></span>
-                        <span class="drawing drawing--chassis menu__sketch-line"></span>
-                      </span>
-                      <ul class="menu__tiles">
-                          <li class="menu__cell" style="--i: 2">
-                            <a class="menu__tile" href="/energomash-new/catalog.html?type=chassis&amp;purpose=refueler&amp;in-stock=1">
-                              <span>Автотопливозаправщики</span><svg class="menu__arrow" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M4 12h15M13 6l6 6-6 6" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="square"/></svg>
-                            </a>
-                          </li>
-                          <li class="menu__cell" style="--i: 3">
-                            <a class="menu__tile" href="/energomash-new/catalog.html?type=chassis&amp;purpose=fuel&amp;in-stock=1">
-                              <span>Для светлых нефтепродуктов</span><svg class="menu__arrow" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M4 12h15M13 6l6 6-6 6" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="square"/></svg>
-                            </a>
-                          </li>
-                          <li class="menu__cell" style="--i: 4">
-                            <a class="menu__tile" href="/energomash-new/catalog.html?type=chassis&amp;purpose=oil&amp;in-stock=1">
-                              <span>Для тёмных нефтепродуктов</span><svg class="menu__arrow" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M4 12h15M13 6l6 6-6 6" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="square"/></svg>
-                            </a>
-                          </li>
-                          <li class="menu__cell" style="--i: 5">
-                            <a class="menu__tile" href="/energomash-new/catalog.html?type=chassis&amp;purpose=tech-water&amp;in-stock=1">
-                              <span>Для технической воды</span><svg class="menu__arrow" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M4 12h15M13 6l6 6-6 6" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="square"/></svg>
-                            </a>
-                          </li>
-                          <li class="menu__cell" style="--i: 6">
-                            <a class="menu__tile" href="/energomash-new/catalog.html?type=chassis&amp;purpose=drinking-water&amp;in-stock=1">
-                              <span>Для питьевой воды</span><svg class="menu__arrow" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M4 12h15M13 6l6 6-6 6" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="square"/></svg>
-                            </a>
-                          </li>
-                          <li class="menu__cell" style="--i: 7">
-                            <a class="menu__tile" href="/energomash-new/catalog.html?type=chassis&amp;purpose=oil-gathering&amp;in-stock=1">
-                              <span>Для сбора нефти</span><svg class="menu__arrow" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M4 12h15M13 6l6 6-6 6" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="square"/></svg>
-                            </a>
-                          </li>
-                          <li class="menu__cell" style="--i: 8">
-                            <a class="menu__tile" href="/energomash-new/catalog.html?type=chassis&amp;purpose=municipal&amp;in-stock=1">
+                            <a class="menu__tile" href="/energomash-new/catalog-new.html?type=chassis&amp;purpose=municipal">
                               <span>Коммунальные</span><svg class="menu__arrow" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M4 12h15M13 6l6 6-6 6" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="square"/></svg>
                             </a>
                           </li>
@@ -347,8 +260,8 @@
                       </a>
                     </li>
                     <li class="menu__cell" style="--i: 2">
-                      <a class="menu__tile" href="/energomash-new/guide.html">
-                        <span>Как выбрать цистерну</span><svg class="menu__arrow" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M4 12h15M13 6l6 6-6 6" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="square"/></svg>
+                      <a class="menu__tile" href="/energomash-new/reviews.html">
+                        <span>Отзывы</span><svg class="menu__arrow" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M4 12h15M13 6l6 6-6 6" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="square"/></svg>
                       </a>
                     </li>
                     <li class="menu__cell" style="--i: 3">
@@ -413,26 +326,31 @@
                       </a>
                     </li>
                     <li class="menu__cell" style="--i: 3">
+                      <a class="menu__tile" href="/energomash-new/guide.html">
+                        <span>Как выбрать цистерну</span><svg class="menu__arrow" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M4 12h15M13 6l6 6-6 6" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="square"/></svg>
+                      </a>
+                    </li>
+                    <li class="menu__cell" style="--i: 4">
                       <a class="menu__tile" href="/energomash-new/blog.html?rubric=service-guide">
                         <span>Гид по сервису</span><svg class="menu__arrow" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M4 12h15M13 6l6 6-6 6" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="square"/></svg>
                       </a>
                     </li>
-                    <li class="menu__cell" style="--i: 4">
+                    <li class="menu__cell" style="--i: 5">
                       <a class="menu__tile" href="/energomash-new/blog.html?rubric=transport-safety">
                         <span>Транспортная безопасность</span><svg class="menu__arrow" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M4 12h15M13 6l6 6-6 6" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="square"/></svg>
                       </a>
                     </li>
-                    <li class="menu__cell" style="--i: 5">
+                    <li class="menu__cell" style="--i: 6">
                       <a class="menu__tile" href="/energomash-new/blog.html?rubric=factory-rhythm">
                         <span>Заводской ритм</span><svg class="menu__arrow" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M4 12h15M13 6l6 6-6 6" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="square"/></svg>
                       </a>
                     </li>
-                    <li class="menu__cell" style="--i: 6">
+                    <li class="menu__cell" style="--i: 7">
                       <a class="menu__tile" href="/energomash-new/blog.html?rubric=events">
                         <span>Мероприятия</span><svg class="menu__arrow" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M4 12h15M13 6l6 6-6 6" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="square"/></svg>
                       </a>
                     </li>
-                    <li class="menu__cell" style="--i: 7">
+                    <li class="menu__cell" style="--i: 8">
                       <a class="menu__tile" href="/energomash-new/blog.html?rubric=experience">
                         <span>Опыт эксплуатации</span><svg class="menu__arrow" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M4 12h15M13 6l6 6-6 6" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="square"/></svg>
                       </a>
@@ -477,7 +395,7 @@
       </div>
     </div>
   </div>
-  <form class="header__search container" id="site-search" action="/energomash-new/catalog.html" method="get" role="search" data-search>
+  <form class="header__search container" id="site-search" action="/energomash-new/catalog-new.html" method="get" role="search" data-search>
     <div class="header__search-inner">
       <label class="visually-hidden" for="site-search-input">Поиск по каталогу</label>
       <svg class="header__search-icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M10.5 4.5a6 6 0 1 1 0 12 6 6 0 0 1 0-12zM15 15l5 5" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="square"/></svg>
@@ -512,59 +430,75 @@
     }
   </script>
 
-    <header class="ip__head ip__head--plain">
+    <header class="ip__head ip__head--dark">
     <div class="ip__head-in">
       <div class="ip__head-main">
 <p class="ip__kicker"><a href="/energomash-new/about.html">О заводе</a></p>        <h1 class="ip__title" data-split>Сертификаты и документы</h1>
       </div>
         <div class="ip__head-side">
-<p class="ip__lead">Техника выходит с завода с полным пакетом документов для регистрации и перевозки. Помогаем с допуском и подтверждением параметров.</p>        </div>
+<p class="ip__lead">Техника выходит с завода с полным пакетом документов для регистрации и перевозки. Помогаем с допуском и подтверждением параметров.</p><nav class="ip__jump" aria-label="Разделы страницы" data-jump></nav>        </div>
     </div>
   </header>
 
+
+  
+  <section class="ip__sec" aria-labelledby="docs-certs">
+    <div class="ip__side">
+      <h2 class="section-title ip__h2" id="docs-certs" data-split>Наши сертификаты</h2>
+<p class="ip__note">Сканы документов. Нажмите на карточку, чтобы увеличить.</p>    </div>
+    <div class="ip__body">        <h3 class="ip__cert-group">Соответствие техники</h3>
+        <ul class="ip__certs">
+            <li class="ip__cert">
+              <button class="ip__cert-open" type="button" data-cert-open data-cert-scan="/docs/certificates/placeholder.svg" data-cert-title="ОТТС" data-cert-meta="Скан скоро появится" data-cert-file="">
+                <span class="ip__cert-thumb"><img src="/energomash-new/docs/certificates/placeholder.svg" alt="Скан: ОТТС" loading="lazy" decoding="async" /></span>
+                <span class="ip__cert-title">ОТТС</span>
+<span class="ip__cert-meta">Скан скоро появится</span>              </button>
+            </li>
+            <li class="ip__cert">
+              <button class="ip__cert-open" type="button" data-cert-open data-cert-scan="/docs/certificates/placeholder.svg" data-cert-title="Сертификат ТР ТС 018/2011" data-cert-meta="Скан скоро появится" data-cert-file="">
+                <span class="ip__cert-thumb"><img src="/energomash-new/docs/certificates/placeholder.svg" alt="Скан: Сертификат ТР ТС 018/2011" loading="lazy" decoding="async" /></span>
+                <span class="ip__cert-title">Сертификат ТР ТС 018/2011</span>
+<span class="ip__cert-meta">Скан скоро появится</span>              </button>
+            </li>
+            <li class="ip__cert">
+              <button class="ip__cert-open" type="button" data-cert-open data-cert-scan="/docs/certificates/placeholder.svg" data-cert-title="Сертификат ТР ТС 032/2013" data-cert-meta="Скан скоро появится" data-cert-file="">
+                <span class="ip__cert-thumb"><img src="/energomash-new/docs/certificates/placeholder.svg" alt="Скан: Сертификат ТР ТС 032/2013" loading="lazy" decoding="async" /></span>
+                <span class="ip__cert-title">Сертификат ТР ТС 032/2013</span>
+<span class="ip__cert-meta">Скан скоро появится</span>              </button>
+            </li>
+        </ul>
+        <h3 class="ip__cert-group">Допуск и измерения</h3>
+        <ul class="ip__certs">
+            <li class="ip__cert">
+              <button class="ip__cert-open" type="button" data-cert-open data-cert-scan="/docs/certificates/placeholder.svg" data-cert-title="Допуск ДОПОГ, категория FL" data-cert-meta="Скан скоро появится" data-cert-file="">
+                <span class="ip__cert-thumb"><img src="/energomash-new/docs/certificates/placeholder.svg" alt="Скан: Допуск ДОПОГ, категория FL" loading="lazy" decoding="async" /></span>
+                <span class="ip__cert-title">Допуск ДОПОГ, категория FL</span>
+<span class="ip__cert-meta">Скан скоро появится</span>              </button>
+            </li>
+            <li class="ip__cert">
+              <button class="ip__cert-open" type="button" data-cert-open data-cert-scan="/docs/certificates/placeholder.svg" data-cert-title="ГРСИ" data-cert-meta="Скан скоро появится" data-cert-file="">
+                <span class="ip__cert-thumb"><img src="/energomash-new/docs/certificates/placeholder.svg" alt="Скан: ГРСИ" loading="lazy" decoding="async" /></span>
+                <span class="ip__cert-title">ГРСИ</span>
+<span class="ip__cert-meta">Скан скоро появится</span>              </button>
+            </li>
+        </ul>
+</div>
+  </section>
 
   <section class="ip__sec" aria-labelledby="docs-pack">
     <div class="ip__side">
       <h2 class="section-title ip__h2" id="docs-pack" data-split>Что передаём с техникой</h2>
 <p class="ip__note">Пакет документов для постановки на учёт и эксплуатации.</p>    </div>
     <div class="ip__body">    <ul class="ip__tiles ip__tiles--2">
-        <li class="ip__tile"><h3 class="ip__tile-title">ОТТС и электронный ПТС</h3><p class="ip__tile-text">Одобрение типа транспортного средства и электронный паспорт для постановки на учёт.</p></li>
-        <li class="ip__tile"><h3 class="ip__tile-title">ТР ТС 018/2011 и 032/2013</h3><p class="ip__tile-text">Соответствие техническим регламентам для колёсных транспортных средств и оборудования под давлением.</p></li>
-        <li class="ip__tile"><h3 class="ip__tile-title">ДОПОГ, категория FL</h3><p class="ip__tile-text">Допуск на перевозку опасных грузов, включая нефтепродукты.</p></li>
-        <li class="ip__tile"><h3 class="ip__tile-title">ГРСИ и «Аршин»</h3><p class="ip__tile-text">Сертификат в реестре средств измерений для коммерческого учёта нефтепродуктов.</p></li>
+        
+        <li class="ip__tile"><h3 class="ip__tile-title"><span class="term" data-term="ottc">ОТТС</span> и электронный ПТС</h3><p class="ip__tile-text">Одобрение типа транспортного средства и электронный паспорт для постановки на учёт.</p></li>
+        
+        <li class="ip__tile"><h3 class="ip__tile-title"><span class="term" data-term="trts018">ТР ТС 018/2011</span> и <span class="term" data-term="trts032">032/2013</span></h3><p class="ip__tile-text">Соответствие техническим регламентам для колёсных транспортных средств и оборудования под давлением.</p></li>
+        
+        <li class="ip__tile"><h3 class="ip__tile-title"><span class="term" data-term="adr">ДОПОГ</span>, категория FL</h3><p class="ip__tile-text">Допуск на перевозку опасных грузов, включая нефтепродукты.</p></li>
+        
+        <li class="ip__tile"><h3 class="ip__tile-title"><span class="term" data-term="grsi">ГРСИ</span> и «<span class="term" data-term="arshin">Аршин</span>»</h3><p class="ip__tile-text">Сертификат в реестре средств измерений для коммерческого учёта нефтепродуктов.</p></li>
     </ul>
-</div>
-  </section>
-
-  <section class="ip__sec ip__sec--soft" aria-labelledby="docs-list">
-    <div class="ip__side">
-      <h2 class="section-title ip__h2" id="docs-list" data-split>Передаваемые документы</h2>
-<p class="ip__note">Комплект при передаче техники.</p>    </div>
-    <div class="ip__body">    <ul class="ip__tiles ip__tiles--2">
-      <li class="ip__tile"><h3 class="ip__tile-title">Паспорт</h3><p class="ip__tile-text">Основные параметры и комплектация конкретной единицы техники.</p></li>
-      <li class="ip__tile"><h3 class="ip__tile-title">ОТТС</h3><p class="ip__tile-text">Одобрение типа транспортного средства для регистрации. Подробнее ниже.</p></li>
-      <li class="ip__tile"><h3 class="ip__tile-title">Сертификаты соответствия</h3><p class="ip__tile-text">Подтверждают соответствие технике регламентам.</p></li>
-      <li class="ip__tile"><h3 class="ip__tile-title">Гарантийный талон и сервисная книжка</h3><p class="ip__tile-text">Условия гарантии, график обслуживания, отметки о ТО.</p></li>
-      <li class="ip__tile"><h3 class="ip__tile-title">Руководство по эксплуатации</h3><p class="ip__tile-text">Правила работы с оборудованием и обслуживания.</p></li>
-      <li class="ip__tile"><h3 class="ip__tile-title">Документы по измерениям</h3><p class="ip__tile-text">Для моделей, которые применяют в коммерческом учёте: данные ГРСИ и поверки.</p></li>
-    </ul>
-</div>
-  </section>
-
-  <section class="ip__sec" aria-labelledby="docs-explain">
-    <div class="ip__side">
-      <h2 class="section-title ip__h2" id="docs-explain" data-split>Что означают документы</h2>
-<p class="ip__note">Короткие пояснения для покупателя.</p>    </div>
-    <div class="ip__body">    <div class="prose">
-      <h3>ОТТС и электронный ПТС</h3>
-      <p>Одобрение типа транспортного средства подтверждает, что конструкция соответствует требованиям безопасности. На его основе оформляется электронный паспорт транспортного средства и проводится регистрация.</p>
-      <h3>ТР ТС 018/2011 и 032/2013</h3>
-      <p>Технический регламент Таможенного союза о безопасности колёсных транспортных средств и регламент о безопасности оборудования, работающего под избыточным давлением.</p>
-      <h3>ДОПОГ, категория FL</h3>
-      <p>Допуск транспортного средства к перевозке опасных грузов, в том числе нефтепродуктов. Подробнее: <a href="/energomash-new/blog-dopog-i-reglamenty.html">«ДОПОГ и регламенты»</a> и <a href="/energomash-new/options.html">оборудование ДОПОГ</a>.</p>
-      <h3>ГРСИ и «Аршин»</h3>
-      <p>Реестр средств измерений и информационная система поверок. Нужны, если цистерна используется для измерения объёма при расчётах: <a href="/energomash-new/blog-grsi-i-arshin.html">как проверить</a>.</p>
-    </div>
 </div>
   </section>
 
@@ -572,7 +506,7 @@
     <div class="ip__side">
       <h2 class="section-title ip__h2" id="docs-check" data-split>Как проверить документы при получении</h2>
 <p class="ip__note">Пять проверок перед подписанием акта.</p>    </div>
-    <div class="ip__body">    <ol class="ip__tiles ip__tiles--3">
+    <div class="ip__body">    <ol class="ip__tiles ip__tiles--3 ip__tiles--fill ip__tiles--steps">
       <li class="ip__tile"><span class="ip__tile-num" aria-hidden="true">1</span><h3 class="ip__tile-title">Идентификационный номер</h3><p class="ip__tile-text">Номер в паспорте совпадает с номером на раме и на табличке изготовителя.</p></li>
       <li class="ip__tile"><span class="ip__tile-num" aria-hidden="true">2</span><h3 class="ip__tile-title">Тип и массы</h3><p class="ip__tile-text">Тип транспортного средства, разрешённая масса и нагрузки на оси указаны верно.</p></li>
       <li class="ip__tile"><span class="ip__tile-num" aria-hidden="true">3</span><h3 class="ip__tile-title">Собственник</h3><p class="ip__tile-text">В паспорте указана ваша организация или лизинговая компания.</p></li>
@@ -583,122 +517,23 @@
 </div>
   </section>
 
-  <section class="ip__sec ip__sec--soft" aria-labelledby="docs-faq">
-    <div class="ip__side">
-      <h2 class="section-title ip__h2" id="docs-faq" data-split>Вопросы</h2>
-<p class="ip__note">Частые вопросы о документах.</p>    </div>
-    <div class="ip__body">      <div class="ip__faq">
-      <details class="faq__item" name="docs-faq">
-        <summary class="faq__question"><span class="faq__text">Помогаете ли с регистрацией?</span><span class="faq__mark" aria-hidden="true"></span></summary>
-        <div class="faq__body"><p class="faq__answer">Да, помогаем с регистрацией и допуском на перевозку опасных грузов.</p></div>
-      </details>
-      <details class="faq__item" name="docs-faq">
-        <summary class="faq__question"><span class="faq__text">Когда выдаются документы?</span><span class="faq__mark" aria-hidden="true"></span></summary>
-        <div class="faq__body"><p class="faq__answer">Вместе с техникой при передаче. Копии для лизинговой компании готовим на этапе оформления.</p></div>
-      </details>
-      <details class="faq__item" name="docs-faq">
-        <summary class="faq__question"><span class="faq__text">Можно ли получить сертификаты заранее?</span><span class="faq__mark" aria-hidden="true"></span></summary>
-        <div class="faq__body"><p class="faq__answer">Да, предоставим копии для тендера или согласования. Запросите их у менеджера.</p></div>
-      </details>
-      <details class="faq__item" name="docs-faq">
-        <summary class="faq__question"><span class="faq__text">Чем ОТТС отличается от электронного паспорта?</span><span class="faq__mark" aria-hidden="true"></span></summary>
-        <div class="faq__body"><p class="faq__answer">ОТТС выдаётся на тип техники, электронный паспорт оформляется на конкретную машину по идентификационному номеру.</p></div>
-      </details>
-      <details class="faq__item" name="docs-faq">
-        <summary class="faq__question"><span class="faq__text">Нужны ли документы по ГРСИ на каждую цистерну?</span><span class="faq__mark" aria-hidden="true"></span></summary>
-        <div class="faq__body"><p class="faq__answer">Они нужны для моделей, которые применяют в коммерческом учёте: когда объём измеряется при расчётах. Подробнее: <a href='/blog-grsi-i-arshin.html'>ГРСИ и Аршин</a>.</p></div>
-      </details>
-  </div>
-  
-  <script type="application/ld+json">{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":"Помогаете ли с регистрацией?","acceptedAnswer":{"@type":"Answer","text":"Да, помогаем с регистрацией и допуском на перевозку опасных грузов."}},{"@type":"Question","name":"Когда выдаются документы?","acceptedAnswer":{"@type":"Answer","text":"Вместе с техникой при передаче. Копии для лизинговой компании готовим на этапе оформления."}},{"@type":"Question","name":"Можно ли получить сертификаты заранее?","acceptedAnswer":{"@type":"Answer","text":"Да, предоставим копии для тендера или согласования. Запросите их у менеджера."}},{"@type":"Question","name":"Чем ОТТС отличается от электронного паспорта?","acceptedAnswer":{"@type":"Answer","text":"ОТТС выдаётся на тип техники, электронный паспорт оформляется на конкретную машину по идентификационному номеру."}},{"@type":"Question","name":"Нужны ли документы по ГРСИ на каждую цистерну?","acceptedAnswer":{"@type":"Answer","text":"Они нужны для моделей, которые применяют в коммерческом учёте: когда объём измеряется при расчётах. Подробнее: ГРСИ и Аршин."}}]}</script>
-
-</div>
-  </section>
-
   
 </article>
-    </main>
 
-<section class="request" id="request" aria-labelledby="request-title" data-chapter="Заявка">
-  <div class="request__photo">
-    <div class="request__intro">
-      <h2 class="section-title request__title" id="request-title" data-split>Расскажите<br />о задаче</h2>
-      <div class="request__contact">
-        <p class="request__lead">Какой груз возите, на каком шасси и в каком регионе работаете. Подберём модель и пришлём предложение с ценой и сроками.</p>
-        <ul class="request__contacts">
-          <li><a class="request__phone" href="tel:88001012200">8 (800) 101-22-00</a></li>
-          <li><a class="request__mail" href="mailto:1@bik55.ru">1@bik55.ru</a></li>
-        </ul>
-      </div>
+
+<dialog class="certview" aria-labelledby="certview-title" data-cert-dialog data-lenis-prevent>
+  <button class="certview__close" type="button" aria-label="Закрыть окно" data-cert-close>&times;</button>
+  <img class="certview__img" src="" alt="" data-cert-img />
+  <div class="certview__bar">
+    <div>
+      <p class="certview__title" id="certview-title" data-cert-caption></p>
+      <p class="certview__meta" data-cert-meta></p>
     </div>
+    <a class="certview__file" href="#" download hidden data-cert-download>Скачать PDF</a>
   </div>
-  <div class="request__panel">
-    <form class="request__form" action="#" method="post" novalidate data-request-form>
-        <input type="hidden" name="kind" value="request" />
-        <input type="hidden" name="model" value="" />
-        <fieldset class="request__group">
-          <legend class="request__legend">Тип техники</legend>
-          <div class="opts">
-              <label class="opt">
-                <input class="opt__input" type="radio" name="type" value="semitrailer" />
-                <span class="opt__label">Полуприцеп-цистерна</span>
-              </label>
-              <label class="opt">
-                <input class="opt__input" type="radio" name="type" value="chassis" />
-                <span class="opt__label">Автоцистерна</span>
-              </label>
-          </div>
-        </fieldset>
-        <fieldset class="request__group">
-          <legend class="request__legend">Что возите</legend>
-          <div class="opts">
-            
-              <label class="opt">
-                <input class="opt__input" type="checkbox" name="cargo" value="Тёмные нефтепродукты" />
-                <span class="opt__label">Тёмные нефтепродукты</span>
-              </label>
-              <label class="opt">
-                <input class="opt__input" type="checkbox" name="cargo" value="Светлые нефтепродукты" />
-                <span class="opt__label">Светлые нефтепродукты</span>
-              </label>
-              <label class="opt">
-                <input class="opt__input" type="checkbox" name="cargo" value="Техническая вода" />
-                <span class="opt__label">Техническая вода</span>
-              </label>
-              <label class="opt">
-                <input class="opt__input" type="checkbox" name="cargo" value="Пищевые жидкости" />
-                <span class="opt__label">Пищевые жидкости</span>
-              </label>
-          </div>
-        </fieldset>
-        <div class="request__fields">
-          <label class="field">
-            <span class="field__label">Имя</span>
-            <input class="field__control" type="text" name="name" autocomplete="name" />
-          </label>
-          <label class="field">
-            <span class="field__label">Телефон <span aria-hidden="true">*</span></span>
-            <input class="field__control" type="tel" name="phone" inputmode="tel" autocomplete="tel" placeholder="+7 (___) ___-__-__" required aria-describedby="request-phone-error" />
-            <span class="field__error" id="request-phone-error" hidden data-error="phone">Укажите телефон, чтобы мы могли перезвонить</span>
-          </label>
-          <label class="field field--wide">
-            <span class="field__label">Задача</span>
-            <textarea class="field__control field__control--area" name="comment" rows="2" placeholder="Объём, шасси, регион"></textarea>
-          </label>
-        </div>
-        <div class="request__footer">
-          <label class="check">
-            <input class="check__input" type="checkbox" name="consent" required />
-            <span class="check__box" aria-hidden="true"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M5 12.5l4.5 4.5L19 7.5" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="square"/></svg></span>
-            <span class="check__text">Согласен на <a href="/energomash-new/privacy.html" target="_blank" rel="noopener">обработку персональных данных</a></span>
-          </label>
-          <span class="field__error" hidden data-error="consent">Нужно согласие на обработку данных</span>
-          <button class="button" type="submit">Отправить заявку</button>
-        </div>
-        <p class="request__done" hidden data-form-done role="status">Заявка отправлена. Мы свяжемся с вами в ближайшее рабочее время.</p>
-      </form>
-  </div>
-</section>
+</dialog>
+    </main>
+    
 
 <footer class="footer theme-dark" data-footer>
   <div class="footer__top container grid">
@@ -729,8 +564,8 @@
       <div class="footer__col">
       <h2 class="footer__title">Разделы</h2>
       <ul class="footer__list">
-        <li><a class="link-arrow" href="/energomash-new/catalog.html">Каталог</a></li>
-        <li><a class="link-arrow" href="/energomash-new/catalog.html?in-stock=1">В наличии</a></li>
+        <li><a class="link-arrow" href="/energomash-new/catalog-new.html">Каталог</a></li>
+        <li><a class="link-arrow" href="/energomash-new/catalog-new.html?in-stock=1">В наличии</a></li>
         <li><a class="link-arrow" href="/energomash-new/terms.html">Условия</a></li>
         <li><a class="link-arrow" href="/energomash-new/about.html">О заводе</a></li>
         <li><a class="link-arrow" href="/energomash-new/blog.html">Блог</a></li>
@@ -763,7 +598,7 @@
           </div>
           <div>
             <dt>Производство</dt>
-            <dd>Челябинская область, Мисяш, 5 км автодороги Чебаркуль-Архангельское</dd>
+            <dd>Челябинская область, Мисяш, 5 км автодороги Чебаркуль-Архангельское</dd>
           </div>
       </dl>
     </div>
@@ -802,7 +637,7 @@
       <svg class="icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M5 5l14 14M19 5L5 19" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="square"/></svg>
     </button>
     <div class="modal__aside">
-      <img class="modal__photo" src="/energomash-new/assets/IMG_4530-uPWfdBDv.webp" width="2400" height="1600" alt="" loading="lazy" />
+      <img class="modal__photo" src="/energomash-new/assets/IMG_4530-BNHPR8zJ.webp" width="1600" height="1067" alt="" loading="lazy" decoding="async" />
       <div class="modal__aside-in">
         <h2 class="modal__title" id="request-modal-title" data-modal-title>Заказать звонок</h2>
         <p class="modal__text" data-modal-text>
