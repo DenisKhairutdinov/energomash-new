@@ -6,7 +6,7 @@
   "scripts": {
     "dev": "vite",
     "build": "npm run sitemap && npm run typecheck && npm run product:documents && vite build && npm run prerender",
-    "product:documents": "node scripts/build-semitrailer-cards.mjs && node scripts/build-product-documents.mjs",
+    "product:documents": "node scripts/build-semitrailer-cards.mjs && node scripts/build-chassis-cards.mjs && node scripts/build-product-documents.mjs",
     "sitemap": "node scripts/sitemap.mjs",
     "requisites:pdf": "node scripts/requisites-pdf.mjs",
     "prerender": "node scripts/prerender-models.mjs dist && node scripts/seo-postbuild.mjs dist",

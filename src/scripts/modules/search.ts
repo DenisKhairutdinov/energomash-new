@@ -6,7 +6,7 @@ const INPUT_SELECTOR = '[data-search-input]'
 const RESULTS_SELECTOR = '[data-search-results]'
 const TOGGLE_SELECTOR = '[data-search-toggle]'
 
-const CATALOG_URL = `${import.meta.env.BASE_URL}catalog.html?q=`
+const CATALOG_URL = `${import.meta.env.BASE_URL}catalog-new.html?q=`
 const MAX_RESULTS = 8
 
 interface SearchItem extends Searchable {

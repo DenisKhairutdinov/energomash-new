@@ -1,15 +1,14 @@
 ﻿{% from "icons.njk" import icon %}
-{% from "plural.njk" import plural %}
 <section class="stock" id="stock" aria-labelledby="stock-title" data-showcase data-chapter="Наличие">
   <div class="stock__top container">
     <h2 class="section-title stock__title" id="stock-title" data-split>Техника<br />в&nbsp;наличии</h2>
-    <p class="stock__lead"><strong>{{ home.catalogTotals.inStock }}</strong> {{ plural(home.catalogTotals.inStock, "единица", "единицы", "единиц") }} на складе.<br />Готовы к отгрузке с завода.</p>
+    <p class="stock__lead">Более <strong>100</strong> единиц на складе.<br />Готовы к отгрузке с завода.</p>
   </div>
   <div class="stock__viewport container">
     <div class="stock__accordion" aria-label="Техника на складе">
       {% for item in home.stock %}
-        <article class="stock__panel{{ ' is-active' if loop.first }}" data-stock-panel>
-          <img class="stock__image" src="/src/assets/models/thumbs/{{ item.photo }}" width="1600" height="1067" alt="{{ item.type }} {{ item.model }}" loading="lazy" decoding="async" />
+        <article class="stock__panel{{ ' stock__panel--ppctv' if 'ППЦТВ-' in item.model }}{{ ' is-active' if loop.first }}" data-stock-panel>
+          <img class="stock__image" src="/src/assets/models/{{ item.photo }}" width="2400" height="1600" alt="{{ item.type }} {{ item.model }}" loading="lazy" decoding="async" />
           <a class="stock__trigger" data-stock-trigger href="/product.html?id={{ item.id }}" aria-label="{{ item.type }}, {{ item.model }} — открыть модель">
             <span class="stock__number">0{{ loop.index }}</span>
             <span class="stock__spine">{{ item.model }}</span>
@@ -27,15 +26,15 @@
         </article>
       {% endfor %}
       <article class="stock__panel stock__panel--all" data-stock-panel>
-        <a class="stock__trigger" data-stock-trigger href="/catalog.html?in-stock=1" aria-label="Смотреть всё наличие: {{ home.catalogTotals.inStock }} единицы техники">
+        <a class="stock__trigger" data-stock-trigger href="/catalog-new.html?in-stock=1" aria-label="Смотреть всю технику: более 100 единиц техники на складе">
           <span class="stock__number">06</span>
-          <span class="stock__spine">Смотреть всё наличие</span>
+          <span class="stock__spine">Смотреть всю технику</span>
           {{ icon("arrow", "stock__expand") }}
         </a>
         <div class="stock__all-content" aria-hidden="true">
-          <span class="stock__total">{{ home.catalogTotals.inStock }}</span>
-          <span class="stock__all-note">{{ plural(home.catalogTotals.inStock, "единица техники", "единицы техники", "единиц техники") }} на складе</span>
-          <span class="stock__all-title"><span>Смотреть всё наличие</span>{{ icon("arrow", "stock__all-arrow") }}</span>
+          <span class="stock__total"><span class="stock__total-prefix">Более</span> 100</span>
+          <span class="stock__all-note">единиц техники на складе</span>
+          <span class="stock__all-title"><span>Смотреть всю технику</span>{{ icon("arrow", "stock__all-arrow") }}</span>
         </div>
       </article>
     </div>

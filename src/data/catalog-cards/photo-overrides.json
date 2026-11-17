@@ -1,0 +1,334 @@
+{
+  "catalogPhotoOverrides": {
+    "semitrailer-fuel-16-1": [
+      "ppc-16-1-side-v2.webp",
+      "ppc-16-1-rear-v2.webp"
+    ],
+    "semitrailer-fuel-16-2": [
+      "ppc-retouched-8149fcfa5a07.webp",
+      "ppc-retouched-43bd9a04bb16.webp"
+    ],
+    "semitrailer-fuel-17-1": [
+      "ppc-retouched-869882f65254.webp",
+      "ppc-retouched-c9fa97b29004.webp"
+    ],
+    "semitrailer-fuel-17-2": [
+      "ppc-retouched-04660a2a7792.webp",
+      "ppc-retouched-659dfd37c0be.webp"
+    ],
+    "semitrailer-fuel-18-1": [
+      "ppc-retouched-aa1c65725d9a.webp",
+      "ppc-retouched-641e00b4bc04.webp"
+    ],
+    "semitrailer-fuel-18-2": [
+      "ppc-retouched-c7ff5d9d09d0.webp",
+      "ppc-retouched-7f699fbbdab4.webp",
+      "ppc-retouched-c7ff5d9d09d0.webp",
+      "ppc-retouched-16b9a780c272.webp",
+      "ppc-retouched-e3d1229d1bfa.webp",
+      "ppc-retouched-0b0f235114c1.webp"
+    ],
+    "semitrailer-fuel-20-1": [
+      "ppc-retouched-49837cd77600.webp",
+      "ppc-retouched-fe2d421198bd.webp"
+    ],
+    "semitrailer-fuel-20-2": [
+      "ppc-retouched-6e0aaef236c4.webp",
+      "ppc-retouched-13ca41f4f62b.webp",
+      "ppc-retouched-3c3d27da169d.webp",
+      "ppc-retouched-4a924ab41d67.webp",
+      "ppc-retouched-24998b97eb69.webp",
+      "ppc-retouched-09216ba038ea.webp",
+      "ppc-retouched-49837cd77600.webp",
+      "ppc-retouched-fe2d421198bd.webp"
+    ],
+    "semitrailer-fuel-20-3": [
+      "ppc-retouched-6e0aaef236c4.webp",
+      "ppc-retouched-49837cd77600.webp",
+      "ppc-retouched-4a924ab41d67.webp",
+      "ppc-retouched-fe2d421198bd.webp"
+    ],
+    "semitrailer-fuel-24-2": [
+      "ppc-retouched-8f0e9c7f05e3.webp",
+      "ppc-retouched-fc75b3e8cb82.webp",
+      "ppc-retouched-4a924ab41d67.webp",
+      "ppc-retouched-6691d2a88078.webp"
+    ],
+    "semitrailer-fuel-22-1": [
+      "ppc-retouched-01b099516d4a.webp",
+      "ppc-retouched-2004960a840d.webp"
+    ],
+    "semitrailer-fuel-22-2": [
+      "ppc-retouched-8b40aa53c16e.webp",
+      "ppc-retouched-d1649d6dc73e.webp"
+    ],
+    "semitrailer-fuel-23-1": [
+      "ppc-retouched-84a516968ac5.webp",
+      "ppc-retouched-4a4f00298880.webp"
+    ],
+    "semitrailer-fuel-22-3": [
+      "ppc-retouched-821d4a506b6a.webp",
+      "ppc-retouched-921aa8cd2f59.webp"
+    ],
+    "semitrailer-fuel-23-2": [
+      "ppc-retouched-cd55e8254b18.webp",
+      "ppc-retouched-f83da33f111b.webp"
+    ],
+    "semitrailer-fuel-24-1": [
+      "ppc-retouched-f5699d67b28c.webp",
+      "ppc-retouched-a148b5416d8b.webp"
+    ],
+    "semitrailer-fuel-23-3": [
+      "ppc-retouched-1aa74225635c.webp"
+    ],
+    "semitrailer-fuel-24-3": [
+      "ppc-retouched-0608fd361f92.webp",
+      "ppc-retouched-dcc7e814ed2f.webp"
+    ],
+    "semitrailer-fuel-26-1": [
+      "ppc-retouched-e82cd4d50f52.webp",
+      "ppc-retouched-28dc640c0422.webp"
+    ],
+    "semitrailer-fuel-26-2": [
+      "ppc-retouched-e4ad44fa61ca.webp",
+      "ppc-retouched-99fa3eec232e.webp"
+    ],
+    "semitrailer-fuel-26-3": [
+      "ppc-retouched-dd0383c00799.webp",
+      "ppc-retouched-e34455a64488.webp",
+      "ppc-retouched-6123614fef18.webp",
+      "ppc-retouched-9bb05b0abebd.webp"
+    ],
+    "semitrailer-fuel-28-1": [
+      "ppc-retouched-25ec19532aaa.webp",
+      "ppc-retouched-92597534bfc9.webp"
+    ],
+    "semitrailer-fuel-28-2": [
+      "ppc-retouched-9ff5cc95d4ca.webp",
+      "ppc-retouched-c9a7729b7f0a.webp"
+    ],
+    "semitrailer-fuel-28-3": [
+      "ppc-retouched-6be32afe2a2b.webp",
+      "ppc-retouched-98403a53902b.webp",
+      "ppc-retouched-9d41960d435f.webp",
+      "ppc-retouched-9494341c73fe.webp",
+      "ppc-retouched-a8e23c2abf82.webp"
+    ],
+    "semitrailer-fuel-28-4": [
+      "ppc-retouched-edf8dc7fbfe6.webp"
+    ],
+    "semitrailer-fuel-30-1": [
+      "ppc-retouched-253122d43ee6.webp",
+      "ppc-retouched-d9f8964b88fa.webp"
+    ],
+    "semitrailer-fuel-30-2": [
+      "ppc-retouched-1474d20895c5.webp",
+      "ppc-retouched-2ed945443f09.webp"
+    ],
+    "semitrailer-fuel-30-3": [
+      "ppc-retouched-004f70180783.webp",
+      "ppc-retouched-7af2625ef0b3.webp",
+      "ppc-retouched-7570ec1a482b.webp",
+      "ppc-retouched-7d3250524642.webp",
+      "ppc-retouched-c14ddecded50.webp"
+    ],
+    "semitrailer-fuel-35-3": [
+      "ppc-retouched-e71f5ff77d13.webp",
+      "ppc-retouched-632f8ea20b63.webp",
+      "ppc-retouched-9e944c6b8490.webp",
+      "ppc-retouched-a8a6aa4fbb8a.webp"
+    ],
+    "semitrailer-fuel-37-3": [
+      "ppc-retouched-e2b290ae66aa.webp",
+      "ppc-retouched-ec5eab0a04bf.webp"
+    ],
+    "semitrailer-fuel-37-4": [
+      "ppc-retouched-d445f38cefc9.webp",
+      "ppc-retouched-52bf6181f141.webp"
+    ],
+    "semitrailer-fuel-40-4": [
+      "ppc-retouched-6774f95ae582.webp",
+      "ppc-retouched-4a76a2bb44a0.webp"
+    ],
+    "semitrailer-tech-water-16-1": [
+      "ppctv-retouched-c59845999fc1.webp",
+      "ppctv-retouched-8f290b4bf935.webp"
+    ],
+    "semitrailer-tech-water-17-1": [
+      "ppctv-retouched-7ab749b3348a.webp",
+      "ppctv-retouched-fa7683606d02.webp",
+      "ppctv-retouched-f573c809146e.webp",
+      "ppctv-retouched-0b1d178f387f.webp"
+    ],
+    "semitrailer-tech-water-18-1": [
+      "ppctv-retouched-6adc6c7a60aa.webp",
+      "ppctv-retouched-b1c71d575014.webp"
+    ],
+    "semitrailer-tech-water-20-1": [
+      "ppctv-retouched-5c6efaccc58c.webp",
+      "ppctv-retouched-74f41b2bdd1c.webp",
+      "ppctv-retouched-8d43b07cb24a.webp",
+      "ppctv-retouched-920b8e4fc330.webp",
+      "ppctv-retouched-2c6a8017a5f2.webp",
+      "ppctv-retouched-7d3c4cf18d2e.webp",
+      "ppctv-retouched-66b267bb8258.webp",
+      "ppctv-retouched-1195f63ee75a.webp",
+      "ppctv-retouched-5e08f62f157d.webp",
+      "ppctv-retouched-53f571a965ba.webp",
+      "ppctv-retouched-67a23b3fa6b2.webp",
+      "ppctv-retouched-2be92a68d254.webp",
+      "ppctv-retouched-b519dba64f87.webp",
+      "ppctv-retouched-09ab0d7d3027.webp",
+      "ppctv-retouched-d568d4a53955.webp",
+      "ppctv-retouched-51954cf2ef96.webp",
+      "ppctv-retouched-05b2b6c066b7.webp",
+      "ppctv-retouched-faab30c84d67.webp",
+      "ppctv-retouched-a490a831947d.webp",
+      "ppctv-retouched-98669e86d41d.webp",
+      "ppctv-retouched-ac2c21f672b1.webp",
+      "ppctv-retouched-f26bc7f21d21.webp",
+      "ppctv-retouched-af9aac8ac09f.webp",
+      "ppctv-retouched-555768d01f7e.webp"
+    ],
+    "semitrailer-tech-water-22-1": [
+      "ppctv-retouched-017024d16f27.webp",
+      "ppctv-retouched-955108c6ba32.webp",
+      "ppctv-retouched-920b8e4fc330.webp",
+      "ppctv-retouched-8d43b07cb24a.webp"
+    ],
+    "semitrailer-tech-water-24-1": [
+      "ppctv-retouched-e37386ab7379.webp",
+      "ppctv-retouched-84e8455ac8a8.webp",
+      "ppctv-retouched-920b8e4fc330.webp",
+      "ppctv-retouched-8d43b07cb24a.webp"
+    ],
+    "semitrailer-tech-water-23-1": [
+      "ppctv-retouched-e37386ab7379.webp",
+      "ppctv-retouched-84e8455ac8a8.webp"
+    ],
+    "semitrailer-tech-water-26-1": [
+      "ppctv-retouched-5b8d6fb3e030.webp",
+      "ppctv-retouched-051d04d0bd6a.webp",
+      "ppctv-retouched-d2ab90d6d81e.webp",
+      "ppctv-retouched-c6789f411fb2.webp",
+      "ppctv-retouched-b4e38b13c60e.webp",
+      "ppctv-retouched-bc4a30b7c07f.webp",
+      "ppctv-retouched-a0878266a83a.webp",
+      "ppctv-retouched-e107d4dc1936.webp"
+    ],
+    "semitrailer-oil-16-1": [
+      "ppcn-retouched-59adee97d6ac.webp",
+      "ppcn-retouched-4d39e6abf26c.webp"
+    ],
+    "semitrailer-oil-17-1": [
+      "ppcn-retouched-129e80818313.webp",
+      "ppcn-retouched-923061d5b87c.webp"
+    ],
+    "semitrailer-oil-18-1": [
+      "ppcn-retouched-e5655870d72b.webp",
+      "ppcn-retouched-e3d1229d1bfa.webp",
+      "ppcn-retouched-d6f65bbd48be.webp"
+    ],
+    "semitrailer-oil-20-1": [
+      "ppcn-retouched-0516cb6f80c9.webp",
+      "ppcn-retouched-71bc3072768f.webp",
+      "ppcn-retouched-8a834ec3e599.webp",
+      "ppcn-retouched-63790f6e5044.webp",
+      "ppcn-retouched-e67a7de21274.webp",
+      "ppcn-retouched-f405f5e4622f.webp",
+      "ppcn-retouched-0077dcb58527.webp",
+      "ppcn-retouched-0d74ce5ef3d8.webp",
+      "ppcn-retouched-160a11bf1f3e.webp",
+      "ppcn-retouched-4c5b298199c8.webp",
+      "ppcn-retouched-a10e44d7e2a3.webp",
+      "ppcn-retouched-83355eaa5761.webp",
+      "ppcn-retouched-20b50fd4ea08.webp",
+      "ppcn-retouched-a1434a85c4b9.webp",
+      "ppcn-retouched-6cafc229be8e.webp",
+      "ppcn-retouched-e24807d404cb.webp",
+      "ppcn-retouched-c2204bd81263.webp",
+      "ppcn-retouched-a12166d6e44f.webp",
+      "ppcn-retouched-4b882d9bf8ea.webp",
+      "ppcn-retouched-25ed4992ea05.webp",
+      "ppcn-retouched-a82c3d6c6a84.webp"
+    ],
+    "semitrailer-oil-26-1": [
+      "ppcn-retouched-28dc640c0422.webp",
+      "ppcn-retouched-405862331795.webp"
+    ],
+    "semitrailer-oil-28-1": [
+      "ppcn-retouched-28dc640c0422.webp",
+      "ppcn-retouched-405862331795.webp"
+    ],
+    "semitrailer-oil-30-1": [
+      "ppcn-retouched-405862331795.webp",
+      "ppcn-retouched-729d2978d2f0.webp",
+      "ppcn-retouched-28dc640c0422.webp",
+      "ppcn-retouched-eabc8bac2980.webp",
+      "ppcn-retouched-c561d2f4d1e5.webp",
+      "ppcn-retouched-d1f40f5a695d.webp",
+      "ppcn-retouched-b18c6ee1b87b.webp",
+      "ppcn-retouched-2843945521bc.webp",
+      "ppcn-retouched-566f101421b7.webp"
+    ],
+    "semitrailer-oil-35-1": [
+      "ppcn-retouched-28dc640c0422.webp",
+      "ppcn-retouched-405862331795.webp"
+    ],
+    "semitrailer-oil-22-1": [
+      "ppcn-retouched-d37d0eb0bb12.webp",
+      "ppcn-retouched-65fe000ff01e.webp",
+      "ppcn-retouched-a12166d6e44f.webp",
+      "ppcn-retouched-63790f6e5044.webp",
+      "ppcn-retouched-4b882d9bf8ea.webp",
+      "ppcn-retouched-0d74ce5ef3d8.webp",
+      "ppcn-retouched-f405f5e4622f.webp",
+      "ppcn-retouched-0077dcb58527.webp",
+      "ppcn-retouched-83355eaa5761.webp",
+      "ppcn-retouched-6cafc229be8e.webp",
+      "ppcn-retouched-e24807d404cb.webp",
+      "ppcn-retouched-a10e44d7e2a3.webp",
+      "ppcn-retouched-a1434a85c4b9.webp"
+    ],
+    "semitrailer-oil-24-1": [
+      "ppcn-retouched-7d7885b66d62.webp",
+      "ppcn-retouched-fd32981aa6a3.webp",
+      "ppcn-retouched-a12166d6e44f.webp",
+      "ppcn-retouched-63790f6e5044.webp",
+      "ppcn-retouched-4b882d9bf8ea.webp",
+      "ppcn-retouched-0d74ce5ef3d8.webp",
+      "ppcn-retouched-f405f5e4622f.webp",
+      "ppcn-retouched-0077dcb58527.webp",
+      "ppcn-retouched-83355eaa5761.webp",
+      "ppcn-retouched-6cafc229be8e.webp",
+      "ppcn-retouched-e24807d404cb.webp",
+      "ppcn-retouched-a10e44d7e2a3.webp",
+      "ppcn-retouched-a1434a85c4b9.webp"
+    ],
+    "semitrailer-oil-23-1": [
+      "ppcn-retouched-85e5b4f63e89.webp",
+      "ppcn-retouched-c93283557364.webp",
+      "ppcn-retouched-24d75aa37bdb.webp"
+    ],
+    "semitrailer-oil-25-1": [
+      "ppcn-retouched-b979db298bc1.webp",
+      "ppcn-retouched-20a50586e1bf.webp",
+      "ppcn-retouched-7b27959b4d04.webp"
+    ],
+    "semitrailer-oil-32-1": [
+      "ppcn-retouched-f2b2fd85d222.webp",
+      "ppcn-retouched-a848040695eb.webp",
+      "ppcn-retouched-0fd6c348c4c9.webp",
+      "ppcn-retouched-9d1aa156c495.webp"
+    ],
+    "semitrailer-oil-38-1": [
+      "ppcn-retouched-a848040695eb.webp",
+      "ppcn-retouched-0a4135c0b68e.webp"
+    ],
+    "semitrailer-oil-36-1": [
+      "ppcn-retouched-fb59ecb69cce.webp",
+      "ppcn-retouched-0fd6c348c4c9.webp",
+      "ppcn-retouched-a5ac1529947c.webp"
+    ]
+  }
+}

@@ -3,6 +3,7 @@ import { ScrollTrigger } from 'gsap/ScrollTrigger'
 import { initBlog } from './blog'
 import { initCatalog } from './catalog'
 import { initNewCatalog, initNewProduct } from './catalog-new'
+import { initNewCatalogReveal } from './catalog-new-reveal'
 import { initCinema } from './cinema'
 import { initContactsMap } from './contacts-map'
 import { initGeography } from './geography'
@@ -38,6 +39,7 @@ export const startApp = (): Promise<void> => {
   initPicker()
   initCatalog()
   initNewCatalog()
+  initNewCatalogReveal()
   initNewProduct()
   initBlog()
   void initProduct()

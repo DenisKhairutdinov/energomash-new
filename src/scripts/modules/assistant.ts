@@ -1,5 +1,5 @@
-import portrait from '../../assets/assistant-engineer.png'
-import modelUrl from '../../assets/assistant-model.glb?url'
+import portrait from '../../assets/assistant-engineer-lite.webp'
+import modelUrl from '../../assets/assistant-model-lite.glb?url'
 import { mountAssistantModel } from './assistant-model'
 import { mountAssistantChat } from './assistant-chat'
 import Lenis from 'lenis'
@@ -18,20 +18,22 @@ export function warmAssistant(): void {
 
 /** Помощник завода: 3D-образ и чат по данным сайта; сообщения на сервер не отправляются. */
 export function initAssistant(): void {
+  const dialogId = 'assistant-dialog'
+  const titleId = `${dialogId}-title`
   const root = document.createElement('aside')
   root.className = 'assistant'
   root.setAttribute('aria-label', 'Помощник завода')
   const base = import.meta.env.BASE_URL
   root.innerHTML = `
-    <button class="assistant__launcher" type="button" aria-haspopup="dialog" aria-controls="assistant-dialog" aria-label="Открыть помощника завода">
+    <button class="assistant__launcher" type="button" aria-haspopup="dialog" aria-controls="${dialogId}" aria-label="Открыть помощника завода">
       <span class="assistant__hint" aria-hidden="true">Нужна помощь?<br />Нажмите, подскажу</span>
       <canvas class="assistant__model" aria-hidden="true"></canvas>
     </button>
-    <dialog id="assistant-dialog" class="assistant__dialog" aria-labelledby="assistant-title" data-lenis-prevent>
+    <dialog id="${dialogId}" class="assistant__dialog" aria-labelledby="${titleId}" data-lenis-prevent>
       <button type="button" class="assistant__close" aria-label="Закрыть помощника">×</button>
       <div class="assistant__intro">
         <img src="${portrait}" alt="Инженер в каске: объёмный чёрно-белый чертёж с золотыми деталями" width="220" height="220" />
-        <div><p class="assistant__eyebrow">Энергомаш</p><h2 id="assistant-title">Помощник завода</h2></div>
+        <div><p class="assistant__eyebrow">Энергомаш</p><h2 id="${titleId}">Помощник завода</h2></div>
       </div>
       <div class="assistant__log" role="log" aria-live="polite" aria-label="Переписка с помощником" tabindex="0"></div>
       <div class="assistant__chips">
@@ -97,6 +99,8 @@ export function initAssistant(): void {
 
   const canvas = root.querySelector<HTMLCanvasElement>('.assistant__model')
   const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)')
-  if (canvas) void mountAssistantModel(canvas, modelUrl, !reducedMotion.matches)
+  if (canvas) {
+    void mountAssistantModel(canvas, modelUrl, !reducedMotion.matches).catch(() => undefined)
+  }
   mountAssistantChat(dialog, base)
 }

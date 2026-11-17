@@ -24,7 +24,7 @@
         <legend class="cfilter__label">Назначение</legend>
         <div class="cfilter__options new-catalog__option-tabs">
           {% for purpose in catalog.purposes %}
-            <label class="chip" data-new-purpose="{{ purpose.value }}"{% if purpose.value not in ["fuel", "oil", "tech-water", "vacuum"] %} hidden{% endif %}><input class="chip__input" type="checkbox" name="purpose" value="{{ purpose.value }}" /><span class="chip__label">{{ purpose.label }}</span></label>
+            <label class="chip" data-new-purpose="{{ purpose.value }}"{% if purpose.value not in ["fuel", "oil", "tech-water", "vacuum"] %} hidden{% endif %}><input class="chip__input" type="radio" name="purpose" value="{{ purpose.value }}" /><span class="chip__label">{{ purpose.label }}</span></label>
           {% endfor %}
         </div>
       </fieldset>
@@ -48,15 +48,16 @@
     </form>
   </aside>
   <div class="new-catalog__results">
-    <ul class="catalog__list new-catalog__grid" data-view="grid" aria-label="Модели полуприцепов-цистерн">
-      {% for category in semitrailerCards.categories %}
+    <ul class="catalog__list new-catalog__grid" data-view="grid" aria-label="Модели полуприцепов-цистерн и автоцистерн">
+      {% for collection in [semitrailerCards, chassisCards] %}
+      {% for category in collection.categories %}
       {% for card in category.cards %}
         {% set modelName = category.modelPrefix + "-" + card.designation %}
         {% set modelHref = "/product-new.html?id=" + card.id %}
-        <li class="ccard" data-new-card data-type="semitrailer" data-purpose="{{ category.purpose }}" data-volume="{{ card.volume }}" data-sections="{{ card.sections }}" id="{{ card.id }}">
+        <li class="ccard" data-new-card data-type="{{ collection.type }}" data-purpose="{{ category.purpose }}" data-volume="{{ card.volume }}"{% if card.sections %} data-sections="{{ card.sections }}"{% endif %} id="{{ card.id }}"{% if collection.type == 'chassis' %} hidden{% endif %}>
           <article class="ccard__inner" aria-labelledby="title-{{ card.id }}">
             <a class="ccard__media" href="{{ modelHref }}" tabindex="-1" aria-hidden="true">
-              {% if card.photos.length %}<img class="ccard__image is-loaded" src="/src/assets/models/thumbs/{{ card.photos[0] }}" alt="Полуприцеп-цистерна {{ modelName }}" width="800" height="520" loading="lazy" decoding="async" />{% else %}<span class="drawing drawing--ppc ccard__drawing"></span><span class="ccard__soon">Фото скоро появится</span>{% endif %}
+              {% if card.photos.length %}<img class="ccard__image is-loaded" src="{% if collection.type == 'chassis' %}/src/assets/catalog-cards/{{ card.id }}/{{ card.photos[0] }}{% else %}/src/assets/models/thumbs/{{ card.photos[0] }}{% endif %}" alt="{{ category.typeLabel }} {{ modelName }}" width="800" height="520" loading="lazy" decoding="async" />{% else %}<span class="drawing drawing--{% if collection.type == 'chassis' %}chassis{% else %}ppc{% endif %} ccard__drawing"></span><span class="ccard__soon">Фото скоро появится</span>{% endif %}
             </a>
             <div class="ccard__body">
               <div class="ccard__head"><p class="ccard__type">{{ category.typeLabel }}</p><h2 class="ccard__title" id="title-{{ card.id }}"><a class="ccard__link" href="{{ modelHref }}">{{ modelName }}</a></h2></div>
@@ -64,7 +65,7 @@
                 <div class="new-catalog__card-details">
                   <dl class="new-catalog__card-specs">
                     <div><dt>Объём</dt><dd>{{ card.volume }} м³</dd></div>
-                    <div><dt>Количество секций</dt><dd>{{ card.sections }}</dd></div>
+                    {% if card.sections %}<div><dt>Количество секций</dt><dd>{{ card.sections }}</dd></div>{% endif %}
                   </dl>
                   <div class="ccard__actions"><button class="button button--compact ccard__price" type="button" data-modal-open="quote" data-modal-model="{{ modelName }} — {{ category.label | lower }}">Получить КП</button><span class="ccard__arrow" aria-hidden="true">{{ icon("arrow") }}</span></div>
                 </div>
@@ -72,6 +73,7 @@
             </div>
           </article>
         </li>
+      {% endfor %}
       {% endfor %}
       {% endfor %}
     </ul>

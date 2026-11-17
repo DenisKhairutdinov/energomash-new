@@ -1,4 +1,6 @@
-﻿export const initNewCatalog = (): void => {
+﻿import { semitrailerModel } from './semitrailer-model'
+
+export const initNewCatalog = (): void => {
   const root = document.querySelector<HTMLElement>('[data-new-catalog]')
   const form = root?.querySelector<HTMLFormElement>('[data-new-filter]')
   if (!root || !form) return
@@ -54,6 +56,12 @@
     sidebarToggle.setAttribute('aria-expanded', String(open))
     form.inert = !open
   }
+  const scheduleSidebarClose = (): void => {
+    window.setTimeout(() => setSidebarOpen(false), 1000)
+  }
+  if (document.readyState === 'complete') scheduleSidebarClose()
+  else window.addEventListener('load', scheduleSidebarClose, { once: true })
+
   sidebarToggle?.addEventListener('click', () => {
     setSidebarOpen(sidebarToggle.getAttribute('aria-expanded') !== 'true')
   })
@@ -76,10 +84,14 @@
   window.addEventListener('resize', updateSidebarPosition)
   new ResizeObserver(updateSidebarPosition).observe(head ?? root)
   updateSidebarPosition()
-  const allowedPurposes = (): string[] =>
-    type() === 'semitrailer'
-      ? ['fuel', 'oil', 'tech-water', 'vacuum']
-      : ['fuel', 'refueler', 'oil', 'tech-water', 'drinking-water', 'oil-gathering', 'municipal']
+  const typeCards = (): HTMLElement[] => cards.filter((card) => card.dataset['type'] === type())
+  const allowedPurposes = (): string[] => [
+    ...new Set(typeCards().map((card) => card.dataset['purpose'] ?? '')),
+  ]
+  const volumeLimits = (): [number, number] => {
+    const volumes = typeCards().map((card) => Number(card.dataset['volume']))
+    return [Math.min(...volumes), Math.max(...volumes)]
+  }
   const matches = (card: HTMLElement, ignoreSections = false): boolean => {
     const purposes = values('purpose'),
       sections = values('sections')
@@ -100,6 +112,22 @@
       label.hidden = !allowedPurposes().includes(label.dataset['newPurpose'] ?? '')
       const input = label.querySelector<HTMLInputElement>('input')
       if (label.hidden && input) input.checked = false
+    }
+    const [minVolume, maxVolume] = volumeLimits()
+    const from = field('volume-from'),
+      to = field('volume-to')
+    if (from) from.placeholder = String(minVolume)
+    if (to) to.placeholder = String(maxVolume)
+    const selectedPurposes = values('purpose')
+    const sectionCards = typeCards().filter(
+      (card) =>
+        !selectedPurposes.length || selectedPurposes.includes(card.dataset['purpose'] ?? ''),
+    )
+    const sectionsBlock = form.querySelector<HTMLElement>('.new-catalog__sections')
+    if (sectionsBlock) sectionsBlock.hidden = !sectionCards.some((card) => card.dataset['sections'])
+    for (const input of inputs.filter((input) => input.name === 'sections')) {
+      if (!sectionCards.some((card) => card.dataset['sections'] === input.value))
+        input.checked = false
     }
     let found = 0
     for (const card of cards) {
@@ -129,7 +157,9 @@
       reset.disabled =
         type() === 'semitrailer' &&
         !inputs.some((input) =>
-          input.type === 'checkbox' ? input.checked : input.type === 'text' && !!input.value,
+          input.name === 'purpose' || input.type === 'checkbox'
+            ? input.checked
+            : input.type === 'text' && !!input.value,
         )
     if (saveUrl) {
       const url = new URL(location.href)
@@ -155,8 +185,10 @@
     }
   })
   form.addEventListener('change', () => {
+    const [minVolume, maxVolume] = volumeLimits()
     for (const input of inputs.filter((input) => input.type === 'text'))
-      if (input.value) input.value = String(Math.min(40, Math.max(16, Number(input.value))))
+      if (input.value)
+        input.value = String(Math.min(maxVolume, Math.max(minVolume, Number(input.value))))
     const from = field('volume-from'),
       to = field('volume-to')
     if (from?.value && to?.value && Number(from.value) > Number(to.value))
@@ -175,9 +207,11 @@
   const readUrl = (): void => {
     const params = new URLSearchParams(location.search)
     for (const input of inputs) {
-      if (input.type === 'radio')
+      if (input.name === 'type')
         input.checked =
           input.value === (params.get('type') === 'chassis' ? 'chassis' : 'semitrailer')
+      else if (input.name === 'purpose')
+        input.checked = input.value === params.get('purpose')?.split(',')[0]
       else if (input.type === 'checkbox')
         input.checked = (params.get(input.name)?.split(',') ?? []).includes(input.value)
       else
@@ -273,6 +307,7 @@ export const initNewProduct = (): void => {
     }
     const updateConfiguration = (): void => {
       syncFilterTabs(config)
+      const selected = new Map<string, string>()
       const lines = [...config.querySelectorAll<HTMLInputElement>('[data-config-fixed]')].map(
         (input) => `${input.dataset['configLabel'] ?? 'Параметр'}: ${input.value}`,
       )
@@ -281,7 +316,31 @@ export const initNewProduct = (): void => {
           group.dataset['configValue'] ??
           group.querySelector<HTMLInputElement>('input:checked')?.value ??
           'Уточнить с менеджером'
+        selected.set(group.dataset['configId'] ?? '', value)
         lines.push(`${group.dataset['configLabel'] ?? 'Параметр'}: ${value}`)
+      }
+      const model = semitrailerModel({
+        prefix: config.dataset['modelPrefix'] ?? '',
+        volume: config.dataset['modelVolume'] ?? '',
+        sections: config.dataset['modelSections'] ?? '',
+        suspension: selected.get('suspension') ?? '',
+        axleCount: selected.get('axleCount') ?? '',
+        axle: selected.get('axles') ?? selected.get('axle') ?? '',
+        ssuHeight: selected.get('ssuHeight') ?? '',
+        shape: selected.get('crossSection') ?? selected.get('shape') ?? '',
+        insulated: selected.get('insulated') ?? '',
+      })
+      if (model) {
+        const heading = product.querySelector<HTMLElement>('.pdp__title')
+        if (heading) {
+          heading.textContent = model
+          heading.classList.add('pdp__title--configured')
+        }
+        if (!product.hidden) document.title = `${model} — Энергомаш`
+        for (const button of product.querySelectorAll<HTMLElement>('[data-modal-open="quote"]')) {
+          const label = button.dataset['modalModel']?.split(' — ')[1]
+          button.dataset['modalModel'] = label ? `${model} — ${label}` : model
+        }
       }
       const options = [
         ...product.querySelectorAll<HTMLInputElement>('[data-config-option]:checked'),

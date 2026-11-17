@@ -44,7 +44,7 @@
             "volume": 16,
             "sections": 1,
             "availableSsuMm": [1500],
-            "photos": ["91606 IMG_0532.webp", "91605 IMG_0531.webp"],
+            "photos": ["ppc-16-1-side-v2.webp", "ppc-16-1-rear-v2.webp"],
             "sourceItems": [
               { "id": "model-331", "model": "ППЦ-16/1-Р", "code": "91605", "ssuMm": 1500 },
               { "id": "model-332", "model": "ППЦ-16/1-П", "code": "91606", "ssuMm": null }
@@ -242,7 +242,7 @@
             "volume": 16,
             "sections": 2,
             "availableSsuMm": [1500],
-            "photos": ["IMG_8921.webp", "IMG_8924.webp"],
+            "photos": ["ppc-retouched-8149fcfa5a07.webp", "ppc-retouched-43bd9a04bb16.webp"],
             "sourceItems": [
               { "id": "model-333", "model": "ППЦ-16/2-Р", "code": "91607", "ssuMm": 1500 },
               { "id": "model-334", "model": "ППЦ-16/2-П", "code": "91608", "ssuMm": 1500 }
@@ -440,7 +440,7 @@
             "volume": 17,
             "sections": 1,
             "availableSsuMm": [1500],
-            "photos": ["91706 IMG_0533.webp", "91705 IMG_9842.webp"],
+            "photos": ["ppc-retouched-869882f65254.webp", "ppc-retouched-c9fa97b29004.webp"],
             "sourceItems": [
               { "id": "model-335", "model": "ППЦ-17/1-Р", "code": "91705", "ssuMm": 1500 },
               { "id": "model-336", "model": "ППЦ-17/1-П", "code": "91706", "ssuMm": 1500 }
@@ -638,7 +638,7 @@
             "volume": 17,
             "sections": 2,
             "availableSsuMm": [1500],
-            "photos": ["IMG_8925.webp", "IMG_8926.webp"],
+            "photos": ["ppc-retouched-04660a2a7792.webp", "ppc-retouched-659dfd37c0be.webp"],
             "sourceItems": [
               { "id": "model-337", "model": "ППЦ-17/2-Р", "code": "91707", "ssuMm": 1500 },
               { "id": "model-338", "model": "ППЦ-17/2-П", "code": "91708", "ssuMm": 1500 }
@@ -836,7 +836,7 @@
             "volume": 18,
             "sections": 1,
             "availableSsuMm": [1500],
-            "photos": ["91806 IMG_0514.webp", "ППЦ-18_1-Р -код 91805-.webp"],
+            "photos": ["ppc-retouched-aa1c65725d9a.webp", "ppc-retouched-641e00b4bc04.webp"],
             "sourceItems": [
               { "id": "model-339", "model": "ППЦ-18/1-Р", "code": "91805", "ssuMm": 1500 },
               { "id": "model-340", "model": "ППЦ-18/1-П", "code": "91806", "ssuMm": 1500 }
@@ -1035,12 +1035,12 @@
             "sections": 2,
             "availableSsuMm": [1400, 1500],
             "photos": [
-              "IMG_2134.webp",
-              "IMG_2119.webp",
-              "IMG_2134_0.webp",
-              "IMG_2128.webp",
-              "IMG_0517.webp",
-              "IMG_0515.webp"
+              "ppc-retouched-c7ff5d9d09d0.webp",
+              "ppc-retouched-7f699fbbdab4.webp",
+              "ppc-retouched-c7ff5d9d09d0.webp",
+              "ppc-retouched-16b9a780c272.webp",
+              "ppc-retouched-e3d1229d1bfa.webp",
+              "ppc-retouched-0b0f235114c1.webp"
             ],
             "sourceItems": [
               { "id": "model-341", "model": "ППЦ-18/2-Р", "code": "91807", "ssuMm": 1500 },
@@ -1247,7 +1247,7 @@
             "volume": 20,
             "sections": 1,
             "availableSsuMm": [1500],
-            "photos": ["92006 IMG_1720.webp", "ППЦ-20_1-Р -код 92005-.webp"],
+            "photos": ["ppc-retouched-49837cd77600.webp", "ppc-retouched-fe2d421198bd.webp"],
             "sourceItems": [
               { "id": "model-343", "model": "ППЦ-20/1-Р", "code": "92005", "ssuMm": null },
               { "id": "model-344", "model": "ППЦ-20/1-П", "code": "92006", "ssuMm": null },
@@ -1456,14 +1456,14 @@
             "sections": 2,
             "availableSsuMm": [1400, 1500],
             "photos": [
-              "92008 ППЦ-20-2_1.webp",
-              "IMG_2135.webp",
-              "IMG_2108.webp",
-              "92007 ППЦ-23-2-Н.webp",
-              "IMG_2107.webp",
-              "IMG_2117_0.webp",
-              "92006 IMG_1720.webp",
-              "ППЦ-20_1-Р -код 92005-.webp"
+              "ppc-retouched-6e0aaef236c4.webp",
+              "ppc-retouched-13ca41f4f62b.webp",
+              "ppc-retouched-3c3d27da169d.webp",
+              "ppc-retouched-4a924ab41d67.webp",
+              "ppc-retouched-24998b97eb69.webp",
+              "ppc-retouched-09216ba038ea.webp",
+              "ppc-retouched-49837cd77600.webp",
+              "ppc-retouched-fe2d421198bd.webp"
             ],
             "sourceItems": [
               { "id": "model-346", "model": "ППЦ-20/2-П", "code": "92008", "ssuMm": 1500 },
@@ -1679,10 +1679,10 @@
             "sections": 3,
             "availableSsuMm": [1500],
             "photos": [
-              "92008 ППЦ-20-2_1.webp",
-              "92006 IMG_1720.webp",
-              "92007 ППЦ-23-2-Н.webp",
-              "ППЦ-20_1-Р -код 92005-.webp"
+              "ppc-retouched-6e0aaef236c4.webp",
+              "ppc-retouched-49837cd77600.webp",
+              "ppc-retouched-4a924ab41d67.webp",
+              "ppc-retouched-fe2d421198bd.webp"
             ],
             "sourceItems": [
               { "id": "model-345", "model": "ППЦ-20/3-Р", "code": "92009", "ssuMm": null },
@@ -1891,7 +1891,7 @@
             "volume": 22,
             "sections": 1,
             "availableSsuMm": [1500],
-            "photos": ["92206 IMG_1639.webp", "92205 IMG_1594.webp"],
+            "photos": ["ppc-retouched-01b099516d4a.webp", "ppc-retouched-2004960a840d.webp"],
             "sourceItems": [
               { "id": "model-347", "model": "ППЦ-22/1-Р", "code": "92205", "ssuMm": 1500 },
               { "id": "model-348", "model": "ППЦ-22/1-П", "code": "92206", "ssuMm": 1500 }
@@ -2089,7 +2089,7 @@
             "volume": 22,
             "sections": 2,
             "availableSsuMm": [1500],
-            "photos": ["IMG_9723.webp", "92207 IMG_3896.webp"],
+            "photos": ["ppc-retouched-8b40aa53c16e.webp", "ppc-retouched-d1649d6dc73e.webp"],
             "sourceItems": [
               { "id": "model-349", "model": "ППЦ-22/2-Р", "code": "92207", "ssuMm": 1500 },
               { "id": "model-350", "model": "ППЦ-22/2-П", "code": "92208", "ssuMm": null }
@@ -2287,7 +2287,7 @@
             "volume": 22,
             "sections": 3,
             "availableSsuMm": [1500],
-            "photos": ["ППЦ-20 без тягача зима -4-.webp", "ППЦ-20 без тягача зима -7-.webp"],
+            "photos": ["ppc-retouched-821d4a506b6a.webp", "ppc-retouched-921aa8cd2f59.webp"],
             "sourceItems": [
               { "id": "model-351", "model": "ППЦ-22/3-Р", "code": "92209", "ssuMm": 1500 },
               { "id": "model-352", "model": "ППЦ-22/3-П", "code": "92210", "ssuMm": 1500 }
@@ -2485,7 +2485,7 @@
             "volume": 23,
             "sections": 1,
             "availableSsuMm": [1500],
-            "photos": ["IMG_1543.webp", "IMG_1590.webp"],
+            "photos": ["ppc-retouched-84a516968ac5.webp", "ppc-retouched-4a4f00298880.webp"],
             "sourceItems": [
               { "id": "model-353", "model": "ППЦ-23/1-Р", "code": "92305", "ssuMm": 1500 },
               { "id": "model-354", "model": "ППЦ-23/1-П", "code": "92306", "ssuMm": null }
@@ -2683,7 +2683,7 @@
             "volume": 23,
             "sections": 2,
             "availableSsuMm": [1500],
-            "photos": ["92308 ППЦ-22-2-Н -ППЦ-20-Н-.webp", "92307 IMG_9905_0.webp"],
+            "photos": ["ppc-retouched-cd55e8254b18.webp", "ppc-retouched-f83da33f111b.webp"],
             "sourceItems": [
               { "id": "model-355", "model": "ППЦ-23/2-Р", "code": "92307", "ssuMm": 1500 },
               { "id": "model-356", "model": "ППЦ-23/2-П", "code": "92308", "ssuMm": 1500 }
@@ -2881,7 +2881,7 @@
             "volume": 23,
             "sections": 3,
             "availableSsuMm": [1500],
-            "photos": ["IMG_4555.webp"],
+            "photos": ["ppc-retouched-1aa74225635c.webp"],
             "sourceItems": [
               { "id": "model-357", "model": "ППЦ-23/3-Р", "code": "92309", "ssuMm": null },
               { "id": "model-358", "model": "ППЦ-23/3-П", "code": "92310", "ssuMm": 1500 }
@@ -3079,7 +3079,7 @@
             "volume": 24,
             "sections": 1,
             "availableSsuMm": [1500],
-            "photos": ["IMG_3347_0.webp", "IMG_3349.webp"],
+            "photos": ["ppc-retouched-f5699d67b28c.webp", "ppc-retouched-a148b5416d8b.webp"],
             "sourceItems": [
               { "id": "model-360", "model": "ППЦ-24/1-Р", "code": "92403", "ssuMm": 1500 },
               { "id": "model-363", "model": "ППЦ-24/1-П", "code": "92404", "ssuMm": 1500 }
@@ -3278,10 +3278,10 @@
             "sections": 2,
             "availableSsuMm": [1400, 1500],
             "photos": [
-              "92405 IMG_0025.webp",
-              "IMG_9667.webp",
-              "IMG_9904_0.webp",
-              "92406 ППЦ-23-Н -ППЦ-24-2-.webp"
+              "ppc-retouched-8f0e9c7f05e3.webp",
+              "ppc-retouched-fc75b3e8cb82.webp",
+              "ppc-retouched-4a924ab41d67.webp",
+              "ppc-retouched-6691d2a88078.webp"
             ],
             "sourceItems": [
               { "id": "model-364", "model": "ППЦ-24/2-Р", "code": "92405", "ssuMm": 1500 },
@@ -3483,7 +3483,7 @@
             "volume": 24,
             "sections": 3,
             "availableSsuMm": [1500],
-            "photos": ["IMG_4493.webp", "IMG_4492.webp"],
+            "photos": ["ppc-retouched-0608fd361f92.webp", "ppc-retouched-dcc7e814ed2f.webp"],
             "sourceItems": [
               { "id": "model-366", "model": "ППЦ-24/3-Р", "code": "92407", "ssuMm": 1500 },
               { "id": "model-367", "model": "ППЦ-24/3-П", "code": "92408", "ssuMm": 1500 }
@@ -3681,7 +3681,7 @@
             "volume": 26,
             "sections": 1,
             "availableSsuMm": [1500],
-            "photos": ["IMG_4262.webp", "IMG_0367_0.webp"],
+            "photos": ["ppc-retouched-e82cd4d50f52.webp", "ppc-retouched-28dc640c0422.webp"],
             "sourceItems": [
               { "id": "model-368", "model": "ППЦ-26/1-Р", "code": "92603", "ssuMm": 1500 },
               { "id": "model-369", "model": "ППЦ-26/1-П", "code": "92604", "ssuMm": 1500 }
@@ -3879,7 +3879,7 @@
             "volume": 26,
             "sections": 2,
             "availableSsuMm": [1500],
-            "photos": ["92606 IMG_0550.webp", "92605 IMG_4556_0.webp"],
+            "photos": ["ppc-retouched-e4ad44fa61ca.webp", "ppc-retouched-99fa3eec232e.webp"],
             "sourceItems": [
               { "id": "model-370", "model": "ППЦ-26/2-Р", "code": "92605", "ssuMm": null },
               { "id": "model-371", "model": "ППЦ-26/2-П", "code": "92606", "ssuMm": 1500 }
@@ -4078,10 +4078,10 @@
             "sections": 3,
             "availableSsuMm": [1400, 1500],
             "photos": [
-              "92608 IMG_4494.webp",
-              "IMG_3516.webp",
-              "IMG_3996.webp",
-              "92607 IMG_4579.webp"
+              "ppc-retouched-dd0383c00799.webp",
+              "ppc-retouched-e34455a64488.webp",
+              "ppc-retouched-6123614fef18.webp",
+              "ppc-retouched-9bb05b0abebd.webp"
             ],
             "sourceItems": [
               { "id": "model-372", "model": "ППЦ-26/3-Р", "code": "92607", "ssuMm": 1500 },
@@ -4283,7 +4283,7 @@
             "volume": 28,
             "sections": 1,
             "availableSsuMm": [1350],
-            "photos": ["IMG_0370.webp", "IMG_0371.webp"],
+            "photos": ["ppc-retouched-25ec19532aaa.webp", "ppc-retouched-92597534bfc9.webp"],
             "sourceItems": [
               { "id": "model-374", "model": "ППЦ-28/1-Р", "code": "92801", "ssuMm": 1350 },
               { "id": "model-375", "model": "ППЦ-28/1-П", "code": "92802", "ssuMm": 1350 }
@@ -4481,7 +4481,7 @@
             "volume": 28,
             "sections": 2,
             "availableSsuMm": [1350],
-            "photos": ["92804 IMG_9312.webp", "92803 IMG_9301.webp"],
+            "photos": ["ppc-retouched-9ff5cc95d4ca.webp", "ppc-retouched-c9a7729b7f0a.webp"],
             "sourceItems": [
               { "id": "model-376", "model": "ППЦ-28/2-Р", "code": "92803", "ssuMm": 1350 },
               { "id": "model-377", "model": "ППЦ-28/2-П", "code": "92804", "ssuMm": 1350 }
@@ -4680,11 +4680,11 @@
             "sections": 3,
             "availableSsuMm": [1350, 1400, 1500],
             "photos": [
-              "IMG_0550.webp",
-              "IMG_2141.webp",
-              "IMG_2140.webp",
-              "92806 ППЦ-28-3_2.webp",
-              "ППЦ-28-3_1.webp"
+              "ppc-retouched-6be32afe2a2b.webp",
+              "ppc-retouched-98403a53902b.webp",
+              "ppc-retouched-9d41960d435f.webp",
+              "ppc-retouched-9494341c73fe.webp",
+              "ppc-retouched-a8e23c2abf82.webp"
             ],
             "sourceItems": [
               { "id": "model-378", "model": "ППЦ-28/3-Р", "code": "92805", "ssuMm": 1350 },
@@ -4889,7 +4889,7 @@
             "volume": 28,
             "sections": 4,
             "availableSsuMm": [1250, 1350],
-            "photos": ["IMG_2765.webp"],
+            "photos": ["ppc-retouched-edf8dc7fbfe6.webp"],
             "sourceItems": [
               { "id": "stock-765", "model": "ППЦ-28/4К-П3-BPW-1350", "code": null, "ssuMm": 1350 },
               { "id": "stock-766", "model": "ППЦ-28/4-П3-BPW-1250", "code": null, "ssuMm": 1250 },
@@ -5094,10 +5094,7 @@
             "volume": 30,
             "sections": 1,
             "availableSsuMm": [1350],
-            "photos": [
-              "WhatsApp Image 2022-06-17 at 14-57-26 -1-.webp",
-              "WhatsApp Image 2022-06-17 at 14-57-27.webp"
-            ],
+            "photos": ["ppc-retouched-253122d43ee6.webp", "ppc-retouched-d9f8964b88fa.webp"],
             "sourceItems": [
               { "id": "model-380", "model": "ППЦ-30/1-Р", "code": "93001", "ssuMm": 1350 },
               { "id": "model-381", "model": "ППЦ-30/1-П", "code": "93002", "ssuMm": 1350 }
@@ -5295,7 +5292,7 @@
             "volume": 30,
             "sections": 2,
             "availableSsuMm": [1350],
-            "photos": ["93004 IMG_9281.webp", "93003 IMG_9285.webp"],
+            "photos": ["ppc-retouched-1474d20895c5.webp", "ppc-retouched-2ed945443f09.webp"],
             "sourceItems": [
               { "id": "model-382", "model": "ППЦ-30/2-Р", "code": "93003", "ssuMm": 1350 },
               { "id": "model-383", "model": "ППЦ-30/2-П", "code": "93004", "ssuMm": 1350 }
@@ -5494,11 +5491,11 @@
             "sections": 3,
             "availableSsuMm": [1350, 1400, 1500],
             "photos": [
-              "IMG_4133.webp",
-              "IMG_0543.webp",
-              "IMG_2798.webp",
-              "93006 IMG_0521.webp",
-              "93005 IMG_9738.webp"
+              "ppc-retouched-004f70180783.webp",
+              "ppc-retouched-7af2625ef0b3.webp",
+              "ppc-retouched-7570ec1a482b.webp",
+              "ppc-retouched-7d3250524642.webp",
+              "ppc-retouched-c14ddecded50.webp"
             ],
             "sourceItems": [
               { "id": "model-384", "model": "ППЦ-30/3-Р", "code": "93005", "ssuMm": 1350 },
@@ -5708,10 +5705,10 @@
             "sections": 3,
             "availableSsuMm": [1350, 1500],
             "photos": [
-              "IMG_4625.webp",
-              "IMG_3644.webp",
-              "93502 IMG_4411.webp",
-              "93501 IMG_4422.webp"
+              "ppc-retouched-e71f5ff77d13.webp",
+              "ppc-retouched-632f8ea20b63.webp",
+              "ppc-retouched-9e944c6b8490.webp",
+              "ppc-retouched-a8a6aa4fbb8a.webp"
             ],
             "sourceItems": [
               { "id": "model-386", "model": "ППЦ-35/3-Р", "code": "93501", "ssuMm": 1350 },
@@ -5914,7 +5911,7 @@
             "volume": 37,
             "sections": 3,
             "availableSsuMm": [1350],
-            "photos": ["93702 IMG_4404.webp", "93701 IMG_4410.webp"],
+            "photos": ["ppc-retouched-e2b290ae66aa.webp", "ppc-retouched-ec5eab0a04bf.webp"],
             "sourceItems": [
               { "id": "model-388", "model": "ППЦ-37/3-Р", "code": "93701", "ssuMm": 1350 },
               { "id": "model-389", "model": "ППЦ-37/3-П", "code": "93702", "ssuMm": 1350 }
@@ -6112,7 +6109,7 @@
             "volume": 37,
             "sections": 4,
             "availableSsuMm": [1350],
-            "photos": ["93704 IMG_4340.webp", "93703 IMG_4334.webp"],
+            "photos": ["ppc-retouched-d445f38cefc9.webp", "ppc-retouched-52bf6181f141.webp"],
             "sourceItems": [
               { "id": "model-390", "model": "ППЦ-37/4-Р", "code": "93703", "ssuMm": 1350 },
               { "id": "model-391", "model": "ППЦ-37/4-П", "code": "93704", "ssuMm": 1350 }
@@ -6310,10 +6307,7 @@
             "volume": 40,
             "sections": 4,
             "availableSsuMm": [1350],
-            "photos": [
-              "94002 ППЦ-40 с тягачом зима -2-.webp",
-              "94001 ППЦ-40 с тягачом зима -17-.webp"
-            ],
+            "photos": ["ppc-retouched-6774f95ae582.webp", "ppc-retouched-4a76a2bb44a0.webp"],
             "sourceItems": [
               { "id": "model-392", "model": "ППЦ-40/4-Р", "code": "94001", "ssuMm": 1350 },
               { "id": "model-393", "model": "ППЦ-40/4-П", "code": "94002", "ssuMm": 1350 }
@@ -6521,7 +6515,7 @@
             "volume": 16,
             "sections": 1,
             "availableSsuMm": [1400, 1500],
-            "photos": ["91604 ППЦ-18-Н_1 -ППЦ-18-Н-.webp", "ППЦ-18-Н_2 -ППЦ-16-Н-.webp"],
+            "photos": ["ppcn-retouched-59adee97d6ac.webp", "ppcn-retouched-4d39e6abf26c.webp"],
             "sourceItems": [
               { "id": "model-305", "model": "ППЦН-16-П2-PLT-1500", "code": null, "ssuMm": 1500 },
               { "id": "model-306", "model": "ППЦН-16-Р2-PLT-1500", "code": null, "ssuMm": 1500 },
@@ -6769,7 +6763,7 @@
             "volume": 17,
             "sections": 1,
             "availableSsuMm": [1400, 1500],
-            "photos": ["91704 IMG_0513.webp", "91703 IMG_0525.webp"],
+            "photos": ["ppcn-retouched-129e80818313.webp", "ppcn-retouched-923061d5b87c.webp"],
             "sourceItems": [
               { "id": "model-303", "model": "ППЦН-17-П2-PLT-1500", "code": null, "ssuMm": 1500 },
               { "id": "model-304", "model": "ППЦН-17-Р2-PLT-1500", "code": null, "ssuMm": 1500 },
@@ -7017,7 +7011,11 @@
             "volume": 18,
             "sections": 1,
             "availableSsuMm": [1400, 1500],
-            "photos": ["91804 IMG_0524.webp", "IMG_0517_0.webp", "91803 IMG_0324.webp"],
+            "photos": [
+              "ppcn-retouched-e5655870d72b.webp",
+              "ppcn-retouched-e3d1229d1bfa.webp",
+              "ppcn-retouched-d6f65bbd48be.webp"
+            ],
             "sourceItems": [
               { "id": "model-301", "model": "ППЦН-18-П2-PLT-1500", "code": null, "ssuMm": 1500 },
               { "id": "model-302", "model": "ППЦН-18-Р2-PLT-1500", "code": null, "ssuMm": 1500 },
@@ -7266,29 +7264,27 @@
             "sections": 1,
             "availableSsuMm": [1400, 1500],
             "photos": [
-              "ППЦ-20-Н -ППЦ-20-Н-п-.webp",
-              "IMG_1723.webp",
-              "IMG_4530.webp",
-              "IMG_4568.webp",
-              "IMG_4566.webp",
-              "IMG_4521.webp",
-              "IMG_4523.webp",
-              "IMG_4548.webp",
-              "IMG_4547.webp",
-              "ППЦ-20-Н -ППЦ-20-Н-р-.webp",
-              "IMG_4517.webp",
-              "IMG_4550.webp",
-              "IMG_4557.webp",
-              "IMG_4514.webp",
-              "IMG_4528.webp",
-              "IMG_4541.webp",
-              "IMG_4576.webp",
-              "IMG_4540_0.webp",
-              "IMG_4535.webp",
-              "IMG_4523_0.webp",
-              "IMG_4528_0.webp",
-              "IMG_2536.webp",
-              "IMG_2696.webp"
+              "ppcn-retouched-0516cb6f80c9.webp",
+              "ppcn-retouched-71bc3072768f.webp",
+              "ppcn-retouched-8a834ec3e599.webp",
+              "ppcn-retouched-63790f6e5044.webp",
+              "ppcn-retouched-e67a7de21274.webp",
+              "ppcn-retouched-f405f5e4622f.webp",
+              "ppcn-retouched-0077dcb58527.webp",
+              "ppcn-retouched-0d74ce5ef3d8.webp",
+              "ppcn-retouched-160a11bf1f3e.webp",
+              "ppcn-retouched-4c5b298199c8.webp",
+              "ppcn-retouched-a10e44d7e2a3.webp",
+              "ppcn-retouched-83355eaa5761.webp",
+              "ppcn-retouched-20b50fd4ea08.webp",
+              "ppcn-retouched-a1434a85c4b9.webp",
+              "ppcn-retouched-6cafc229be8e.webp",
+              "ppcn-retouched-e24807d404cb.webp",
+              "ppcn-retouched-c2204bd81263.webp",
+              "ppcn-retouched-a12166d6e44f.webp",
+              "ppcn-retouched-4b882d9bf8ea.webp",
+              "ppcn-retouched-25ed4992ea05.webp",
+              "ppcn-retouched-a82c3d6c6a84.webp"
             ],
             "sourceItems": [
               { "id": "model-299", "model": "ППЦН-20-П2-PLT-1500", "code": null, "ssuMm": 1500 },
@@ -7591,19 +7587,19 @@
             "sections": 1,
             "availableSsuMm": [1400, 1500],
             "photos": [
-              "ППЦ-22-2-Н -ППЦ-22-Н-п-.webp",
-              "ППЦ-22-2-Н -ППЦ-22-Н-р-.webp",
-              "IMG_4540_0.webp",
-              "IMG_4568.webp",
-              "IMG_4535.webp",
-              "IMG_4548.webp",
-              "IMG_4521.webp",
-              "IMG_4523_0.webp",
-              "IMG_4550.webp",
-              "IMG_4528_0.webp",
-              "IMG_4541.webp",
-              "IMG_4517.webp",
-              "IMG_4514.webp"
+              "ppcn-retouched-d37d0eb0bb12.webp",
+              "ppcn-retouched-65fe000ff01e.webp",
+              "ppcn-retouched-a12166d6e44f.webp",
+              "ppcn-retouched-63790f6e5044.webp",
+              "ppcn-retouched-4b882d9bf8ea.webp",
+              "ppcn-retouched-0d74ce5ef3d8.webp",
+              "ppcn-retouched-f405f5e4622f.webp",
+              "ppcn-retouched-0077dcb58527.webp",
+              "ppcn-retouched-83355eaa5761.webp",
+              "ppcn-retouched-6cafc229be8e.webp",
+              "ppcn-retouched-e24807d404cb.webp",
+              "ppcn-retouched-a10e44d7e2a3.webp",
+              "ppcn-retouched-a1434a85c4b9.webp"
             ],
             "sourceItems": [
               { "id": "model-297", "model": "ППЦН-22-П2-PLT-1500", "code": null, "ssuMm": 1500 },
@@ -7909,10 +7905,9 @@
             "sections": 1,
             "availableSsuMm": [1400, 1500],
             "photos": [
-              "ППЦ-22-2-Н -ППЦ-23-Н-.webp",
-              "IMG_3873_1.webp",
-              "IMG_3873_0.webp",
-              "ППЦ-22-2-Н -ППЦ-23-Н-п-.webp"
+              "ppcn-retouched-85e5b4f63e89.webp",
+              "ppcn-retouched-c93283557364.webp",
+              "ppcn-retouched-24d75aa37bdb.webp"
             ],
             "sourceItems": [
               { "id": "model-295", "model": "ППЦН-23-П2-PLT-1500", "code": null, "ssuMm": 1500 },
@@ -8162,19 +8157,19 @@
             "sections": 1,
             "availableSsuMm": [1400, 1500],
             "photos": [
-              "ППЦ-23-2-Н -ППЦ-24-Н-П-.webp",
-              "92401 IMG_9904.webp",
-              "IMG_4540_0.webp",
-              "IMG_4568.webp",
-              "IMG_4535.webp",
-              "IMG_4548.webp",
-              "IMG_4521.webp",
-              "IMG_4523_0.webp",
-              "IMG_4550.webp",
-              "IMG_4528_0.webp",
-              "IMG_4541.webp",
-              "IMG_4517.webp",
-              "IMG_4514.webp"
+              "ppcn-retouched-7d7885b66d62.webp",
+              "ppcn-retouched-fd32981aa6a3.webp",
+              "ppcn-retouched-a12166d6e44f.webp",
+              "ppcn-retouched-63790f6e5044.webp",
+              "ppcn-retouched-4b882d9bf8ea.webp",
+              "ppcn-retouched-0d74ce5ef3d8.webp",
+              "ppcn-retouched-f405f5e4622f.webp",
+              "ppcn-retouched-0077dcb58527.webp",
+              "ppcn-retouched-83355eaa5761.webp",
+              "ppcn-retouched-6cafc229be8e.webp",
+              "ppcn-retouched-e24807d404cb.webp",
+              "ppcn-retouched-a10e44d7e2a3.webp",
+              "ppcn-retouched-a1434a85c4b9.webp"
             ],
             "sourceItems": [
               { "id": "model-293", "model": "ППЦН-24-П2-PLT-1500", "code": null, "ssuMm": 1500 },
@@ -8474,7 +8469,11 @@
             "volume": 25,
             "sections": 1,
             "availableSsuMm": [1350],
-            "photos": ["DSC_0092.webp", "DSC_0126.webp", "DSC_0096.webp"],
+            "photos": [
+              "ppcn-retouched-b979db298bc1.webp",
+              "ppcn-retouched-20a50586e1bf.webp",
+              "ppcn-retouched-7b27959b4d04.webp"
+            ],
             "sourceItems": [
               { "id": "model-646", "model": "ППЦН-25ТК-Р3-BPW-1350", "code": null, "ssuMm": 1350 },
               { "id": "model-694", "model": "ППЦН-25ТК-П3-BPW-1350", "code": null, "ssuMm": 1350 }
@@ -8708,7 +8707,7 @@
             "volume": 26,
             "sections": 1,
             "availableSsuMm": [1400, 1500],
-            "photos": ["92602 IMG_0367.webp", "92601 IMG_0369.webp"],
+            "photos": ["ppcn-retouched-28dc640c0422.webp", "ppcn-retouched-405862331795.webp"],
             "sourceItems": [
               { "id": "model-291", "model": "ППЦН-26-П3-PLT-1500", "code": null, "ssuMm": 1500 },
               { "id": "model-292", "model": "ППЦН-26-Р3-PLT-1500", "code": null, "ssuMm": 1500 },
@@ -9007,7 +9006,7 @@
             "volume": 28,
             "sections": 1,
             "availableSsuMm": [1400, 1500],
-            "photos": ["92602 IMG_0367.webp", "92601 IMG_0369.webp"],
+            "photos": ["ppcn-retouched-28dc640c0422.webp", "ppcn-retouched-405862331795.webp"],
             "sourceItems": [
               { "id": "model-1338", "model": "ППЦН-28-Р3-PLT-1500", "code": null, "ssuMm": 1500 },
               { "id": "model-1339", "model": "ППЦН-28-П3-PLT-1500", "code": null, "ssuMm": 1500 },
@@ -9256,15 +9255,15 @@
             "sections": 1,
             "availableSsuMm": [1350, 1400, 1500],
             "photos": [
-              "92601 IMG_0369.webp",
-              "IMG_3421.webp",
-              "92602 IMG_0367.webp",
-              "IMG_2509.webp",
-              "IMG_2499.webp",
-              "IMG_2487.webp",
-              "IMG_2496.webp",
-              "IMG_2494.webp",
-              "IMG_2478.webp"
+              "ppcn-retouched-405862331795.webp",
+              "ppcn-retouched-729d2978d2f0.webp",
+              "ppcn-retouched-28dc640c0422.webp",
+              "ppcn-retouched-eabc8bac2980.webp",
+              "ppcn-retouched-c561d2f4d1e5.webp",
+              "ppcn-retouched-d1f40f5a695d.webp",
+              "ppcn-retouched-b18c6ee1b87b.webp",
+              "ppcn-retouched-2843945521bc.webp",
+              "ppcn-retouched-566f101421b7.webp"
             ],
             "sourceItems": [
               { "id": "model-692", "model": "ППЦН-30ТК-Р3-BPW-1350", "code": null, "ssuMm": 1350 },
@@ -9598,10 +9597,10 @@
             "sections": 1,
             "availableSsuMm": [1400, 1450],
             "photos": [
-              "IMG_2925.webp",
-              "IMG_2961_0.webp",
-              "ППЦТ-38 термос нефть -7-.webp",
-              "ППЦТ-38 термос нефть -1-.webp"
+              "ppcn-retouched-f2b2fd85d222.webp",
+              "ppcn-retouched-a848040695eb.webp",
+              "ppcn-retouched-0fd6c348c4c9.webp",
+              "ppcn-retouched-9d1aa156c495.webp"
             ],
             "sourceItems": [
               { "id": "model-1474", "model": "ППЦН-32ТК-Р3-BPW-1450", "code": null, "ssuMm": 1450 },
@@ -9823,7 +9822,7 @@
             "volume": 35,
             "sections": 1,
             "availableSsuMm": [1400, 1500],
-            "photos": ["92602 IMG_0367.webp", "92601 IMG_0369.webp"],
+            "photos": ["ppcn-retouched-28dc640c0422.webp", "ppcn-retouched-405862331795.webp"],
             "sourceItems": [
               { "id": "model-1370", "model": "ППЦН-35-Р3-PLT-1500", "code": null, "ssuMm": 1500 },
               { "id": "model-1371", "model": "ППЦН-35-П3-PLT-1500", "code": null, "ssuMm": 1500 },
@@ -10072,9 +10071,9 @@
             "sections": 1,
             "availableSsuMm": [1450],
             "photos": [
-              "ППЦТ-38 термос нефть -8-.webp",
-              "ППЦТ-38 термос нефть -7-.webp",
-              "ППЦТ-38 термос нефть -4-.webp"
+              "ppcn-retouched-fb59ecb69cce.webp",
+              "ppcn-retouched-0fd6c348c4c9.webp",
+              "ppcn-retouched-a5ac1529947c.webp"
             ],
             "sourceItems": [
               { "id": "model-696", "model": "ППЦН-36ТК-Р3-BPW-1450", "code": null, "ssuMm": 1450 },
@@ -10301,7 +10300,7 @@
             "volume": 38,
             "sections": 1,
             "availableSsuMm": [1450],
-            "photos": ["IMG_2961.webp", "IMG_2922.webp"],
+            "photos": ["ppcn-retouched-a848040695eb.webp", "ppcn-retouched-0a4135c0b68e.webp"],
             "sourceItems": [
               { "id": "model-681", "model": "ППЦН-38ТК-Р3-BPW-1450", "code": null, "ssuMm": 1450 },
               { "id": "model-695", "model": "ППЦН-38ТК-П3-BPW-1450", "code": null, "ssuMm": 1450 }
@@ -10537,7 +10536,7 @@
             "volume": 16,
             "sections": 1,
             "availableSsuMm": [1400, 1500],
-            "photos": ["91602 IMG_1060.webp", "91601 IMG_1072.webp"],
+            "photos": ["ppctv-retouched-c59845999fc1.webp", "ppctv-retouched-8f290b4bf935.webp"],
             "sourceItems": [
               { "id": "model-289", "model": "ППЦТВ-16-П2-PLT-1500", "code": null, "ssuMm": 1500 },
               { "id": "model-290", "model": "ППЦТВ-16-Р2-PLT-1500", "code": null, "ssuMm": 1500 },
@@ -10752,10 +10751,10 @@
             "sections": 1,
             "availableSsuMm": [1400, 1500],
             "photos": [
-              "91702 IMG_1073.webp",
-              "IMG_3754.webp",
-              "IMG_3786.webp",
-              "91701 IMG_1105.webp"
+              "ppctv-retouched-7ab749b3348a.webp",
+              "ppctv-retouched-fa7683606d02.webp",
+              "ppctv-retouched-f573c809146e.webp",
+              "ppctv-retouched-0b1d178f387f.webp"
             ],
             "sourceItems": [
               { "id": "model-287", "model": "ППЦТВ-17-П2-PLT-1500", "code": null, "ssuMm": 1500 },
@@ -10970,7 +10969,7 @@
             "volume": 18,
             "sections": 1,
             "availableSsuMm": [1400, 1500],
-            "photos": ["91802 IMG_1113.webp", "91801 IMG_1082.webp"],
+            "photos": ["ppctv-retouched-6adc6c7a60aa.webp", "ppctv-retouched-b1c71d575014.webp"],
             "sourceItems": [
               { "id": "model-285", "model": "ППЦТВ-18-П2-PLT-1500", "code": null, "ssuMm": 1500 },
               { "id": "model-286", "model": "ППЦТВ-18-Р2-PLT-1500", "code": null, "ssuMm": 1500 },
@@ -11185,35 +11184,30 @@
             "sections": 1,
             "availableSsuMm": [1400, 1500],
             "photos": [
-              "92002 IMG_1393.webp",
-              "IMG_4496.webp",
-              "IMG_4509_0.webp",
-              "IMG_4494.webp",
-              "IMG_4495.webp",
-              "IMG_4490.webp",
-              "IMG_4212_0.webp",
-              "IMG_4229_0.webp",
-              "IMG_4230.webp",
-              "IMG_4236.webp",
-              "IMG_4236_0.webp",
-              "IMG_4216.webp",
-              "IMG_4216_0.webp",
-              "IMG_3607.webp",
-              "92001 IMG_1533.webp",
-              "IMG_3629.webp",
-              "IMG_4504.webp",
-              "IMG_4513.webp",
-              "IMG_4509.webp",
-              "IMG_4496_0.webp",
-              "IMG_4509_1.webp",
-              "IMG_5376.webp",
-              "IMG_5377.webp",
-              "IMG_5381.webp",
-              "IMG_5378.webp",
-              "IMG_5490.webp",
-              "IMG_5476.webp",
-              "IMG_5527.webp",
-              "IMG_5416.webp"
+              "ppctv-retouched-5c6efaccc58c.webp",
+              "ppctv-retouched-74f41b2bdd1c.webp",
+              "ppctv-retouched-8d43b07cb24a.webp",
+              "ppctv-retouched-920b8e4fc330.webp",
+              "ppctv-retouched-2c6a8017a5f2.webp",
+              "ppctv-retouched-7d3c4cf18d2e.webp",
+              "ppctv-retouched-66b267bb8258.webp",
+              "ppctv-retouched-1195f63ee75a.webp",
+              "ppctv-retouched-5e08f62f157d.webp",
+              "ppctv-retouched-53f571a965ba.webp",
+              "ppctv-retouched-67a23b3fa6b2.webp",
+              "ppctv-retouched-2be92a68d254.webp",
+              "ppctv-retouched-b519dba64f87.webp",
+              "ppctv-retouched-09ab0d7d3027.webp",
+              "ppctv-retouched-d568d4a53955.webp",
+              "ppctv-retouched-51954cf2ef96.webp",
+              "ppctv-retouched-05b2b6c066b7.webp",
+              "ppctv-retouched-faab30c84d67.webp",
+              "ppctv-retouched-a490a831947d.webp",
+              "ppctv-retouched-98669e86d41d.webp",
+              "ppctv-retouched-ac2c21f672b1.webp",
+              "ppctv-retouched-f26bc7f21d21.webp",
+              "ppctv-retouched-af9aac8ac09f.webp",
+              "ppctv-retouched-555768d01f7e.webp"
             ],
             "sourceItems": [
               { "id": "model-283", "model": "ППЦТВ-20-П2-PLT-1500", "code": null, "ssuMm": 1500 },
@@ -11561,10 +11555,10 @@
             "sections": 1,
             "availableSsuMm": [1400, 1500],
             "photos": [
-              "92202 IMG_1232.webp",
-              "92201 IMG_1321.webp",
-              "IMG_4494.webp",
-              "IMG_4509.webp"
+              "ppctv-retouched-017024d16f27.webp",
+              "ppctv-retouched-955108c6ba32.webp",
+              "ppctv-retouched-920b8e4fc330.webp",
+              "ppctv-retouched-8d43b07cb24a.webp"
             ],
             "sourceItems": [
               { "id": "model-281", "model": "ППЦТВ-22-П2-PLT-1500", "code": null, "ssuMm": 1500 },
@@ -11835,7 +11829,7 @@
             "volume": 23,
             "sections": 1,
             "availableSsuMm": [1400, 1500],
-            "photos": ["92302 IMG_1316.webp", "92301 IMG_1291.webp"],
+            "photos": ["ppctv-retouched-e37386ab7379.webp", "ppctv-retouched-84e8455ac8a8.webp"],
             "sourceItems": [
               { "id": "model-279", "model": "ППЦТВ-23-П2-PLT-1500", "code": null, "ssuMm": 1500 },
               { "id": "model-280", "model": "ППЦТВ-23-Р2-PLT-1500", "code": null, "ssuMm": 1500 },
@@ -12050,10 +12044,10 @@
             "sections": 1,
             "availableSsuMm": [1400, 1500],
             "photos": [
-              "92302 IMG_1316.webp",
-              "92301 IMG_1291.webp",
-              "IMG_4494.webp",
-              "IMG_4509.webp"
+              "ppctv-retouched-e37386ab7379.webp",
+              "ppctv-retouched-84e8455ac8a8.webp",
+              "ppctv-retouched-920b8e4fc330.webp",
+              "ppctv-retouched-8d43b07cb24a.webp"
             ],
             "sourceItems": [
               { "id": "model-886", "model": "ППЦТВ-24-Р2-PLT-1500", "code": null, "ssuMm": 1500 },
@@ -12325,16 +12319,14 @@
             "sections": 1,
             "availableSsuMm": [1400, 1500],
             "photos": [
-              "IMG_4431.webp",
-              "IMG_4440.webp",
-              "IMG_4439_0.webp",
-              "IMG_4443.webp",
-              "IMG_4441.webp",
-              "IMG_4428.webp",
-              "IMG_4443_0.webp",
-              "IMG_4439.webp",
-              "IMG_4432.webp",
-              "IMG_4427.webp"
+              "ppctv-retouched-5b8d6fb3e030.webp",
+              "ppctv-retouched-051d04d0bd6a.webp",
+              "ppctv-retouched-d2ab90d6d81e.webp",
+              "ppctv-retouched-c6789f411fb2.webp",
+              "ppctv-retouched-b4e38b13c60e.webp",
+              "ppctv-retouched-bc4a30b7c07f.webp",
+              "ppctv-retouched-a0878266a83a.webp",
+              "ppctv-retouched-e107d4dc1936.webp"
             ],
             "sourceItems": [
               { "id": "model-903", "model": "ППЦТВ-26-Р3-PLT-1500", "code": null, "ssuMm": 1500 },

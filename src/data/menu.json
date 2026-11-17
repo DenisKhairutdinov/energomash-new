@@ -4,69 +4,69 @@
       {
         "id": "semitrailers",
         "title": "Полуприцепы-цистерны",
-        "url": "/catalog.html?type=semitrailer",
+        "url": "/catalog-new.html?type=semitrailer",
         "children": [
           {
             "id": "semitrailers-light-oil",
             "title": "Для светлых нефтепродуктов",
-            "url": "/catalog.html?type=semitrailer&purpose=fuel"
+            "url": "/catalog-new.html?type=semitrailer&purpose=fuel"
           },
           {
             "id": "semitrailers-dark-oil",
             "title": "Для тёмных нефтепродуктов",
-            "url": "/catalog.html?type=semitrailer&purpose=oil"
+            "url": "/catalog-new.html?type=semitrailer&purpose=oil"
           },
           {
             "id": "semitrailers-tech-water",
             "title": "Для технической воды",
-            "url": "/catalog.html?type=semitrailer&purpose=tech-water"
+            "url": "/catalog-new.html?type=semitrailer&purpose=tech-water"
           },
           {
             "id": "semitrailers-vacuum",
             "title": "Вакуумные",
-            "url": "/catalog.html?type=semitrailer&purpose=vacuum"
+            "url": "/catalog-new.html?type=semitrailer&purpose=vacuum"
           }
         ]
       },
       {
         "id": "chassis",
         "title": "Автоцистерны",
-        "url": "/catalog.html?type=chassis",
+        "url": "/catalog-new.html?type=chassis",
         "children": [
           {
             "id": "chassis-refuelers",
             "title": "Автотопливозаправщики",
-            "url": "/catalog.html?type=chassis&purpose=refueler"
+            "url": "/catalog-new.html?type=chassis&purpose=refueler"
           },
           {
             "id": "chassis-light-oil",
             "title": "Для светлых нефтепродуктов",
-            "url": "/catalog.html?type=chassis&purpose=fuel"
+            "url": "/catalog-new.html?type=chassis&purpose=fuel"
           },
           {
             "id": "chassis-dark-oil",
             "title": "Для тёмных нефтепродуктов",
-            "url": "/catalog.html?type=chassis&purpose=oil"
+            "url": "/catalog-new.html?type=chassis&purpose=oil"
           },
           {
             "id": "chassis-tech-water",
             "title": "Для технической воды",
-            "url": "/catalog.html?type=chassis&purpose=tech-water"
+            "url": "/catalog-new.html?type=chassis&purpose=tech-water"
           },
           {
             "id": "chassis-drinking-water",
             "title": "Для питьевой воды",
-            "url": "/catalog.html?type=chassis&purpose=drinking-water"
+            "url": "/catalog-new.html?type=chassis&purpose=drinking-water"
           },
           {
             "id": "chassis-oil-gathering",
             "title": "Для сбора нефти",
-            "url": "/catalog.html?type=chassis&purpose=oil-gathering"
+            "url": "/catalog-new.html?type=chassis&purpose=oil-gathering"
           },
           {
             "id": "chassis-municipal",
             "title": "Коммунальные",
-            "url": "/catalog.html?type=chassis&purpose=municipal"
+            "url": "/catalog-new.html?type=chassis&purpose=municipal"
           }
         ]
       }
@@ -75,15 +75,8 @@
       {
         "id": "catalog",
         "title": "Каталог",
-        "url": "/catalog.html",
+        "url": "/catalog-new.html",
         "accent": true,
-        "catalog": true
-      },
-      {
-        "id": "stock",
-        "title": "В наличии",
-        "url": "/catalog.html?in-stock=1",
-        "urlSuffix": "&in-stock=1",
         "catalog": true
       },
       {

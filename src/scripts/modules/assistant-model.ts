@@ -1,6 +1,7 @@
 import type {
   BufferAttribute,
   Material,
+  Mesh,
   PerspectiveCamera,
   SkinnedMesh,
   WebGLRenderer,
@@ -49,7 +50,27 @@ export async function mountAssistantModel(
   model.traverse((object) => {
     if ('isSkinnedMesh' in object) skins.push(object as SkinnedMesh)
   })
-  const skinned = skins.at(0)
+  // The lightweight model has its rest pose baked and no skeleton.
+  let plainMesh: Mesh | undefined
+  model.traverse((object) => {
+    if (!plainMesh && 'isMesh' in object) plainMesh = object as Mesh
+  })
+  const skinned = skins.at(0) ?? plainMesh
+  // The optimized GLB stores attributes in an interleaved vertex buffer.
+  // Deformation needs separate Float32 arrays, not the shared interleaved data.
+  if (skinned) {
+    for (const name of ['position', 'normal']) {
+      const attribute = skinned.geometry.getAttribute(name)
+      if (!('isInterleavedBufferAttribute' in attribute)) continue
+      const values = new Float32Array(attribute.count * 3)
+      for (let i = 0; i < attribute.count; i++) {
+        values[i * 3] = attribute.getX(i)
+        values[i * 3 + 1] = attribute.getY(i)
+        values[i * 3 + 2] = attribute.getZ(i)
+      }
+      skinned.geometry.setAttribute(name, new THREE.Float32BufferAttribute(values, 3))
+    }
+  }
 
   // Светлее: материал не металлический, текстура подсвечивается собственным свечением
   if (skinned) {
@@ -67,8 +88,7 @@ export async function mountAssistantModel(
       }
       // В атласе модели у глаз нет тёмного зрачка (особенно левый выглядит «пустым»): дорисовываем радужку, зрачок и блик
       const source = lit.map as
-        | { image?: { width: number; height: number } & CanvasImageSource }
-        | undefined
+        { image?: { width: number; height: number } & CanvasImageSource } | undefined
       if (source?.image) {
         const paint = document.createElement('canvas')
         paint.width = source.image.width

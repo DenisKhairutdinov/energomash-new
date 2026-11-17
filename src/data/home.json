@@ -192,37 +192,37 @@
       {
         "title": "Тёмные нефтепродукты",
         "count": 295,
-        "url": "/catalog.html?purpose=oil",
+        "url": "/catalog-new.html?purpose=oil",
         "photo": "IMG_4530.webp"
       },
       {
         "title": "Техническая вода",
         "count": 195,
-        "url": "/catalog.html?purpose=tech-water",
+        "url": "/catalog-new.html?purpose=tech-water",
         "photo": "IMG_4496.webp"
       },
       {
         "title": "Светлые нефтепродукты",
         "count": 175,
-        "url": "/catalog.html?purpose=fuel",
+        "url": "/catalog-new.html?purpose=fuel",
         "photo": "IMG_2119.webp"
       },
       {
         "title": "Автотопливозаправщики",
         "count": 122,
-        "url": "/catalog.html?purpose=refueler",
+        "url": "/catalog-new.html?type=chassis&purpose=refueler",
         "photo": "IMG_4613.webp"
       },
       {
         "title": "Сбор нефти",
         "count": 51,
-        "url": "/catalog.html?purpose=oil-gathering",
+        "url": "/catalog-new.html?type=chassis&purpose=oil-gathering",
         "photo": "IMG_5060.webp"
       },
       {
         "title": "Вакуумные",
         "count": 35,
-        "url": "/catalog.html?purpose=vacuum",
+        "url": "/catalog-new.html?purpose=vacuum",
         "photo": "IMG_0231_0.webp"
       }
     ],

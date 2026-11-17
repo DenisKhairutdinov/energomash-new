@@ -1,0 +1,699 @@
+{
+  "source": "src/assets/models",
+  "catalog": "public/data/catalog.json",
+  "cardsSource": "src/data/catalog-cards/chassis.json",
+  "totalCards": 60,
+  "totalPhotos": 145,
+  "cards": [
+    {
+      "id": "chassis-fuel-10-1",
+      "purpose": "fuel",
+      "designation": "10/1",
+      "volume": 10,
+      "sections": 1,
+      "photoCount": 1,
+      "photos": [{ "file": "ац 10 2.webp", "sourceItemIds": ["model-400"] }]
+    },
+    {
+      "id": "chassis-fuel-10-2",
+      "purpose": "fuel",
+      "designation": "10/2",
+      "volume": 10,
+      "sections": 2,
+      "photoCount": 1,
+      "photos": [{ "file": "ац 10 3_0.webp", "sourceItemIds": ["model-401"] }]
+    },
+    {
+      "id": "chassis-fuel-11-1",
+      "purpose": "fuel",
+      "designation": "11/1",
+      "volume": 11,
+      "sections": 1,
+      "photoCount": 1,
+      "photos": [{ "file": "IMG_4617_0.webp", "sourceItemIds": ["model-402"] }]
+    },
+    {
+      "id": "chassis-fuel-11-2",
+      "purpose": "fuel",
+      "designation": "11/2",
+      "volume": 11,
+      "sections": 2,
+      "photoCount": 1,
+      "photos": [{ "file": "ац11.webp", "sourceItemIds": ["model-403"] }]
+    },
+    {
+      "id": "chassis-fuel-12-1",
+      "purpose": "fuel",
+      "designation": "12/1",
+      "volume": 12,
+      "sections": 1,
+      "photoCount": 0,
+      "photos": []
+    },
+    {
+      "id": "chassis-fuel-12-2",
+      "purpose": "fuel",
+      "designation": "12/2",
+      "volume": 12,
+      "sections": 2,
+      "photoCount": 1,
+      "photos": [{ "file": "ац 12 2.webp", "sourceItemIds": ["model-405"] }]
+    },
+    {
+      "id": "chassis-fuel-12-3",
+      "purpose": "fuel",
+      "designation": "12/3",
+      "volume": 12,
+      "sections": 3,
+      "photoCount": 1,
+      "photos": [{ "file": "IMG_2898_0.webp", "sourceItemIds": ["model-406"] }]
+    },
+    {
+      "id": "chassis-fuel-14-2",
+      "purpose": "fuel",
+      "designation": "14/2",
+      "volume": 14,
+      "sections": 2,
+      "photoCount": 1,
+      "photos": [{ "file": "IMG_4512.webp", "sourceItemIds": ["model-407"] }]
+    },
+    {
+      "id": "chassis-fuel-14-3",
+      "purpose": "fuel",
+      "designation": "14/3",
+      "volume": 14,
+      "sections": 3,
+      "photoCount": 1,
+      "photos": [{ "file": "IMG_9807.webp", "sourceItemIds": ["model-408"] }]
+    },
+    {
+      "id": "chassis-fuel-15-2",
+      "purpose": "fuel",
+      "designation": "15/2",
+      "volume": 15,
+      "sections": 2,
+      "photoCount": 1,
+      "photos": [{ "file": "IMG_4620_1.webp", "sourceItemIds": ["model-409"] }]
+    },
+    {
+      "id": "chassis-fuel-15-3",
+      "purpose": "fuel",
+      "designation": "15/3",
+      "volume": 15,
+      "sections": 3,
+      "photoCount": 1,
+      "photos": [{ "file": "IMG_4467.webp", "sourceItemIds": ["model-410"] }]
+    },
+    {
+      "id": "chassis-fuel-16-2",
+      "purpose": "fuel",
+      "designation": "16/2",
+      "volume": 16,
+      "sections": 2,
+      "photoCount": 1,
+      "photos": [{ "file": "IMG_4272.webp", "sourceItemIds": ["model-411"] }]
+    },
+    {
+      "id": "chassis-fuel-16-3",
+      "purpose": "fuel",
+      "designation": "16/3",
+      "volume": 16,
+      "sections": 3,
+      "photoCount": 1,
+      "photos": [{ "file": "IMG_0037.webp", "sourceItemIds": ["model-412"] }]
+    },
+    {
+      "id": "chassis-fuel-17-2",
+      "purpose": "fuel",
+      "designation": "17/2",
+      "volume": 17,
+      "sections": 2,
+      "photoCount": 1,
+      "photos": [{ "file": "IMG_4481_0.webp", "sourceItemIds": ["model-413"] }]
+    },
+    {
+      "id": "chassis-fuel-17-3",
+      "purpose": "fuel",
+      "designation": "17/3",
+      "volume": 17,
+      "sections": 3,
+      "photoCount": 0,
+      "photos": []
+    },
+    {
+      "id": "chassis-fuel-18-2",
+      "purpose": "fuel",
+      "designation": "18/2",
+      "volume": 18,
+      "sections": 2,
+      "photoCount": 1,
+      "photos": [{ "file": "DSC03243_0.webp", "sourceItemIds": ["model-415"] }]
+    },
+    {
+      "id": "chassis-fuel-18-3",
+      "purpose": "fuel",
+      "designation": "18/3",
+      "volume": 18,
+      "sections": 3,
+      "photoCount": 1,
+      "photos": [{ "file": "DSC03278_0.webp", "sourceItemIds": ["model-416"] }]
+    },
+    {
+      "id": "chassis-fuel-20-2",
+      "purpose": "fuel",
+      "designation": "20/2",
+      "volume": 20,
+      "sections": 2,
+      "photoCount": 1,
+      "photos": [{ "file": "IMG_9468.webp", "sourceItemIds": ["model-417"] }]
+    },
+    {
+      "id": "chassis-fuel-20-3",
+      "purpose": "fuel",
+      "designation": "20/3",
+      "volume": 20,
+      "sections": 3,
+      "photoCount": 1,
+      "photos": [{ "file": "IMG_9517.webp", "sourceItemIds": ["model-418"] }]
+    },
+    {
+      "id": "chassis-fuel-22-2",
+      "purpose": "fuel",
+      "designation": "22/2",
+      "volume": 22,
+      "sections": 2,
+      "photoCount": 1,
+      "photos": [{ "file": "IMG_9370_0.webp", "sourceItemIds": ["model-419"] }]
+    },
+    {
+      "id": "chassis-fuel-22-3",
+      "purpose": "fuel",
+      "designation": "22/3",
+      "volume": 22,
+      "sections": 3,
+      "photoCount": 1,
+      "photos": [{ "file": "IMG_0604.webp", "sourceItemIds": ["model-420"] }]
+    },
+    {
+      "id": "chassis-refueler-10-1",
+      "purpose": "refueler",
+      "designation": "10/1",
+      "volume": 10,
+      "sections": 1,
+      "photoCount": 4,
+      "photos": [
+        { "file": "IMG_3558.webp", "sourceItemIds": ["model-446"] },
+        { "file": "IMG_3576.webp", "sourceItemIds": ["model-506"] },
+        { "file": "IMG_3548.webp", "sourceItemIds": ["model-564"] },
+        { "file": "IMG_3547.webp", "sourceItemIds": ["model-565"] }
+      ]
+    },
+    {
+      "id": "chassis-refueler-10-2",
+      "purpose": "refueler",
+      "designation": "10/2",
+      "volume": 10,
+      "sections": 2,
+      "photoCount": 5,
+      "photos": [
+        { "file": "20200710_120151.webp", "sourceItemIds": ["model-445"] },
+        { "file": "20210424_161506.webp", "sourceItemIds": ["model-505"] },
+        { "file": "IMG_3546.webp", "sourceItemIds": ["model-566"] },
+        { "file": "IMG_0436.webp", "sourceItemIds": ["model-567"] },
+        { "file": "IMG_4613.webp", "sourceItemIds": ["stock-1079"] }
+      ]
+    },
+    {
+      "id": "chassis-refueler-11-1",
+      "purpose": "refueler",
+      "designation": "11/1",
+      "volume": 11,
+      "sections": 1,
+      "photoCount": 4,
+      "photos": [
+        { "file": "IMG_4617.webp", "sourceItemIds": ["model-444", "model-569"] },
+        { "file": "IMG_4620_0.webp", "sourceItemIds": ["model-504"] },
+        { "file": "IMG_0356.webp", "sourceItemIds": ["model-568"] },
+        { "file": "IMG_2072.webp", "sourceItemIds": ["stock-1077"] }
+      ]
+    },
+    {
+      "id": "chassis-refueler-11-2",
+      "purpose": "refueler",
+      "designation": "11/2",
+      "volume": 11,
+      "sections": 2,
+      "photoCount": 5,
+      "photos": [
+        { "file": "IMG_4623.webp", "sourceItemIds": ["model-443"] },
+        { "file": "IMG_4611_0.webp", "sourceItemIds": ["model-503"] },
+        { "file": "IMG_0359.webp", "sourceItemIds": ["model-570"] },
+        { "file": "IMG_0361.webp", "sourceItemIds": ["model-571"] },
+        { "file": "IMG_2900.webp", "sourceItemIds": ["stock-1080"] }
+      ]
+    },
+    {
+      "id": "chassis-refueler-12-1",
+      "purpose": "refueler",
+      "designation": "12/1",
+      "volume": 12,
+      "sections": 1,
+      "photoCount": 4,
+      "photos": [
+        { "file": "IMG_2897.webp", "sourceItemIds": ["model-442"] },
+        { "file": "IMG_2898.webp", "sourceItemIds": ["model-502"] },
+        { "file": "IMG_2897_0.webp", "sourceItemIds": ["model-572"] },
+        { "file": "IMG_2898_1.webp", "sourceItemIds": ["model-573"] }
+      ]
+    },
+    {
+      "id": "chassis-refueler-12-2",
+      "purpose": "refueler",
+      "designation": "12/2",
+      "volume": 12,
+      "sections": 2,
+      "photoCount": 5,
+      "photos": [
+        { "file": "20210617_191349.webp", "sourceItemIds": ["model-441"] },
+        { "file": "20210424_161609_1.webp", "sourceItemIds": ["model-501"] },
+        { "file": "IMG_4518.webp", "sourceItemIds": ["model-574"] },
+        { "file": "IMG_4533.webp", "sourceItemIds": ["model-575"] },
+        { "file": "IMG_4623_1.webp", "sourceItemIds": ["stock-1081"] }
+      ]
+    },
+    {
+      "id": "chassis-refueler-12-3",
+      "purpose": "refueler",
+      "designation": "12/3",
+      "volume": 12,
+      "sections": 3,
+      "photoCount": 3,
+      "photos": [
+        { "file": "IMG_4467_1.webp", "sourceItemIds": ["model-440", "model-577"] },
+        { "file": "АТЗ-12-65115.webp", "sourceItemIds": ["model-500"] },
+        { "file": "АТЗ-12-65115_0.webp", "sourceItemIds": ["model-576"] }
+      ]
+    },
+    {
+      "id": "chassis-refueler-14-2",
+      "purpose": "refueler",
+      "designation": "14/2",
+      "volume": 14,
+      "sections": 2,
+      "photoCount": 4,
+      "photos": [
+        { "file": "IMG_4532.webp", "sourceItemIds": ["model-439"] },
+        { "file": "IMG_4538.webp", "sourceItemIds": ["model-499"] },
+        { "file": "IMG_4520_1.webp", "sourceItemIds": ["model-579"] },
+        { "file": "IMG_4525.webp", "sourceItemIds": ["stock-1083"] }
+      ]
+    },
+    {
+      "id": "chassis-refueler-14-3",
+      "purpose": "refueler",
+      "designation": "14/3",
+      "volume": 14,
+      "sections": 3,
+      "photoCount": 2,
+      "photos": [
+        { "file": "IMG_9812.webp", "sourceItemIds": ["model-438", "model-581"] },
+        { "file": "IMG_9803.webp", "sourceItemIds": ["model-498", "model-580"] }
+      ]
+    },
+    {
+      "id": "chassis-refueler-15-2",
+      "purpose": "refueler",
+      "designation": "15/2",
+      "volume": 15,
+      "sections": 2,
+      "photoCount": 2,
+      "photos": [
+        { "file": "20200804_095109_0.webp", "sourceItemIds": ["model-437", "model-583"] },
+        { "file": "20200804_095102_0.webp", "sourceItemIds": ["model-497", "model-582"] }
+      ]
+    },
+    {
+      "id": "chassis-refueler-15-3",
+      "purpose": "refueler",
+      "designation": "15/3",
+      "volume": 15,
+      "sections": 3,
+      "photoCount": 2,
+      "photos": [
+        { "file": "20200924_144531.webp", "sourceItemIds": ["model-436", "model-584"] },
+        { "file": "20200924_144513.webp", "sourceItemIds": ["model-496"] }
+      ]
+    },
+    {
+      "id": "chassis-refueler-16-2",
+      "purpose": "refueler",
+      "designation": "16/2",
+      "volume": 16,
+      "sections": 2,
+      "photoCount": 3,
+      "photos": [
+        { "file": "АТЗ-17-65115.webp", "sourceItemIds": ["model-435", "model-586"] },
+        { "file": "АТЗ-16-65115_1.webp", "sourceItemIds": ["model-495", "model-585"] },
+        { "file": "IMG_4506.webp", "sourceItemIds": ["stock-1084"] }
+      ]
+    },
+    {
+      "id": "chassis-refueler-16-3",
+      "purpose": "refueler",
+      "designation": "16/3",
+      "volume": 16,
+      "sections": 3,
+      "photoCount": 2,
+      "photos": [
+        { "file": "20200804_095109_1.webp", "sourceItemIds": ["model-434", "model-588"] },
+        { "file": "20211213_123517.webp", "sourceItemIds": ["model-494", "model-587"] }
+      ]
+    },
+    {
+      "id": "chassis-refueler-17-2",
+      "purpose": "refueler",
+      "designation": "17/2",
+      "volume": 17,
+      "sections": 2,
+      "photoCount": 2,
+      "photos": [
+        { "file": "IMG_4477_0.webp", "sourceItemIds": ["model-433", "model-590"] },
+        { "file": "IMG_4480.webp", "sourceItemIds": ["model-493", "model-589"] }
+      ]
+    },
+    {
+      "id": "chassis-refueler-17-3",
+      "purpose": "refueler",
+      "designation": "17/3",
+      "volume": 17,
+      "sections": 3,
+      "photoCount": 2,
+      "photos": [
+        { "file": "IMG_4217.webp", "sourceItemIds": ["model-592", "model-593"] },
+        { "file": "IMG_4218.webp", "sourceItemIds": ["stock-1085"] }
+      ]
+    },
+    {
+      "id": "chassis-refueler-18-2",
+      "purpose": "refueler",
+      "designation": "18/2",
+      "volume": 18,
+      "sections": 2,
+      "photoCount": 2,
+      "photos": [
+        { "file": "IMG_9141.webp", "sourceItemIds": ["model-492"] },
+        { "file": "IMG_4481_1.webp", "sourceItemIds": ["model-594"] }
+      ]
+    },
+    {
+      "id": "chassis-refueler-18-3",
+      "purpose": "refueler",
+      "designation": "18/3",
+      "volume": 18,
+      "sections": 3,
+      "photoCount": 2,
+      "photos": [
+        { "file": "DSC03243.webp", "sourceItemIds": ["model-430"] },
+        { "file": "DSC03278.webp", "sourceItemIds": ["model-490"] }
+      ]
+    },
+    {
+      "id": "chassis-refueler-20-2",
+      "purpose": "refueler",
+      "designation": "20/2",
+      "volume": 20,
+      "sections": 2,
+      "photoCount": 2,
+      "photos": [
+        { "file": "IMG_9500.webp", "sourceItemIds": ["model-489", "model-595", "model-596"] },
+        { "file": "IMG_9384_0.webp", "sourceItemIds": ["model-597", "model-598", "model-599"] }
+      ]
+    },
+    {
+      "id": "chassis-refueler-20-3",
+      "purpose": "refueler",
+      "designation": "20/3",
+      "volume": 20,
+      "sections": 3,
+      "photoCount": 4,
+      "photos": [
+        { "file": "IMG_9384_0.webp", "sourceItemIds": ["model-428"] },
+        { "file": "IMG_9388.webp", "sourceItemIds": ["model-488", "model-602", "model-603"] },
+        { "file": "IMG_9513.webp", "sourceItemIds": ["model-600", "model-601"] },
+        { "file": "IMG_0597.webp", "sourceItemIds": ["stock-1086"] }
+      ]
+    },
+    {
+      "id": "chassis-refueler-22-2",
+      "purpose": "refueler",
+      "designation": "22/2",
+      "volume": 22,
+      "sections": 2,
+      "photoCount": 2,
+      "photos": [
+        { "file": "IMG_0605.webp", "sourceItemIds": ["model-487", "model-604", "model-605"] },
+        { "file": "IMG_9471.webp", "sourceItemIds": ["model-606", "model-607", "model-608"] }
+      ]
+    },
+    {
+      "id": "chassis-refueler-22-3",
+      "purpose": "refueler",
+      "designation": "22/3",
+      "volume": 22,
+      "sections": 3,
+      "photoCount": 3,
+      "photos": [
+        { "file": "IMG_9372.webp", "sourceItemIds": ["model-426", "model-611", "model-612"] },
+        { "file": "IMG_9370.webp", "sourceItemIds": ["model-486", "model-609", "model-610"] },
+        { "file": "IMG_0602_0.webp", "sourceItemIds": ["stock-1087"] }
+      ]
+    },
+    {
+      "id": "chassis-oil-10",
+      "purpose": "oil",
+      "designation": "10",
+      "volume": 10,
+      "photoCount": 2,
+      "photos": [
+        { "file": "DSC_0066.webp", "sourceItemIds": ["model-394"] },
+        { "file": "DSC_0072.webp", "sourceItemIds": ["model-555"] }
+      ]
+    },
+    {
+      "id": "chassis-oil-11",
+      "purpose": "oil",
+      "designation": "11",
+      "volume": 11,
+      "photoCount": 2,
+      "photos": [
+        { "file": "АЦН-15-65115 лето -2-.webp", "sourceItemIds": ["model-396"] },
+        { "file": "DSC_0061.webp", "sourceItemIds": ["model-554"] }
+      ]
+    },
+    {
+      "id": "chassis-oil-12",
+      "purpose": "oil",
+      "designation": "12",
+      "volume": 12,
+      "photoCount": 2,
+      "photos": [
+        { "file": "DSC_0036.webp", "sourceItemIds": ["model-397"] },
+        { "file": "DSC_0066_0.webp", "sourceItemIds": ["model-556"] }
+      ]
+    },
+    {
+      "id": "chassis-oil-14",
+      "purpose": "oil",
+      "designation": "14",
+      "volume": 14,
+      "photoCount": 2,
+      "photos": [
+        { "file": "АЦН-15-65115 зима -9-.webp", "sourceItemIds": ["model-398"] },
+        { "file": "АЦН-15-65115 зима -4-.webp", "sourceItemIds": ["model-557"] }
+      ]
+    },
+    {
+      "id": "chassis-oil-16",
+      "purpose": "oil",
+      "designation": "16",
+      "volume": 16,
+      "photoCount": 2,
+      "photos": [
+        { "file": "IMG_0414.webp", "sourceItemIds": ["model-399"] },
+        { "file": "IMG_0387.webp", "sourceItemIds": ["model-558"] }
+      ]
+    },
+    {
+      "id": "chassis-tech-water-10",
+      "purpose": "tech-water",
+      "designation": "10",
+      "volume": 10,
+      "photoCount": 2,
+      "photos": [
+        { "file": "АЦН-10 -3-.webp", "sourceItemIds": ["model-37"] },
+        { "file": "IMG_0687.webp", "sourceItemIds": ["model-559"] }
+      ]
+    },
+    {
+      "id": "chassis-tech-water-11",
+      "purpose": "tech-water",
+      "designation": "11",
+      "volume": 11,
+      "photoCount": 2,
+      "photos": [
+        { "file": "АЦН-10 -1-.webp", "sourceItemIds": ["model-275"] },
+        { "file": "АЦН-12С-53228 техвода зима -8-.webp", "sourceItemIds": ["model-560"] }
+      ]
+    },
+    {
+      "id": "chassis-tech-water-12",
+      "purpose": "tech-water",
+      "designation": "12",
+      "volume": 12,
+      "photoCount": 2,
+      "photos": [
+        { "file": "АЦН-10С-65115 техвода лето -5-.webp", "sourceItemIds": ["model-276"] },
+        { "file": "АЦН-12С-65111 техвода лето -1-.webp", "sourceItemIds": ["model-561"] }
+      ]
+    },
+    {
+      "id": "chassis-tech-water-14",
+      "purpose": "tech-water",
+      "designation": "14",
+      "volume": 14,
+      "photoCount": 2,
+      "photos": [
+        { "file": "АЦН-14С 65115 техвода март -7-.webp", "sourceItemIds": ["model-277"] },
+        { "file": "АЦН-14С 65115 техвода март -4-.webp", "sourceItemIds": ["model-562"] }
+      ]
+    },
+    {
+      "id": "chassis-tech-water-16",
+      "purpose": "tech-water",
+      "designation": "16",
+      "volume": 16,
+      "photoCount": 2,
+      "photos": [
+        { "file": "АЦН-16.webp", "sourceItemIds": ["model-278"] },
+        { "file": "IMG_0429.webp", "sourceItemIds": ["model-563"] }
+      ]
+    },
+    {
+      "id": "chassis-oil-gathering-10",
+      "purpose": "oil-gathering",
+      "designation": "10",
+      "volume": 10,
+      "photoCount": 10,
+      "photos": [
+        { "file": "IMG_5060.webp", "sourceItemIds": ["model-447"] },
+        { "file": "IMG_5052.webp", "sourceItemIds": ["model-447"] },
+        { "file": "IMG_5054.webp", "sourceItemIds": ["model-447"] },
+        { "file": "IMG_0619.webp", "sourceItemIds": ["model-448"] },
+        { "file": "IMG_3470_0.webp", "sourceItemIds": ["model-449"] },
+        { "file": "IMG_5524.webp", "sourceItemIds": ["model-459"] },
+        { "file": "IMG_5503.webp", "sourceItemIds": ["model-460"] },
+        { "file": "IMG_3470.webp", "sourceItemIds": ["model-461"] },
+        { "file": "IMG_9800.webp", "sourceItemIds": ["model-473"] },
+        { "file": "IMG_0024.webp", "sourceItemIds": ["model-474"] }
+      ]
+    },
+    {
+      "id": "chassis-oil-gathering-11",
+      "purpose": "oil-gathering",
+      "designation": "11",
+      "volume": 11,
+      "photoCount": 5,
+      "photos": [
+        { "file": "20201001_125658.webp", "sourceItemIds": ["model-462"] },
+        { "file": "20201001_125554.webp", "sourceItemIds": ["model-463"] },
+        { "file": "27_.webp", "sourceItemIds": ["model-475"] },
+        { "file": "IMG_4087.webp", "sourceItemIds": ["model-476"] },
+        { "file": "IMG_4083.webp", "sourceItemIds": ["model-477"] }
+      ]
+    },
+    {
+      "id": "chassis-oil-gathering-12",
+      "purpose": "oil-gathering",
+      "designation": "12",
+      "volume": 12,
+      "photoCount": 8,
+      "photos": [
+        { "file": "IMG_4206.webp", "sourceItemIds": ["model-453"] },
+        { "file": "20210618_163328.webp", "sourceItemIds": ["model-454"] },
+        { "file": "20210618_163304.webp", "sourceItemIds": ["model-455"] },
+        { "file": "IMG_4190.webp", "sourceItemIds": ["model-465"] },
+        { "file": "IMG_4210.webp", "sourceItemIds": ["model-466"] },
+        { "file": "IMG_4207.webp", "sourceItemIds": ["model-467"] },
+        { "file": "31__1_1.webp", "sourceItemIds": ["model-478"] },
+        { "file": "20211020_161200.webp", "sourceItemIds": ["model-479"] }
+      ]
+    },
+    {
+      "id": "chassis-oil-gathering-15",
+      "purpose": "oil-gathering",
+      "designation": "15",
+      "volume": 15,
+      "photoCount": 7,
+      "photos": [
+        { "file": "IMG_9319.webp", "sourceItemIds": ["model-456"] },
+        { "file": "IMG_9325.webp", "sourceItemIds": ["model-457"] },
+        { "file": "IMG_8900.webp", "sourceItemIds": ["model-458"] },
+        { "file": "IMG_9320.webp", "sourceItemIds": ["model-469"] },
+        { "file": "IMG_9324.webp", "sourceItemIds": ["model-471"] },
+        { "file": "акнс-16 2.webp", "sourceItemIds": ["model-481"] },
+        { "file": "IMG_6973.webp", "sourceItemIds": ["model-483"] }
+      ]
+    },
+    {
+      "id": "chassis-municipal-10",
+      "purpose": "municipal",
+      "designation": "10",
+      "volume": 10,
+      "photoCount": 3,
+      "photos": [
+        { "file": "IMG_0170_0.webp", "sourceItemIds": ["model-525"] },
+        { "file": "IMG_9593.webp", "sourceItemIds": ["model-540"] },
+        { "file": "IMG_9571.webp", "sourceItemIds": ["model-544"] }
+      ]
+    },
+    {
+      "id": "chassis-municipal-11",
+      "purpose": "municipal",
+      "designation": "11",
+      "volume": 11,
+      "photoCount": 3,
+      "photos": [
+        { "file": "IMG_0055.webp", "sourceItemIds": ["model-422"] },
+        { "file": "IMG_0303.webp", "sourceItemIds": ["model-545"] },
+        {
+          "file": "МВ 10 43118 бел ая цистерна май -11-.webp",
+          "sourceItemIds": ["model-546", "model-547"]
+        }
+      ]
+    },
+    {
+      "id": "chassis-municipal-12",
+      "purpose": "municipal",
+      "designation": "12",
+      "volume": 12,
+      "photoCount": 4,
+      "photos": [
+        { "file": "IMG_4179.webp", "sourceItemIds": ["model-423"] },
+        { "file": "IMG_4180.webp", "sourceItemIds": ["model-548"] },
+        { "file": "IMG_4182.webp", "sourceItemIds": ["model-549"] },
+        { "file": "IMG_4179_0.webp", "sourceItemIds": ["model-550"] }
+      ]
+    },
+    {
+      "id": "chassis-municipal-15",
+      "purpose": "municipal",
+      "designation": "15",
+      "volume": 15,
+      "photoCount": 2,
+      "photos": [
+        { "file": "IMG_9469.webp", "sourceItemIds": ["model-424", "model-552"] },
+        { "file": "IMG_6732.webp", "sourceItemIds": ["model-551", "model-553"] }
+      ]
+    }
+  ]
+}

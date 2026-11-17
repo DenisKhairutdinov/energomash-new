@@ -8,6 +8,8 @@ export interface CardItem {
   photos: string[]
   model: string
   code: string | null
+  type: string
+  purpose: string
   typeLabel: string
   icon: string
   stock: { status: string }
@@ -51,6 +53,10 @@ export const createProductCard = (
   // Метки для оформления: без фото карточка компактнее, цена по запросу показывается у позиций в наличии
   if (item.stock.status === STOCK_IN) {
     root?.classList.add('ccard--stock')
+  }
+
+  if (item.type === 'semitrailer' && item.purpose === 'tech-water') {
+    root?.classList.add('ccard--ppctv')
   }
 
   if (!photoSource) {

@@ -363,6 +363,10 @@ export const initProduct = async (): Promise<void> => {
     if (!root.dataset['modelId']) {
       document.title = `${item.model} — Энергомаш`
     }
+    root.classList.toggle(
+      'pdp--ppctv',
+      item.type === 'semitrailer' && item.purpose === 'tech-water',
+    )
     setText('[data-pdp-type]', item.typeLabel)
     setText('[data-pdp-title]', item.model)
 

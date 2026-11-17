@@ -96,8 +96,6 @@
   .cview,
   .ccard__body,
   .pdp__spec,
-  .pdp__thumb,
-  .pdp__thumb img,
   .pdp__features li,
   .ip__photo figcaption,
   .ap__share a,
@@ -105,6 +103,11 @@
   .bl__text,
   .ct__place {
     border-radius: var(--radius-control);
+  }
+
+  .pdp__thumb,
+  .pdp__thumb img {
+    border-radius: 12px;
   }
 
   .check__box,

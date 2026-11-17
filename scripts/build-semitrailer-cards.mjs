@@ -17,6 +17,9 @@ const { semitrailerCharacteristics } = JSON.parse(
 const { semitrailerFullCharacteristics } = JSON.parse(
   readFileSync(new URL('src/data/catalog-cards/full-characteristics.json', root), 'utf8'),
 )
+const { catalogPhotoOverrides } = JSON.parse(
+  readFileSync(new URL('src/data/catalog-cards/photo-overrides.json', root), 'utf8'),
+)
 const sourceItems = items.filter((item) => item.type === 'semitrailer')
 const groups = new Map()
 const sourceById = new Map(sourceItems.map((item) => [item.id, item]))
@@ -154,6 +157,7 @@ const categories = catalog.purposes.flatMap(({ value, label }) => {
   if (cards.length === 0) return []
 
   for (const card of cards) {
+    card.photos = catalogPhotoOverrides[card.id] ?? card.photos
     card.availableSsuMm.sort((a, b) => a - b)
     card.sourceItems.sort((a, b) => a.id.localeCompare(b.id, 'en', { numeric: true }))
     const details = semitrailerCharacteristics[value]
