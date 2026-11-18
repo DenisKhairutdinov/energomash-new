@@ -40,9 +40,9 @@
 | chassis-refueler-10-2 | 10/2        |        10 |      2 |           5 |    5 |
 | chassis-refueler-11-1 | 11/1        |        11 |      1 |           5 |    4 |
 | chassis-refueler-11-2 | 11/2        |        11 |      2 |           5 |    5 |
-| chassis-refueler-12-1 | 12/1        |        12 |      1 |           4 |    4 |
+| chassis-refueler-12-1 | 12/1        |        12 |      1 |           4 |    2 |
 | chassis-refueler-12-2 | 12/2        |        12 |      2 |           5 |    5 |
-| chassis-refueler-12-3 | 12/3        |        12 |      3 |           4 |    3 |
+| chassis-refueler-12-3 | 12/3        |        12 |      3 |           4 |    2 |
 | chassis-refueler-14-2 | 14/2        |        14 |      2 |           5 |    4 |
 | chassis-refueler-14-3 | 14/3        |        14 |      3 |           4 |    2 |
 | chassis-refueler-15-2 | 15/2        |        15 |      2 |           4 |    2 |

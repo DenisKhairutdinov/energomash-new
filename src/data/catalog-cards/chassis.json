@@ -340,7 +340,7 @@
             "designation": "10/1",
             "volume": 10,
             "sections": 1,
-            "photos": ["ац 10 2.webp"],
+            "photos": ["fuel-atz-retouched-594450b83e0b.webp"],
             "sourceItems": [
               {
                 "id": "model-400",
@@ -483,7 +483,7 @@
             "designation": "10/2",
             "volume": 10,
             "sections": 2,
-            "photos": ["ац 10 3_0.webp"],
+            "photos": ["fuel-atz-retouched-6bcf1a775c89.webp"],
             "sourceItems": [
               {
                 "id": "model-401",
@@ -626,7 +626,7 @@
             "designation": "11/1",
             "volume": 11,
             "sections": 1,
-            "photos": ["IMG_4617_0.webp"],
+            "photos": ["fuel-atz-retouched-b204f7f11ec0.webp"],
             "sourceItems": [
               {
                 "id": "model-402",
@@ -795,7 +795,7 @@
             "designation": "11/2",
             "volume": 11,
             "sections": 2,
-            "photos": ["ац11.webp"],
+            "photos": ["fuel-atz-retouched-7eab7832e0da.webp"],
             "sourceItems": [
               {
                 "id": "model-403",
@@ -1081,7 +1081,7 @@
             "designation": "12/2",
             "volume": 12,
             "sections": 2,
-            "photos": ["ац 12 2.webp"],
+            "photos": ["fuel-atz-retouched-a8e8fa7ee4be.webp"],
             "sourceItems": [
               {
                 "id": "model-405",
@@ -1250,7 +1250,7 @@
             "designation": "12/3",
             "volume": 12,
             "sections": 3,
-            "photos": ["IMG_2898_0.webp"],
+            "photos": ["fuel-atz-retouched-798a9b085776.webp"],
             "sourceItems": [
               {
                 "id": "model-406",
@@ -1393,7 +1393,7 @@
             "designation": "14/2",
             "volume": 14,
             "sections": 2,
-            "photos": ["IMG_4512.webp"],
+            "photos": ["fuel-atz-retouched-430eda5b7d53.webp"],
             "sourceItems": [
               {
                 "id": "model-407",
@@ -1562,7 +1562,7 @@
             "designation": "14/3",
             "volume": 14,
             "sections": 3,
-            "photos": ["IMG_9807.webp"],
+            "photos": ["fuel-atz-retouched-e0e9135fc9b8.webp"],
             "sourceItems": [
               {
                 "id": "model-408",
@@ -1705,7 +1705,7 @@
             "designation": "15/2",
             "volume": 15,
             "sections": 2,
-            "photos": ["IMG_4620_1.webp"],
+            "photos": ["fuel-atz-retouched-780044436979.webp"],
             "sourceItems": [
               {
                 "id": "model-409",
@@ -1848,7 +1848,7 @@
             "designation": "15/3",
             "volume": 15,
             "sections": 3,
-            "photos": ["IMG_4467.webp"],
+            "photos": ["fuel-atz-retouched-0be287df3948.webp"],
             "sourceItems": [
               {
                 "id": "model-410",
@@ -1991,7 +1991,7 @@
             "designation": "16/2",
             "volume": 16,
             "sections": 2,
-            "photos": ["IMG_4272.webp"],
+            "photos": ["fuel-atz-retouched-5afa27cd9b78.webp"],
             "sourceItems": [
               {
                 "id": "model-411",
@@ -2134,7 +2134,7 @@
             "designation": "16/3",
             "volume": 16,
             "sections": 3,
-            "photos": ["IMG_0037.webp"],
+            "photos": ["fuel-atz-retouched-66bd48db028f.webp"],
             "sourceItems": [
               {
                 "id": "model-412",
@@ -2277,7 +2277,7 @@
             "designation": "17/2",
             "volume": 17,
             "sections": 2,
-            "photos": ["IMG_4481_0.webp"],
+            "photos": ["fuel-atz-retouched-9a165528de85.webp"],
             "sourceItems": [
               {
                 "id": "model-413",
@@ -2563,7 +2563,7 @@
             "designation": "18/2",
             "volume": 18,
             "sections": 2,
-            "photos": ["DSC03243_0.webp"],
+            "photos": ["fuel-atz-retouched-75c0e8c204e9.webp"],
             "sourceItems": [
               {
                 "id": "model-415",
@@ -2706,7 +2706,7 @@
             "designation": "18/3",
             "volume": 18,
             "sections": 3,
-            "photos": ["DSC03278_0.webp"],
+            "photos": ["fuel-atz-retouched-ce29285704e6.webp"],
             "sourceItems": [
               {
                 "id": "model-416",
@@ -2849,7 +2849,7 @@
             "designation": "20/2",
             "volume": 20,
             "sections": 2,
-            "photos": ["IMG_9468.webp"],
+            "photos": ["fuel-atz-retouched-4ba927e928a3.webp"],
             "sourceItems": [
               {
                 "id": "model-417",
@@ -2992,7 +2992,7 @@
             "designation": "20/3",
             "volume": 20,
             "sections": 3,
-            "photos": ["IMG_9517.webp"],
+            "photos": ["fuel-atz-retouched-7052cc2b32c4.webp"],
             "sourceItems": [
               {
                 "id": "model-418",
@@ -3161,7 +3161,7 @@
             "designation": "22/2",
             "volume": 22,
             "sections": 2,
-            "photos": ["IMG_9370_0.webp"],
+            "photos": ["fuel-atz-retouched-b44ae0732161.webp"],
             "sourceItems": [
               {
                 "id": "model-419",
@@ -3304,7 +3304,7 @@
             "designation": "22/3",
             "volume": 22,
             "sections": 3,
-            "photos": ["IMG_0604.webp"],
+            "photos": ["fuel-atz-retouched-baab7dea7d5a.webp"],
             "sourceItems": [
               {
                 "id": "model-420",
@@ -3483,7 +3483,12 @@
             "designation": "10/1",
             "volume": 10,
             "sections": 1,
-            "photos": ["IMG_3558.webp", "IMG_3547.webp", "IMG_3576.webp", "IMG_3548.webp"],
+            "photos": [
+              "fuel-atz-retouched-de4708ff1dd2.webp",
+              "fuel-atz-retouched-c839b53e4a51.webp",
+              "fuel-atz-retouched-d6d0f2d82cdc.webp",
+              "fuel-atz-retouched-2a4cdebc11d6.webp"
+            ],
             "sourceItems": [
               {
                 "id": "model-446",
@@ -3727,11 +3732,11 @@
             "volume": 10,
             "sections": 2,
             "photos": [
-              "IMG_4613.webp",
-              "20200710_120151.webp",
-              "IMG_0436.webp",
-              "20210424_161506.webp",
-              "IMG_3546.webp"
+              "fuel-atz-retouched-992e69137923.webp",
+              "fuel-atz-retouched-bbdbd5f5fd75.webp",
+              "fuel-atz-retouched-e8a95e57b907.webp",
+              "fuel-atz-retouched-14f490c2f777.webp",
+              "fuel-atz-retouched-a16144621c9f.webp"
             ],
             "sourceItems": [
               {
@@ -4001,7 +4006,12 @@
             "designation": "11/1",
             "volume": 11,
             "sections": 1,
-            "photos": ["IMG_2072.webp", "IMG_4617.webp", "IMG_4620_0.webp", "IMG_0356.webp"],
+            "photos": [
+              "fuel-atz-retouched-0a4c8a7ba9b0.webp",
+              "fuel-atz-retouched-b204f7f11ec0.webp",
+              "fuel-atz-retouched-780044436979.webp",
+              "fuel-atz-retouched-e04bcc12814e.webp"
+            ],
             "sourceItems": [
               {
                 "id": "model-444",
@@ -4271,11 +4281,11 @@
             "volume": 11,
             "sections": 2,
             "photos": [
-              "IMG_2900.webp",
-              "IMG_4623.webp",
-              "IMG_0361.webp",
-              "IMG_4611_0.webp",
-              "IMG_0359.webp"
+              "fuel-atz-retouched-5ce98b88b77a.webp",
+              "fuel-atz-retouched-91098c3586be.webp",
+              "fuel-atz-retouched-bf407ca169ae.webp",
+              "fuel-atz-retouched-ee48b9423457.webp",
+              "fuel-atz-retouched-14e7b7e92da7.webp"
             ],
             "sourceItems": [
               {
@@ -4545,7 +4555,10 @@
             "designation": "12/1",
             "volume": 12,
             "sections": 1,
-            "photos": ["IMG_2897.webp", "IMG_2898_1.webp", "IMG_2898.webp", "IMG_2897_0.webp"],
+            "photos": [
+              "fuel-atz-retouched-09247519d63c.webp",
+              "fuel-atz-retouched-798a9b085776.webp"
+            ],
             "sourceItems": [
               {
                 "id": "model-442",
@@ -4789,11 +4802,11 @@
             "volume": 12,
             "sections": 2,
             "photos": [
-              "IMG_4623_1.webp",
-              "20210617_191349.webp",
-              "IMG_4533.webp",
-              "20210424_161609_1.webp",
-              "IMG_4518.webp"
+              "fuel-atz-retouched-91098c3586be.webp",
+              "fuel-atz-retouched-4fd92f735d54.webp",
+              "fuel-atz-retouched-4c05c636d205.webp",
+              "fuel-atz-retouched-4f10f821c958.webp",
+              "fuel-atz-retouched-91f168adbe0f.webp"
             ],
             "sourceItems": [
               {
@@ -5063,7 +5076,10 @@
             "designation": "12/3",
             "volume": 12,
             "sections": 3,
-            "photos": ["IMG_4467_1.webp", "АТЗ-12-65115.webp", "АТЗ-12-65115_0.webp"],
+            "photos": [
+              "fuel-atz-retouched-0be287df3948.webp",
+              "fuel-atz-retouched-d3b21bd5224f.webp"
+            ],
             "sourceItems": [
               {
                 "id": "model-440",
@@ -5306,7 +5322,12 @@
             "designation": "14/2",
             "volume": 14,
             "sections": 2,
-            "photos": ["IMG_4525.webp", "IMG_4532.webp", "IMG_4520_1.webp", "IMG_4538.webp"],
+            "photos": [
+              "fuel-atz-retouched-7130c47ba60d.webp",
+              "fuel-atz-retouched-0bc3bba73e10.webp",
+              "fuel-atz-retouched-b8bf92e079da.webp",
+              "fuel-atz-retouched-d25f43e0378e.webp"
+            ],
             "sourceItems": [
               {
                 "id": "model-439",
@@ -5575,7 +5596,10 @@
             "designation": "14/3",
             "volume": 14,
             "sections": 3,
-            "photos": ["IMG_9812.webp", "IMG_9803.webp"],
+            "photos": [
+              "fuel-atz-retouched-9f33b1ab4355.webp",
+              "fuel-atz-retouched-ea55d81418b6.webp"
+            ],
             "sourceItems": [
               {
                 "id": "model-438",
@@ -5818,7 +5842,10 @@
             "designation": "15/2",
             "volume": 15,
             "sections": 2,
-            "photos": ["20200804_095109_0.webp", "20200804_095102_0.webp"],
+            "photos": [
+              "fuel-atz-retouched-668b9ff0f977.webp",
+              "fuel-atz-retouched-044319aecdc7.webp"
+            ],
             "sourceItems": [
               {
                 "id": "model-437",
@@ -6061,7 +6088,10 @@
             "designation": "15/3",
             "volume": 15,
             "sections": 3,
-            "photos": ["20200924_144513.webp", "20200924_144531.webp"],
+            "photos": [
+              "fuel-atz-retouched-60654ab0b003.webp",
+              "fuel-atz-retouched-c876d8ee7894.webp"
+            ],
             "sourceItems": [
               {
                 "id": "model-436",
@@ -6278,7 +6308,11 @@
             "designation": "16/2",
             "volume": 16,
             "sections": 2,
-            "photos": ["IMG_4506.webp", "АТЗ-17-65115.webp", "АТЗ-16-65115_1.webp"],
+            "photos": [
+              "fuel-atz-retouched-b93fd39e3578.webp",
+              "fuel-atz-retouched-e106847a55ff.webp",
+              "fuel-atz-retouched-baaa8d18e85c.webp"
+            ],
             "sourceItems": [
               {
                 "id": "model-435",
@@ -6547,7 +6581,10 @@
             "designation": "16/3",
             "volume": 16,
             "sections": 3,
-            "photos": ["20200804_095109_1.webp", "20211213_123517.webp"],
+            "photos": [
+              "fuel-atz-retouched-668b9ff0f977.webp",
+              "fuel-atz-retouched-2b9a1a647384.webp"
+            ],
             "sourceItems": [
               {
                 "id": "model-434",
@@ -6790,7 +6827,10 @@
             "designation": "17/2",
             "volume": 17,
             "sections": 2,
-            "photos": ["IMG_4477_0.webp", "IMG_4480.webp"],
+            "photos": [
+              "fuel-atz-retouched-bfd36753ba2b.webp",
+              "fuel-atz-retouched-c3c4719a16a1.webp"
+            ],
             "sourceItems": [
               {
                 "id": "model-433",
@@ -7033,7 +7073,10 @@
             "designation": "17/3",
             "volume": 17,
             "sections": 3,
-            "photos": ["IMG_4218.webp", "IMG_4217.webp"],
+            "photos": [
+              "fuel-atz-retouched-010c13dddd07.webp",
+              "fuel-atz-retouched-8141750893a5.webp"
+            ],
             "sourceItems": [
               {
                 "id": "model-432",
@@ -7302,7 +7345,10 @@
             "designation": "18/2",
             "volume": 18,
             "sections": 2,
-            "photos": ["IMG_9141.webp", "IMG_4481_1.webp"],
+            "photos": [
+              "fuel-atz-retouched-4c9da95d2f68.webp",
+              "fuel-atz-retouched-9a165528de85.webp"
+            ],
             "sourceItems": [
               {
                 "id": "model-492",
@@ -7493,7 +7539,10 @@
             "designation": "18/3",
             "volume": 18,
             "sections": 3,
-            "photos": ["DSC03243.webp", "DSC03278.webp"],
+            "photos": [
+              "fuel-atz-retouched-75c0e8c204e9.webp",
+              "fuel-atz-retouched-ce29285704e6.webp"
+            ],
             "sourceItems": [
               {
                 "id": "model-430",
@@ -7684,7 +7733,10 @@
             "designation": "20/2",
             "volume": 20,
             "sections": 2,
-            "photos": ["IMG_9384_0.webp", "IMG_9500.webp"],
+            "photos": [
+              "fuel-atz-retouched-33b276ff403e.webp",
+              "fuel-atz-retouched-97e6c83d30e1.webp"
+            ],
             "sourceItems": [
               {
                 "id": "model-489",
@@ -7979,7 +8031,12 @@
             "designation": "20/3",
             "volume": 20,
             "sections": 3,
-            "photos": ["IMG_0597.webp", "IMG_9384_0.webp", "IMG_9513.webp", "IMG_9388.webp"],
+            "photos": [
+              "fuel-atz-retouched-3ac089eba024.webp",
+              "fuel-atz-retouched-33b276ff403e.webp",
+              "fuel-atz-retouched-49d940a1c847.webp",
+              "fuel-atz-retouched-3f8b1cdf7903.webp"
+            ],
             "sourceItems": [
               {
                 "id": "model-428",
@@ -8300,7 +8357,10 @@
             "designation": "22/2",
             "volume": 22,
             "sections": 2,
-            "photos": ["IMG_9471.webp", "IMG_0605.webp"],
+            "photos": [
+              "fuel-atz-retouched-f2e00243d122.webp",
+              "fuel-atz-retouched-6d36603e8873.webp"
+            ],
             "sourceItems": [
               {
                 "id": "model-487",
@@ -8595,7 +8655,11 @@
             "designation": "22/3",
             "volume": 22,
             "sections": 3,
-            "photos": ["IMG_0602_0.webp", "IMG_9372.webp", "IMG_9370.webp"],
+            "photos": [
+              "fuel-atz-retouched-797a76e355f1.webp",
+              "fuel-atz-retouched-4c087fe65771.webp",
+              "fuel-atz-retouched-b44ae0732161.webp"
+            ],
             "sourceItems": [
               {
                 "id": "model-426",

@@ -5427,13 +5427,13 @@
             "url": "/in-stock/atz-102-kamaz-43118",
             "inStock": 4,
             "expected": 0,
-            "photos": ["IMG_4613.webp"]
+            "photos": ["fuel-atz-retouched-992e69137923.webp"]
           }
         ]
       },
       "price": null,
       "isNew": false,
-      "photos": ["IMG_4613.webp"],
+      "photos": ["fuel-atz-retouched-992e69137923.webp"],
       "typeLabel": "Автотопливозаправщик",
       "icon": "shassi",
       "specs": [
@@ -5593,13 +5593,13 @@
             "url": "/in-stock/atz-111-b-kamaz-43118",
             "inStock": 3,
             "expected": 0,
-            "photos": ["IMG_2072.webp"]
+            "photos": ["fuel-atz-retouched-0a4c8a7ba9b0.webp"]
           }
         ]
       },
       "price": null,
       "isNew": false,
-      "photos": ["IMG_2072.webp"],
+      "photos": ["fuel-atz-retouched-0a4c8a7ba9b0.webp"],
       "typeLabel": "Автотопливозаправщик",
       "icon": "shassi",
       "specs": [
@@ -5869,13 +5869,13 @@
             "url": "/in-stock/atz-122-b-kamaz-43118",
             "inStock": 2,
             "expected": 0,
-            "photos": ["IMG_4623_1.webp"]
+            "photos": ["fuel-atz-retouched-91098c3586be.webp"]
           }
         ]
       },
       "price": null,
       "isNew": false,
-      "photos": ["IMG_4623_1.webp"],
+      "photos": ["fuel-atz-retouched-91098c3586be.webp"],
       "typeLabel": "Автотопливозаправщик",
       "icon": "shassi",
       "specs": [
@@ -6201,13 +6201,13 @@
             "url": "/in-stock/atz-142-b-kamaz-65115",
             "inStock": 1,
             "expected": 0,
-            "photos": ["IMG_4525.webp"]
+            "photos": ["fuel-atz-retouched-7130c47ba60d.webp"]
           }
         ]
       },
       "price": null,
       "isNew": false,
-      "photos": ["IMG_4525.webp"],
+      "photos": ["fuel-atz-retouched-7130c47ba60d.webp"],
       "typeLabel": "Автотопливозаправщик",
       "icon": "shassi",
       "specs": [
@@ -6367,13 +6367,13 @@
             "url": "/in-stock/atz-162-kamaz-65115",
             "inStock": 1,
             "expected": 0,
-            "photos": ["IMG_4506.webp"]
+            "photos": ["fuel-atz-retouched-b93fd39e3578.webp"]
           }
         ]
       },
       "price": null,
       "isNew": false,
-      "photos": ["IMG_4506.webp"],
+      "photos": ["fuel-atz-retouched-b93fd39e3578.webp"],
       "typeLabel": "Автотопливозаправщик",
       "icon": "shassi",
       "specs": [
@@ -6533,13 +6533,13 @@
             "url": "/in-stock/atz-173-b-kamaz-65115",
             "inStock": 1,
             "expected": 0,
-            "photos": ["IMG_4218.webp"]
+            "photos": ["fuel-atz-retouched-010c13dddd07.webp"]
           }
         ]
       },
       "price": null,
       "isNew": false,
-      "photos": ["IMG_4218.webp"],
+      "photos": ["fuel-atz-retouched-010c13dddd07.webp"],
       "typeLabel": "Автотопливозаправщик",
       "icon": "shassi",
       "specs": [
@@ -6699,13 +6699,13 @@
             "url": "/in-stock/atz-203-b-kamaz-6522",
             "inStock": 1,
             "expected": 0,
-            "photos": ["IMG_0597.webp"]
+            "photos": ["fuel-atz-retouched-3ac089eba024.webp"]
           }
         ]
       },
       "price": null,
       "isNew": false,
-      "photos": ["IMG_0597.webp"],
+      "photos": ["fuel-atz-retouched-3ac089eba024.webp"],
       "typeLabel": "Автотопливозаправщик",
       "icon": "shassi",
       "specs": [
@@ -6865,13 +6865,13 @@
             "url": "/in-stock/atz-223-b-kamaz-6522",
             "inStock": 1,
             "expected": 0,
-            "photos": ["IMG_0602_0.webp"]
+            "photos": ["fuel-atz-retouched-797a76e355f1.webp"]
           }
         ]
       },
       "price": null,
       "isNew": false,
-      "photos": ["IMG_0602_0.webp"],
+      "photos": ["fuel-atz-retouched-797a76e355f1.webp"],
       "typeLabel": "Автотопливозаправщик",
       "icon": "shassi",
       "specs": [
@@ -12369,13 +12369,13 @@
             "url": "/in-stock/atz-112-kamaz-43118",
             "inStock": 0,
             "expected": 1,
-            "photos": ["IMG_2900.webp"]
+            "photos": ["fuel-atz-retouched-5ce98b88b77a.webp"]
           }
         ]
       },
       "price": null,
       "isNew": false,
-      "photos": ["IMG_2900.webp"],
+      "photos": ["fuel-atz-retouched-5ce98b88b77a.webp"],
       "typeLabel": "Автотопливозаправщик",
       "icon": "shassi",
       "specs": [
@@ -33750,7 +33750,7 @@
       "stock": { "status": "order", "inStock": 0, "expected": 0, "units": [] },
       "price": null,
       "isNew": false,
-      "photos": ["ац 10 2.webp"],
+      "photos": ["fuel-atz-retouched-594450b83e0b.webp"],
       "typeLabel": "Автоцистерна для ГСМ",
       "icon": "shassi",
       "specs": [
@@ -33793,7 +33793,7 @@
       "stock": { "status": "order", "inStock": 0, "expected": 0, "units": [] },
       "price": null,
       "isNew": false,
-      "photos": ["ац 10 3_0.webp"],
+      "photos": ["fuel-atz-retouched-6bcf1a775c89.webp"],
       "typeLabel": "Автоцистерна для ГСМ",
       "icon": "shassi",
       "specs": [
@@ -33836,7 +33836,7 @@
       "stock": { "status": "order", "inStock": 0, "expected": 0, "units": [] },
       "price": null,
       "isNew": false,
-      "photos": ["IMG_4617_0.webp"],
+      "photos": ["fuel-atz-retouched-b204f7f11ec0.webp"],
       "typeLabel": "Автоцистерна для ГСМ",
       "icon": "shassi",
       "specs": [
@@ -33879,7 +33879,7 @@
       "stock": { "status": "order", "inStock": 0, "expected": 0, "units": [] },
       "price": null,
       "isNew": false,
-      "photos": ["ац11.webp"],
+      "photos": ["fuel-atz-retouched-7eab7832e0da.webp"],
       "typeLabel": "Автоцистерна для ГСМ",
       "icon": "shassi",
       "specs": [
@@ -33965,7 +33965,7 @@
       "stock": { "status": "order", "inStock": 0, "expected": 0, "units": [] },
       "price": null,
       "isNew": false,
-      "photos": ["ац 12 2.webp"],
+      "photos": ["fuel-atz-retouched-a8e8fa7ee4be.webp"],
       "typeLabel": "Автоцистерна для ГСМ",
       "icon": "shassi",
       "specs": [
@@ -34008,7 +34008,7 @@
       "stock": { "status": "order", "inStock": 0, "expected": 0, "units": [] },
       "price": null,
       "isNew": false,
-      "photos": ["IMG_2898_0.webp"],
+      "photos": ["fuel-atz-retouched-798a9b085776.webp"],
       "typeLabel": "Автоцистерна для ГСМ",
       "icon": "shassi",
       "specs": [
@@ -34051,7 +34051,7 @@
       "stock": { "status": "order", "inStock": 0, "expected": 0, "units": [] },
       "price": null,
       "isNew": false,
-      "photos": ["IMG_4512.webp"],
+      "photos": ["fuel-atz-retouched-430eda5b7d53.webp"],
       "typeLabel": "Автоцистерна для ГСМ",
       "icon": "shassi",
       "specs": [
@@ -34094,7 +34094,7 @@
       "stock": { "status": "order", "inStock": 0, "expected": 0, "units": [] },
       "price": null,
       "isNew": false,
-      "photos": ["IMG_9807.webp"],
+      "photos": ["fuel-atz-retouched-e0e9135fc9b8.webp"],
       "typeLabel": "Автоцистерна для ГСМ",
       "icon": "shassi",
       "specs": [
@@ -34137,7 +34137,7 @@
       "stock": { "status": "order", "inStock": 0, "expected": 0, "units": [] },
       "price": null,
       "isNew": false,
-      "photos": ["IMG_4620_1.webp"],
+      "photos": ["fuel-atz-retouched-780044436979.webp"],
       "typeLabel": "Автоцистерна для ГСМ",
       "icon": "shassi",
       "specs": [
@@ -34180,7 +34180,7 @@
       "stock": { "status": "order", "inStock": 0, "expected": 0, "units": [] },
       "price": null,
       "isNew": false,
-      "photos": ["IMG_4467.webp"],
+      "photos": ["fuel-atz-retouched-0be287df3948.webp"],
       "typeLabel": "Автоцистерна для ГСМ",
       "icon": "shassi",
       "specs": [
@@ -34223,7 +34223,7 @@
       "stock": { "status": "order", "inStock": 0, "expected": 0, "units": [] },
       "price": null,
       "isNew": false,
-      "photos": ["IMG_4272.webp"],
+      "photos": ["fuel-atz-retouched-5afa27cd9b78.webp"],
       "typeLabel": "Автоцистерна для ГСМ",
       "icon": "shassi",
       "specs": [
@@ -34266,7 +34266,7 @@
       "stock": { "status": "order", "inStock": 0, "expected": 0, "units": [] },
       "price": null,
       "isNew": false,
-      "photos": ["IMG_0037.webp"],
+      "photos": ["fuel-atz-retouched-66bd48db028f.webp"],
       "typeLabel": "Автоцистерна для ГСМ",
       "icon": "shassi",
       "specs": [
@@ -34309,7 +34309,7 @@
       "stock": { "status": "order", "inStock": 0, "expected": 0, "units": [] },
       "price": null,
       "isNew": false,
-      "photos": ["IMG_4481_0.webp"],
+      "photos": ["fuel-atz-retouched-9a165528de85.webp"],
       "typeLabel": "Автоцистерна для ГСМ",
       "icon": "shassi",
       "specs": [
@@ -34393,7 +34393,7 @@
       "stock": { "status": "order", "inStock": 0, "expected": 0, "units": [] },
       "price": null,
       "isNew": false,
-      "photos": ["DSC03243_0.webp"],
+      "photos": ["fuel-atz-retouched-75c0e8c204e9.webp"],
       "typeLabel": "Автоцистерна для ГСМ",
       "icon": "shassi",
       "specs": [
@@ -34436,7 +34436,7 @@
       "stock": { "status": "order", "inStock": 0, "expected": 0, "units": [] },
       "price": null,
       "isNew": false,
-      "photos": ["DSC03278_0.webp"],
+      "photos": ["fuel-atz-retouched-ce29285704e6.webp"],
       "typeLabel": "Автоцистерна для ГСМ",
       "icon": "shassi",
       "specs": [
@@ -34479,7 +34479,7 @@
       "stock": { "status": "order", "inStock": 0, "expected": 0, "units": [] },
       "price": null,
       "isNew": false,
-      "photos": ["IMG_9468.webp"],
+      "photos": ["fuel-atz-retouched-4ba927e928a3.webp"],
       "typeLabel": "Автоцистерна для ГСМ",
       "icon": "shassi",
       "specs": [
@@ -34522,7 +34522,7 @@
       "stock": { "status": "order", "inStock": 0, "expected": 0, "units": [] },
       "price": null,
       "isNew": false,
-      "photos": ["IMG_9517.webp"],
+      "photos": ["fuel-atz-retouched-7052cc2b32c4.webp"],
       "typeLabel": "Автоцистерна для ГСМ",
       "icon": "shassi",
       "specs": [
@@ -34565,7 +34565,7 @@
       "stock": { "status": "order", "inStock": 0, "expected": 0, "units": [] },
       "price": null,
       "isNew": false,
-      "photos": ["IMG_9370_0.webp"],
+      "photos": ["fuel-atz-retouched-b44ae0732161.webp"],
       "typeLabel": "Автоцистерна для ГСМ",
       "icon": "shassi",
       "specs": [
@@ -34608,7 +34608,7 @@
       "stock": { "status": "order", "inStock": 0, "expected": 0, "units": [] },
       "price": null,
       "isNew": false,
-      "photos": ["IMG_0604.webp"],
+      "photos": ["fuel-atz-retouched-baab7dea7d5a.webp"],
       "typeLabel": "Автоцистерна для ГСМ",
       "icon": "shassi",
       "specs": [
@@ -34651,7 +34651,7 @@
       "stock": { "status": "order", "inStock": 0, "expected": 0, "units": [] },
       "price": null,
       "isNew": false,
-      "photos": ["IMG_3558.webp"],
+      "photos": ["fuel-atz-retouched-de4708ff1dd2.webp"],
       "typeLabel": "Автотопливозаправщик",
       "icon": "shassi",
       "specs": [
@@ -34694,7 +34694,7 @@
       "stock": { "status": "order", "inStock": 0, "expected": 0, "units": [] },
       "price": null,
       "isNew": false,
-      "photos": ["IMG_3547.webp"],
+      "photos": ["fuel-atz-retouched-c839b53e4a51.webp"],
       "typeLabel": "Автотопливозаправщик",
       "icon": "shassi",
       "specs": [
@@ -34737,7 +34737,7 @@
       "stock": { "status": "order", "inStock": 0, "expected": 0, "units": [] },
       "price": null,
       "isNew": false,
-      "photos": ["IMG_3576.webp"],
+      "photos": ["fuel-atz-retouched-d6d0f2d82cdc.webp"],
       "typeLabel": "Автотопливозаправщик",
       "icon": "shassi",
       "specs": [
@@ -34780,7 +34780,7 @@
       "stock": { "status": "order", "inStock": 0, "expected": 0, "units": [] },
       "price": null,
       "isNew": false,
-      "photos": ["IMG_3548.webp"],
+      "photos": ["fuel-atz-retouched-2a4cdebc11d6.webp"],
       "typeLabel": "Автотопливозаправщик",
       "icon": "shassi",
       "specs": [
@@ -34823,7 +34823,7 @@
       "stock": { "status": "order", "inStock": 0, "expected": 0, "units": [] },
       "price": null,
       "isNew": false,
-      "photos": ["20200710_120151.webp"],
+      "photos": ["fuel-atz-retouched-bbdbd5f5fd75.webp"],
       "typeLabel": "Автотопливозаправщик",
       "icon": "shassi",
       "specs": [
@@ -34866,7 +34866,7 @@
       "stock": { "status": "order", "inStock": 0, "expected": 0, "units": [] },
       "price": null,
       "isNew": false,
-      "photos": ["IMG_0436.webp"],
+      "photos": ["fuel-atz-retouched-e8a95e57b907.webp"],
       "typeLabel": "Автотопливозаправщик",
       "icon": "shassi",
       "specs": [
@@ -34909,7 +34909,7 @@
       "stock": { "status": "order", "inStock": 0, "expected": 0, "units": [] },
       "price": null,
       "isNew": false,
-      "photos": ["20210424_161506.webp"],
+      "photos": ["fuel-atz-retouched-14f490c2f777.webp"],
       "typeLabel": "Автотопливозаправщик",
       "icon": "shassi",
       "specs": [
@@ -34952,7 +34952,7 @@
       "stock": { "status": "order", "inStock": 0, "expected": 0, "units": [] },
       "price": null,
       "isNew": false,
-      "photos": ["IMG_3546.webp"],
+      "photos": ["fuel-atz-retouched-a16144621c9f.webp"],
       "typeLabel": "Автотопливозаправщик",
       "icon": "shassi",
       "specs": [
@@ -34995,7 +34995,7 @@
       "stock": { "status": "order", "inStock": 0, "expected": 0, "units": [] },
       "price": null,
       "isNew": false,
-      "photos": ["IMG_4617.webp"],
+      "photos": ["fuel-atz-retouched-b204f7f11ec0.webp"],
       "typeLabel": "Автотопливозаправщик",
       "icon": "shassi",
       "specs": [
@@ -35038,7 +35038,7 @@
       "stock": { "status": "order", "inStock": 0, "expected": 0, "units": [] },
       "price": null,
       "isNew": false,
-      "photos": ["IMG_4617.webp"],
+      "photos": ["fuel-atz-retouched-b204f7f11ec0.webp"],
       "typeLabel": "Автотопливозаправщик",
       "icon": "shassi",
       "specs": [
@@ -35081,7 +35081,7 @@
       "stock": { "status": "order", "inStock": 0, "expected": 0, "units": [] },
       "price": null,
       "isNew": false,
-      "photos": ["IMG_4620_0.webp"],
+      "photos": ["fuel-atz-retouched-780044436979.webp"],
       "typeLabel": "Автотопливозаправщик",
       "icon": "shassi",
       "specs": [
@@ -35124,7 +35124,7 @@
       "stock": { "status": "order", "inStock": 0, "expected": 0, "units": [] },
       "price": null,
       "isNew": false,
-      "photos": ["IMG_0356.webp"],
+      "photos": ["fuel-atz-retouched-e04bcc12814e.webp"],
       "typeLabel": "Автотопливозаправщик",
       "icon": "shassi",
       "specs": [
@@ -35167,7 +35167,7 @@
       "stock": { "status": "order", "inStock": 0, "expected": 0, "units": [] },
       "price": null,
       "isNew": false,
-      "photos": ["IMG_4623.webp"],
+      "photos": ["fuel-atz-retouched-91098c3586be.webp"],
       "typeLabel": "Автотопливозаправщик",
       "icon": "shassi",
       "specs": [
@@ -35210,7 +35210,7 @@
       "stock": { "status": "order", "inStock": 0, "expected": 0, "units": [] },
       "price": null,
       "isNew": false,
-      "photos": ["IMG_0361.webp"],
+      "photos": ["fuel-atz-retouched-bf407ca169ae.webp"],
       "typeLabel": "Автотопливозаправщик",
       "icon": "shassi",
       "specs": [
@@ -35253,7 +35253,7 @@
       "stock": { "status": "order", "inStock": 0, "expected": 0, "units": [] },
       "price": null,
       "isNew": false,
-      "photos": ["IMG_4611_0.webp"],
+      "photos": ["fuel-atz-retouched-ee48b9423457.webp"],
       "typeLabel": "Автотопливозаправщик",
       "icon": "shassi",
       "specs": [
@@ -35296,7 +35296,7 @@
       "stock": { "status": "order", "inStock": 0, "expected": 0, "units": [] },
       "price": null,
       "isNew": false,
-      "photos": ["IMG_0359.webp"],
+      "photos": ["fuel-atz-retouched-14e7b7e92da7.webp"],
       "typeLabel": "Автотопливозаправщик",
       "icon": "shassi",
       "specs": [
@@ -35339,7 +35339,7 @@
       "stock": { "status": "order", "inStock": 0, "expected": 0, "units": [] },
       "price": null,
       "isNew": false,
-      "photos": ["IMG_2897.webp"],
+      "photos": ["fuel-atz-retouched-09247519d63c.webp"],
       "typeLabel": "Автотопливозаправщик",
       "icon": "shassi",
       "specs": [
@@ -35382,7 +35382,7 @@
       "stock": { "status": "order", "inStock": 0, "expected": 0, "units": [] },
       "price": null,
       "isNew": false,
-      "photos": ["IMG_2898_1.webp"],
+      "photos": ["fuel-atz-retouched-798a9b085776.webp"],
       "typeLabel": "Автотопливозаправщик",
       "icon": "shassi",
       "specs": [
@@ -35425,7 +35425,7 @@
       "stock": { "status": "order", "inStock": 0, "expected": 0, "units": [] },
       "price": null,
       "isNew": false,
-      "photos": ["IMG_2898.webp"],
+      "photos": ["fuel-atz-retouched-798a9b085776.webp"],
       "typeLabel": "Автотопливозаправщик",
       "icon": "shassi",
       "specs": [
@@ -35468,7 +35468,7 @@
       "stock": { "status": "order", "inStock": 0, "expected": 0, "units": [] },
       "price": null,
       "isNew": false,
-      "photos": ["IMG_2897_0.webp"],
+      "photos": ["fuel-atz-retouched-09247519d63c.webp"],
       "typeLabel": "Автотопливозаправщик",
       "icon": "shassi",
       "specs": [
@@ -35511,7 +35511,7 @@
       "stock": { "status": "order", "inStock": 0, "expected": 0, "units": [] },
       "price": null,
       "isNew": false,
-      "photos": ["20210617_191349.webp"],
+      "photos": ["fuel-atz-retouched-4fd92f735d54.webp"],
       "typeLabel": "Автотопливозаправщик",
       "icon": "shassi",
       "specs": [
@@ -35554,7 +35554,7 @@
       "stock": { "status": "order", "inStock": 0, "expected": 0, "units": [] },
       "price": null,
       "isNew": false,
-      "photos": ["IMG_4533.webp"],
+      "photos": ["fuel-atz-retouched-4c05c636d205.webp"],
       "typeLabel": "Автотопливозаправщик",
       "icon": "shassi",
       "specs": [
@@ -35597,7 +35597,7 @@
       "stock": { "status": "order", "inStock": 0, "expected": 0, "units": [] },
       "price": null,
       "isNew": false,
-      "photos": ["20210424_161609_1.webp"],
+      "photos": ["fuel-atz-retouched-4f10f821c958.webp"],
       "typeLabel": "Автотопливозаправщик",
       "icon": "shassi",
       "specs": [
@@ -35640,7 +35640,7 @@
       "stock": { "status": "order", "inStock": 0, "expected": 0, "units": [] },
       "price": null,
       "isNew": false,
-      "photos": ["IMG_4518.webp"],
+      "photos": ["fuel-atz-retouched-91f168adbe0f.webp"],
       "typeLabel": "Автотопливозаправщик",
       "icon": "shassi",
       "specs": [
@@ -35682,7 +35682,7 @@
       "stock": { "status": "order", "inStock": 0, "expected": 0, "units": [] },
       "price": null,
       "isNew": false,
-      "photos": ["IMG_4467_1.webp"],
+      "photos": ["fuel-atz-retouched-0be287df3948.webp"],
       "typeLabel": "Автотопливозаправщик",
       "icon": "shassi",
       "specs": [
@@ -35725,7 +35725,7 @@
       "stock": { "status": "order", "inStock": 0, "expected": 0, "units": [] },
       "price": null,
       "isNew": false,
-      "photos": ["IMG_4467_1.webp"],
+      "photos": ["fuel-atz-retouched-0be287df3948.webp"],
       "typeLabel": "Автотопливозаправщик",
       "icon": "shassi",
       "specs": [
@@ -35768,7 +35768,7 @@
       "stock": { "status": "order", "inStock": 0, "expected": 0, "units": [] },
       "price": null,
       "isNew": false,
-      "photos": ["АТЗ-12-65115.webp"],
+      "photos": ["fuel-atz-retouched-d3b21bd5224f.webp"],
       "typeLabel": "Автотопливозаправщик",
       "icon": "shassi",
       "specs": [
@@ -35811,7 +35811,7 @@
       "stock": { "status": "order", "inStock": 0, "expected": 0, "units": [] },
       "price": null,
       "isNew": false,
-      "photos": ["АТЗ-12-65115_0.webp"],
+      "photos": ["fuel-atz-retouched-d3b21bd5224f.webp"],
       "typeLabel": "Автотопливозаправщик",
       "icon": "shassi",
       "specs": [
@@ -35854,7 +35854,7 @@
       "stock": { "status": "order", "inStock": 0, "expected": 0, "units": [] },
       "price": null,
       "isNew": false,
-      "photos": ["IMG_4532.webp"],
+      "photos": ["fuel-atz-retouched-0bc3bba73e10.webp"],
       "typeLabel": "Автотопливозаправщик",
       "icon": "shassi",
       "specs": [
@@ -35897,7 +35897,7 @@
       "stock": { "status": "order", "inStock": 0, "expected": 0, "units": [] },
       "price": null,
       "isNew": false,
-      "photos": ["IMG_4520_1.webp"],
+      "photos": ["fuel-atz-retouched-b8bf92e079da.webp"],
       "typeLabel": "Автотопливозаправщик",
       "icon": "shassi",
       "specs": [
@@ -35940,7 +35940,7 @@
       "stock": { "status": "order", "inStock": 0, "expected": 0, "units": [] },
       "price": null,
       "isNew": false,
-      "photos": ["IMG_4538.webp"],
+      "photos": ["fuel-atz-retouched-d25f43e0378e.webp"],
       "typeLabel": "Автотопливозаправщик",
       "icon": "shassi",
       "specs": [
@@ -36024,7 +36024,7 @@
       "stock": { "status": "order", "inStock": 0, "expected": 0, "units": [] },
       "price": null,
       "isNew": false,
-      "photos": ["IMG_9812.webp"],
+      "photos": ["fuel-atz-retouched-9f33b1ab4355.webp"],
       "typeLabel": "Автотопливозаправщик",
       "icon": "shassi",
       "specs": [
@@ -36067,7 +36067,7 @@
       "stock": { "status": "order", "inStock": 0, "expected": 0, "units": [] },
       "price": null,
       "isNew": false,
-      "photos": ["IMG_9812.webp"],
+      "photos": ["fuel-atz-retouched-9f33b1ab4355.webp"],
       "typeLabel": "Автотопливозаправщик",
       "icon": "shassi",
       "specs": [
@@ -36110,7 +36110,7 @@
       "stock": { "status": "order", "inStock": 0, "expected": 0, "units": [] },
       "price": null,
       "isNew": false,
-      "photos": ["IMG_9803.webp"],
+      "photos": ["fuel-atz-retouched-ea55d81418b6.webp"],
       "typeLabel": "Автотопливозаправщик",
       "icon": "shassi",
       "specs": [
@@ -36153,7 +36153,7 @@
       "stock": { "status": "order", "inStock": 0, "expected": 0, "units": [] },
       "price": null,
       "isNew": false,
-      "photos": ["IMG_9803.webp"],
+      "photos": ["fuel-atz-retouched-ea55d81418b6.webp"],
       "typeLabel": "Автотопливозаправщик",
       "icon": "shassi",
       "specs": [
@@ -36196,7 +36196,7 @@
       "stock": { "status": "order", "inStock": 0, "expected": 0, "units": [] },
       "price": null,
       "isNew": false,
-      "photos": ["20200804_095109_0.webp"],
+      "photos": ["fuel-atz-retouched-668b9ff0f977.webp"],
       "typeLabel": "Автотопливозаправщик",
       "icon": "shassi",
       "specs": [
@@ -36239,7 +36239,7 @@
       "stock": { "status": "order", "inStock": 0, "expected": 0, "units": [] },
       "price": null,
       "isNew": false,
-      "photos": ["20200804_095109_0.webp"],
+      "photos": ["fuel-atz-retouched-668b9ff0f977.webp"],
       "typeLabel": "Автотопливозаправщик",
       "icon": "shassi",
       "specs": [
@@ -36282,7 +36282,7 @@
       "stock": { "status": "order", "inStock": 0, "expected": 0, "units": [] },
       "price": null,
       "isNew": false,
-      "photos": ["20200804_095102_0.webp"],
+      "photos": ["fuel-atz-retouched-044319aecdc7.webp"],
       "typeLabel": "Автотопливозаправщик",
       "icon": "shassi",
       "specs": [
@@ -36325,7 +36325,7 @@
       "stock": { "status": "order", "inStock": 0, "expected": 0, "units": [] },
       "price": null,
       "isNew": false,
-      "photos": ["20200804_095102_0.webp"],
+      "photos": ["fuel-atz-retouched-044319aecdc7.webp"],
       "typeLabel": "Автотопливозаправщик",
       "icon": "shassi",
       "specs": [
@@ -36368,7 +36368,7 @@
       "stock": { "status": "order", "inStock": 0, "expected": 0, "units": [] },
       "price": null,
       "isNew": false,
-      "photos": ["20200924_144513.webp"],
+      "photos": ["fuel-atz-retouched-60654ab0b003.webp"],
       "typeLabel": "Автотопливозаправщик",
       "icon": "shassi",
       "specs": [
@@ -36411,7 +36411,7 @@
       "stock": { "status": "order", "inStock": 0, "expected": 0, "units": [] },
       "price": null,
       "isNew": false,
-      "photos": ["20200924_144531.webp"],
+      "photos": ["fuel-atz-retouched-c876d8ee7894.webp"],
       "typeLabel": "Автотопливозаправщик",
       "icon": "shassi",
       "specs": [
@@ -36454,7 +36454,7 @@
       "stock": { "status": "order", "inStock": 0, "expected": 0, "units": [] },
       "price": null,
       "isNew": false,
-      "photos": ["20200924_144531.webp"],
+      "photos": ["fuel-atz-retouched-c876d8ee7894.webp"],
       "typeLabel": "Автотопливозаправщик",
       "icon": "shassi",
       "specs": [
@@ -36497,7 +36497,7 @@
       "stock": { "status": "order", "inStock": 0, "expected": 0, "units": [] },
       "price": null,
       "isNew": false,
-      "photos": ["АТЗ-17-65115.webp"],
+      "photos": ["fuel-atz-retouched-e106847a55ff.webp"],
       "typeLabel": "Автотопливозаправщик",
       "icon": "shassi",
       "specs": [
@@ -36540,7 +36540,7 @@
       "stock": { "status": "order", "inStock": 0, "expected": 0, "units": [] },
       "price": null,
       "isNew": false,
-      "photos": ["АТЗ-17-65115.webp"],
+      "photos": ["fuel-atz-retouched-e106847a55ff.webp"],
       "typeLabel": "Автотопливозаправщик",
       "icon": "shassi",
       "specs": [
@@ -36583,7 +36583,7 @@
       "stock": { "status": "order", "inStock": 0, "expected": 0, "units": [] },
       "price": null,
       "isNew": false,
-      "photos": ["АТЗ-16-65115_1.webp"],
+      "photos": ["fuel-atz-retouched-baaa8d18e85c.webp"],
       "typeLabel": "Автотопливозаправщик",
       "icon": "shassi",
       "specs": [
@@ -36626,7 +36626,7 @@
       "stock": { "status": "order", "inStock": 0, "expected": 0, "units": [] },
       "price": null,
       "isNew": false,
-      "photos": ["АТЗ-16-65115_1.webp"],
+      "photos": ["fuel-atz-retouched-baaa8d18e85c.webp"],
       "typeLabel": "Автотопливозаправщик",
       "icon": "shassi",
       "specs": [
@@ -36669,7 +36669,7 @@
       "stock": { "status": "order", "inStock": 0, "expected": 0, "units": [] },
       "price": null,
       "isNew": false,
-      "photos": ["20200804_095109_1.webp"],
+      "photos": ["fuel-atz-retouched-668b9ff0f977.webp"],
       "typeLabel": "Автотопливозаправщик",
       "icon": "shassi",
       "specs": [
@@ -36712,7 +36712,7 @@
       "stock": { "status": "order", "inStock": 0, "expected": 0, "units": [] },
       "price": null,
       "isNew": false,
-      "photos": ["20200804_095109_1.webp"],
+      "photos": ["fuel-atz-retouched-668b9ff0f977.webp"],
       "typeLabel": "Автотопливозаправщик",
       "icon": "shassi",
       "specs": [
@@ -36755,7 +36755,7 @@
       "stock": { "status": "order", "inStock": 0, "expected": 0, "units": [] },
       "price": null,
       "isNew": false,
-      "photos": ["20211213_123517.webp"],
+      "photos": ["fuel-atz-retouched-2b9a1a647384.webp"],
       "typeLabel": "Автотопливозаправщик",
       "icon": "shassi",
       "specs": [
@@ -36798,7 +36798,7 @@
       "stock": { "status": "order", "inStock": 0, "expected": 0, "units": [] },
       "price": null,
       "isNew": false,
-      "photos": ["20211213_123517.webp"],
+      "photos": ["fuel-atz-retouched-2b9a1a647384.webp"],
       "typeLabel": "Автотопливозаправщик",
       "icon": "shassi",
       "specs": [
@@ -36841,7 +36841,7 @@
       "stock": { "status": "order", "inStock": 0, "expected": 0, "units": [] },
       "price": null,
       "isNew": false,
-      "photos": ["IMG_4477_0.webp"],
+      "photos": ["fuel-atz-retouched-bfd36753ba2b.webp"],
       "typeLabel": "Автотопливозаправщик",
       "icon": "shassi",
       "specs": [
@@ -36884,7 +36884,7 @@
       "stock": { "status": "order", "inStock": 0, "expected": 0, "units": [] },
       "price": null,
       "isNew": false,
-      "photos": ["IMG_4477_0.webp"],
+      "photos": ["fuel-atz-retouched-bfd36753ba2b.webp"],
       "typeLabel": "Автотопливозаправщик",
       "icon": "shassi",
       "specs": [
@@ -36927,7 +36927,7 @@
       "stock": { "status": "order", "inStock": 0, "expected": 0, "units": [] },
       "price": null,
       "isNew": false,
-      "photos": ["IMG_4480.webp"],
+      "photos": ["fuel-atz-retouched-c3c4719a16a1.webp"],
       "typeLabel": "Автотопливозаправщик",
       "icon": "shassi",
       "specs": [
@@ -36970,7 +36970,7 @@
       "stock": { "status": "order", "inStock": 0, "expected": 0, "units": [] },
       "price": null,
       "isNew": false,
-      "photos": ["IMG_4480.webp"],
+      "photos": ["fuel-atz-retouched-c3c4719a16a1.webp"],
       "typeLabel": "Автотопливозаправщик",
       "icon": "shassi",
       "specs": [
@@ -37013,7 +37013,7 @@
       "stock": { "status": "order", "inStock": 0, "expected": 0, "units": [] },
       "price": null,
       "isNew": false,
-      "photos": ["IMG_4217.webp"],
+      "photos": ["fuel-atz-retouched-8141750893a5.webp"],
       "typeLabel": "Автотопливозаправщик",
       "icon": "shassi",
       "specs": [
@@ -37056,7 +37056,7 @@
       "stock": { "status": "order", "inStock": 0, "expected": 0, "units": [] },
       "price": null,
       "isNew": false,
-      "photos": ["IMG_4217.webp"],
+      "photos": ["fuel-atz-retouched-8141750893a5.webp"],
       "typeLabel": "Автотопливозаправщик",
       "icon": "shassi",
       "specs": [
@@ -37185,7 +37185,7 @@
       "stock": { "status": "order", "inStock": 0, "expected": 0, "units": [] },
       "price": null,
       "isNew": false,
-      "photos": ["IMG_9141.webp"],
+      "photos": ["fuel-atz-retouched-4c9da95d2f68.webp"],
       "typeLabel": "Автотопливозаправщик",
       "icon": "shassi",
       "specs": [
@@ -37228,7 +37228,7 @@
       "stock": { "status": "order", "inStock": 0, "expected": 0, "units": [] },
       "price": null,
       "isNew": false,
-      "photos": ["IMG_4481_1.webp"],
+      "photos": ["fuel-atz-retouched-9a165528de85.webp"],
       "typeLabel": "Автотопливозаправщик",
       "icon": "shassi",
       "specs": [
@@ -37271,7 +37271,7 @@
       "stock": { "status": "order", "inStock": 0, "expected": 0, "units": [] },
       "price": null,
       "isNew": false,
-      "photos": ["DSC03243.webp"],
+      "photos": ["fuel-atz-retouched-75c0e8c204e9.webp"],
       "typeLabel": "Автотопливозаправщик",
       "icon": "shassi",
       "specs": [
@@ -37314,7 +37314,7 @@
       "stock": { "status": "order", "inStock": 0, "expected": 0, "units": [] },
       "price": null,
       "isNew": false,
-      "photos": ["DSC03278.webp"],
+      "photos": ["fuel-atz-retouched-ce29285704e6.webp"],
       "typeLabel": "Автотопливозаправщик",
       "icon": "shassi",
       "specs": [
@@ -37357,7 +37357,7 @@
       "stock": { "status": "order", "inStock": 0, "expected": 0, "units": [] },
       "price": null,
       "isNew": false,
-      "photos": ["IMG_9384_0.webp"],
+      "photos": ["fuel-atz-retouched-33b276ff403e.webp"],
       "typeLabel": "Автотопливозаправщик",
       "icon": "shassi",
       "specs": [
@@ -37400,7 +37400,7 @@
       "stock": { "status": "order", "inStock": 0, "expected": 0, "units": [] },
       "price": null,
       "isNew": false,
-      "photos": ["IMG_9384_0.webp"],
+      "photos": ["fuel-atz-retouched-33b276ff403e.webp"],
       "typeLabel": "Автотопливозаправщик",
       "icon": "shassi",
       "specs": [
@@ -37443,7 +37443,7 @@
       "stock": { "status": "order", "inStock": 0, "expected": 0, "units": [] },
       "price": null,
       "isNew": false,
-      "photos": ["IMG_9384_0.webp"],
+      "photos": ["fuel-atz-retouched-33b276ff403e.webp"],
       "typeLabel": "Автотопливозаправщик",
       "icon": "shassi",
       "specs": [
@@ -37527,7 +37527,7 @@
       "stock": { "status": "order", "inStock": 0, "expected": 0, "units": [] },
       "price": null,
       "isNew": false,
-      "photos": ["IMG_9500.webp"],
+      "photos": ["fuel-atz-retouched-97e6c83d30e1.webp"],
       "typeLabel": "Автотопливозаправщик",
       "icon": "shassi",
       "specs": [
@@ -37570,7 +37570,7 @@
       "stock": { "status": "order", "inStock": 0, "expected": 0, "units": [] },
       "price": null,
       "isNew": false,
-      "photos": ["IMG_9500.webp"],
+      "photos": ["fuel-atz-retouched-97e6c83d30e1.webp"],
       "typeLabel": "Автотопливозаправщик",
       "icon": "shassi",
       "specs": [
@@ -37613,7 +37613,7 @@
       "stock": { "status": "order", "inStock": 0, "expected": 0, "units": [] },
       "price": null,
       "isNew": false,
-      "photos": ["IMG_9500.webp"],
+      "photos": ["fuel-atz-retouched-97e6c83d30e1.webp"],
       "typeLabel": "Автотопливозаправщик",
       "icon": "shassi",
       "specs": [
@@ -37656,7 +37656,7 @@
       "stock": { "status": "order", "inStock": 0, "expected": 0, "units": [] },
       "price": null,
       "isNew": false,
-      "photos": ["IMG_9384_0.webp"],
+      "photos": ["fuel-atz-retouched-33b276ff403e.webp"],
       "typeLabel": "Автотопливозаправщик",
       "icon": "shassi",
       "specs": [
@@ -37699,7 +37699,7 @@
       "stock": { "status": "order", "inStock": 0, "expected": 0, "units": [] },
       "price": null,
       "isNew": false,
-      "photos": ["IMG_9513.webp"],
+      "photos": ["fuel-atz-retouched-49d940a1c847.webp"],
       "typeLabel": "Автотопливозаправщик",
       "icon": "shassi",
       "specs": [
@@ -37742,7 +37742,7 @@
       "stock": { "status": "order", "inStock": 0, "expected": 0, "units": [] },
       "price": null,
       "isNew": false,
-      "photos": ["IMG_9513.webp"],
+      "photos": ["fuel-atz-retouched-49d940a1c847.webp"],
       "typeLabel": "Автотопливозаправщик",
       "icon": "shassi",
       "specs": [
@@ -37785,7 +37785,7 @@
       "stock": { "status": "order", "inStock": 0, "expected": 0, "units": [] },
       "price": null,
       "isNew": false,
-      "photos": ["IMG_9388.webp"],
+      "photos": ["fuel-atz-retouched-3f8b1cdf7903.webp"],
       "typeLabel": "Автотопливозаправщик",
       "icon": "shassi",
       "specs": [
@@ -37828,7 +37828,7 @@
       "stock": { "status": "order", "inStock": 0, "expected": 0, "units": [] },
       "price": null,
       "isNew": false,
-      "photos": ["IMG_9388.webp"],
+      "photos": ["fuel-atz-retouched-3f8b1cdf7903.webp"],
       "typeLabel": "Автотопливозаправщик",
       "icon": "shassi",
       "specs": [
@@ -37871,7 +37871,7 @@
       "stock": { "status": "order", "inStock": 0, "expected": 0, "units": [] },
       "price": null,
       "isNew": false,
-      "photos": ["IMG_9388.webp"],
+      "photos": ["fuel-atz-retouched-3f8b1cdf7903.webp"],
       "typeLabel": "Автотопливозаправщик",
       "icon": "shassi",
       "specs": [
@@ -37914,7 +37914,7 @@
       "stock": { "status": "order", "inStock": 0, "expected": 0, "units": [] },
       "price": null,
       "isNew": false,
-      "photos": ["IMG_9471.webp"],
+      "photos": ["fuel-atz-retouched-f2e00243d122.webp"],
       "typeLabel": "Автотопливозаправщик",
       "icon": "shassi",
       "specs": [
@@ -37957,7 +37957,7 @@
       "stock": { "status": "order", "inStock": 0, "expected": 0, "units": [] },
       "price": null,
       "isNew": false,
-      "photos": ["IMG_9471.webp"],
+      "photos": ["fuel-atz-retouched-f2e00243d122.webp"],
       "typeLabel": "Автотопливозаправщик",
       "icon": "shassi",
       "specs": [
@@ -38000,7 +38000,7 @@
       "stock": { "status": "order", "inStock": 0, "expected": 0, "units": [] },
       "price": null,
       "isNew": false,
-      "photos": ["IMG_9471.webp"],
+      "photos": ["fuel-atz-retouched-f2e00243d122.webp"],
       "typeLabel": "Автотопливозаправщик",
       "icon": "shassi",
       "specs": [
@@ -38084,7 +38084,7 @@
       "stock": { "status": "order", "inStock": 0, "expected": 0, "units": [] },
       "price": null,
       "isNew": false,
-      "photos": ["IMG_0605.webp"],
+      "photos": ["fuel-atz-retouched-6d36603e8873.webp"],
       "typeLabel": "Автотопливозаправщик",
       "icon": "shassi",
       "specs": [
@@ -38127,7 +38127,7 @@
       "stock": { "status": "order", "inStock": 0, "expected": 0, "units": [] },
       "price": null,
       "isNew": false,
-      "photos": ["IMG_0605.webp"],
+      "photos": ["fuel-atz-retouched-6d36603e8873.webp"],
       "typeLabel": "Автотопливозаправщик",
       "icon": "shassi",
       "specs": [
@@ -38170,7 +38170,7 @@
       "stock": { "status": "order", "inStock": 0, "expected": 0, "units": [] },
       "price": null,
       "isNew": false,
-      "photos": ["IMG_0605.webp"],
+      "photos": ["fuel-atz-retouched-6d36603e8873.webp"],
       "typeLabel": "Автотопливозаправщик",
       "icon": "shassi",
       "specs": [
@@ -38213,7 +38213,7 @@
       "stock": { "status": "order", "inStock": 0, "expected": 0, "units": [] },
       "price": null,
       "isNew": false,
-      "photos": ["IMG_9372.webp"],
+      "photos": ["fuel-atz-retouched-4c087fe65771.webp"],
       "typeLabel": "Автотопливозаправщик",
       "icon": "shassi",
       "specs": [
@@ -38256,7 +38256,7 @@
       "stock": { "status": "order", "inStock": 0, "expected": 0, "units": [] },
       "price": null,
       "isNew": false,
-      "photos": ["IMG_9372.webp"],
+      "photos": ["fuel-atz-retouched-4c087fe65771.webp"],
       "typeLabel": "Автотопливозаправщик",
       "icon": "shassi",
       "specs": [
@@ -38299,7 +38299,7 @@
       "stock": { "status": "order", "inStock": 0, "expected": 0, "units": [] },
       "price": null,
       "isNew": false,
-      "photos": ["IMG_9372.webp"],
+      "photos": ["fuel-atz-retouched-4c087fe65771.webp"],
       "typeLabel": "Автотопливозаправщик",
       "icon": "shassi",
       "specs": [
@@ -38342,7 +38342,7 @@
       "stock": { "status": "order", "inStock": 0, "expected": 0, "units": [] },
       "price": null,
       "isNew": false,
-      "photos": ["IMG_9370.webp"],
+      "photos": ["fuel-atz-retouched-b44ae0732161.webp"],
       "typeLabel": "Автотопливозаправщик",
       "icon": "shassi",
       "specs": [
@@ -38385,7 +38385,7 @@
       "stock": { "status": "order", "inStock": 0, "expected": 0, "units": [] },
       "price": null,
       "isNew": false,
-      "photos": ["IMG_9370.webp"],
+      "photos": ["fuel-atz-retouched-b44ae0732161.webp"],
       "typeLabel": "Автотопливозаправщик",
       "icon": "shassi",
       "specs": [
@@ -38428,7 +38428,7 @@
       "stock": { "status": "order", "inStock": 0, "expected": 0, "units": [] },
       "price": null,
       "isNew": false,
-      "photos": ["IMG_9370.webp"],
+      "photos": ["fuel-atz-retouched-b44ae0732161.webp"],
       "typeLabel": "Автотопливозаправщик",
       "icon": "shassi",
       "specs": [
