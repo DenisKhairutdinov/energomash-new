@@ -4,7 +4,7 @@
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <title>Лизинг цистерн и спецтехники — Энергомаш</title>
-<meta name="description" content="Лизинг цистерн «Энергомаш»: калькулятор платежа, партнёры, субсидия 10% стоимости до 500 000 ₽. Преимущества лизинга перед кредитом и порядок оформления." />    
+<meta name="description" content="Лизинг цистерн «Энергомаш»: калькулятор платежа, партнёры, субсидия 10% стоимости до 500 000 ₽. Преимущества лизинга перед кредитом и порядок оформления." />
       <link rel="canonical" href="https://bik55.ru/leasing.html" />
       <meta property="og:url" content="https://bik55.ru/leasing.html" />
     <meta property="og:site_name" content="Энергомаш" />
@@ -19,7 +19,7 @@
     <link rel="preload" href="/energomash-new/assets/oswald-latin-wght-normal-CzS3kehr.woff2" as="font" type="font/woff2" crossorigin />
     <link rel="preload" href="/energomash-new/assets/manrope-cyrillic-wght-normal-Dvxsihut.woff2" as="font" type="font/woff2" crossorigin />
     <link rel="preload" href="/energomash-new/assets/manrope-latin-wght-normal-DHIcAJRg.woff2" as="font" type="font/woff2" crossorigin />
-    
+
     <script>
       ;(function () {
         var root = document.documentElement
@@ -66,8 +66,8 @@
       }
     </script>
     <script type="module" crossorigin src="/energomash-new/assets/modulepreload-polyfill-P2Xu9kJm.js"></script>
-    <script type="module" crossorigin src="/energomash-new/assets/main-4ItyULc7.js"></script>
-    <link rel="stylesheet" crossorigin href="/energomash-new/assets/main-CQCXSe6u.css">
+    <script type="module" crossorigin src="/energomash-new/assets/main-DJuq7NdL.js"></script>
+    <link rel="stylesheet" crossorigin href="/energomash-new/assets/main-Ca6iGMGE.css">
   </head>
   <body class="page page--inner">
     <a class="skip-link" href="#main">Перейти к содержимому</a>
@@ -77,7 +77,7 @@
     <a class="header__logo" href="/energomash-new/" aria-label="Энергомаш, на главную">
       <img src="/energomash-new/assets/logo-C6zFShaD.svg" width="176" height="27" alt="Энергомаш" />
     </a>
-    
+
     <a class="header__call" href="tel:88001012200" aria-label="Позвонить: 8 (800) 101-22-00">
       <svg class="header__call-icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M5 4h4l1.5 4.5-2 1.5a11 11 0 0 0 5.5 5.5l1.5-2L20 15v4a1 1 0 0 1-1 1A15 15 0 0 1 4 5a1 1 0 0 1 1-1z" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round"/></svg>
     </a>
@@ -369,7 +369,7 @@
   </ul>
 </nav>
       <div class="header__contacts">
-        <a class="header__phone" href="tel:88001012200">8 (800) 101-22-00</a>
+        <a class="header__phone" href="tel:88001012200">8 (800) 101‑22‑00</a>
         <div class="header__tools">
           <button
             class="header__tool"
@@ -414,7 +414,9 @@
       />
       <button class="button button--compact" type="submit">Найти</button>
     </div>
-    
+
+
+    <!-- html-validate-disable-next prefer-native-element -->
     <div class="search__results" id="search-results" role="listbox" aria-label="Подсказки поиска" hidden data-search-results data-lenis-prevent></div>
   </form>
 </header>
@@ -472,7 +474,7 @@
   </div>
 
   <div class="leasing__main">
-    <form class="leasing__form" action="#" novalidate data-leasing-form>
+    <div class="leasing__form" role="group" aria-label="Параметры лизинга" data-leasing-form>
       <fieldset class="leasing__partners">
         <legend class="leasing__legend">Лизинговый партнёр</legend>
         <div class="opts">
@@ -571,26 +573,26 @@ checked              />
       </fieldset>
 
       <div class="leasing__fields">
-        <label class="slider">
+        <div class="slider">
           <span class="slider__label">Стоимость техники</span>
           <span class="slider__value">
             <input class="slider__number" type="text" inputmode="numeric" autocomplete="off" value="6 000 000" aria-label="Стоимость техники, рублей" data-price />
             <span class="slider__unit">₽</span>
           </span>
           <input class="slider__range" type="range" min="500000" max="15000000" step="100000" value="6000000" aria-label="Стоимость техники, ползунок" data-price-range />
-        </label>
-        <label class="slider">
+        </div>
+        <div class="slider">
           <span class="slider__label">Первоначальный взнос</span>
           <span class="slider__value"><output data-advance-out>20</output><span class="slider__unit">%</span></span>
           <input class="slider__range" type="range" min="0" max="50" step="1" value="20" aria-label="Первоначальный взнос, процентов" data-advance-range />
-        </label>
-        <label class="slider">
+        </div>
+        <div class="slider">
           <span class="slider__label">Срок лизинга</span>
           <span class="slider__value"><output data-term-out>36</output><span class="slider__unit">мес.</span></span>
           <input class="slider__range" type="range" min="12" max="60" step="6" value="36" aria-label="Срок лизинга, месяцев" data-term-range />
-        </label>
+        </div>
       </div>
-    </form>
+    </div>
 
     <div class="leasing__result" aria-live="polite">
       <div class="leasing__pay">
@@ -634,7 +636,7 @@ checked              />
       <li class="ip__tile"><span class="ip__tile-num" aria-hidden="true">5</span><h3 class="ip__tile-title">Получите технику</h3><p class="ip__tile-text">Передаём технику с паспортом, ОТТС, сертификатами и гарантийным талоном.</p></li>
     </ol>
     <div class="prose">
-      <p>По вопросам лизинга позвоните по телефону <a href="tel:88001012200">8 800 101 22 00</a> или напишите на <a href="mailto:lizing@bik55.ru">lizing@bik55.ru</a>.</p>
+      <p>По вопросам лизинга позвоните по телефону <a href="tel:88001012200">8 800 101 22 00</a> или напишите на <a href="mailto:lizing@bik55.ru">lizing@bik55.ru</a>.</p>
       <p>Сравнение лизинга с кредитом и покупкой за свои: <a href="/energomash-new/blog-lizing-kredit-ili-pokupka.html">«Лизинг, кредит или прямая покупка»</a>. Про субсидию: <a href="/energomash-new/blog-subsidiya-poshagovo.html">как оформить технику по субсидии</a>.</p>
     </div>
 </div>
@@ -671,23 +673,23 @@ checked              />
       </details>
       <details class="faq__item" name="leasing-faq">
         <summary class="faq__question"><span class="faq__text">Можно ли получить субсидию при лизинге?</span><span class="faq__mark" aria-hidden="true"></span></summary>
-        <div class="faq__body"><p class="faq__answer">Да, при покупке в лизинг действует компенсация 10% стоимости, до 500 000 ₽ на единицу: <a href='/subsidies.html'>условия субсидии</a>.</p></div>
+        <div class="faq__body"><p class="faq__answer">Да, при покупке в лизинг действует компенсация 10% стоимости, до 500 000 ₽ на единицу: <a href="/energomash-new/subsidies.html">условия субсидии</a>.</p></div>
       </details>
       <details class="faq__item" name="leasing-faq">
         <summary class="faq__question"><span class="faq__text">Кто готовит документы на технику для лизинговой компании?</span><span class="faq__mark" aria-hidden="true"></span></summary>
         <div class="faq__body"><p class="faq__answer">Завод передаёт коммерческое предложение, спецификацию и документы на технику и помогает собрать пакет для одобрения.</p></div>
       </details>
   </div>
-  
+
   <script type="application/ld+json">{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":"Какие документы нужны для лизинга?","acceptedAnswer":{"@type":"Answer","text":"Заявка, учредительные документы, отчётность и сведения об обязательствах. Точный перечень зависит от лизинговой компании и суммы сделки, менеджер подскажет."}},{"@type":"Question","name":"На кого регистрируется техника?","acceptedAnswer":{"@type":"Answer","text":"Как правило, на лизингодателя, а вы получаете её во владение и пользование. Порядок указан в договоре."}},{"@type":"Question","name":"Можно ли получить субсидию при лизинге?","acceptedAnswer":{"@type":"Answer","text":"Да, при покупке в лизинг действует компенсация 10% стоимости, до 500 000 ₽ на единицу: условия субсидии."}},{"@type":"Question","name":"Кто готовит документы на технику для лизинговой компании?","acceptedAnswer":{"@type":"Answer","text":"Завод передаёт коммерческое предложение, спецификацию и документы на технику и помогает собрать пакет для одобрения."}}]}</script>
 
 </div>
   </section>
 
-  
+
 </article>
     </main>
-    
+
 
 <footer class="footer theme-dark" data-footer>
   <div class="footer__top container grid">
@@ -707,7 +709,7 @@ checked              />
   <div class="footer__grid container grid">
     <div class="footer__col footer__col--contact">
       <h2 class="footer__title">Связь</h2>
-      <a class="footer__phone" href="tel:88001012200">8 (800) 101-22-00</a>
+      <a class="footer__phone" href="tel:88001012200">8 (800) 101‑22‑00</a>
       <ul class="footer__list">
         <li><a class="link-arrow" href="mailto:1@bik55.ru">1@bik55.ru</a></li>
         <li><a class="link-arrow" href="https://max.ru" target="_blank" rel="noopener noreferrer">Max</a></li>
@@ -804,7 +806,7 @@ checked              />
           <h3 class="modal__configuration-title">Комплектация</h3>
           <dl class="modal__configuration-grid" data-modal-configuration></dl>
         </div>
-        <a class="modal__phone" href="tel:88001012200">8 (800) 101-22-00</a>
+        <a class="modal__phone" href="tel:88001012200">8 (800) 101‑22‑00</a>
       </div>
     </div>
     <form class="modal__form" action="#" method="post" novalidate data-request-form>
