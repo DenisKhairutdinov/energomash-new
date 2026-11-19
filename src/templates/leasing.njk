@@ -29,7 +29,7 @@
   </div>
 
   <div class="leasing__main">
-    <form class="leasing__form" action="#" novalidate data-leasing-form>
+    <div class="leasing__form" role="group" aria-label="Параметры лизинга" data-leasing-form>
       <fieldset class="leasing__partners">
         <legend class="leasing__legend">Лизинговый партнёр</legend>
         <div class="opts">
@@ -53,26 +53,26 @@
       </fieldset>
 
       <div class="leasing__fields">
-        <label class="slider">
+        <div class="slider">
           <span class="slider__label">Стоимость техники</span>
           <span class="slider__value">
             <input class="slider__number" type="text" inputmode="numeric" autocomplete="off" value="6 000 000" aria-label="Стоимость техники, рублей" data-price />
             <span class="slider__unit">₽</span>
           </span>
           <input class="slider__range" type="range" min="500000" max="15000000" step="100000" value="6000000" aria-label="Стоимость техники, ползунок" data-price-range />
-        </label>
-        <label class="slider">
+        </div>
+        <div class="slider">
           <span class="slider__label">Первоначальный взнос</span>
           <span class="slider__value"><output data-advance-out>20</output><span class="slider__unit">%</span></span>
           <input class="slider__range" type="range" min="0" max="50" step="1" value="20" aria-label="Первоначальный взнос, процентов" data-advance-range />
-        </label>
-        <label class="slider">
+        </div>
+        <div class="slider">
           <span class="slider__label">Срок лизинга</span>
           <span class="slider__value"><output data-term-out>36</output><span class="slider__unit">мес.</span></span>
           <input class="slider__range" type="range" min="12" max="60" step="6" value="36" aria-label="Срок лизинга, месяцев" data-term-range />
-        </label>
+        </div>
       </div>
-    </form>
+    </div>
 
     <div class="leasing__result" aria-live="polite">
       <div class="leasing__pay">

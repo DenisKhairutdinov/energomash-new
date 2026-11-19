@@ -4,7 +4,18 @@ import tseslint from 'typescript-eslint'
 import prettier from 'eslint-config-prettier'
 
 export default tseslint.config(
-  { ignores: ['dist', 'node_modules', 'database', '.claude', 'design-variants'] },
+  {
+    ignores: [
+      'dist',
+      'node_modules',
+      'database',
+      '.claude',
+      'design-variants',
+      '.tmp-assistant-tools',
+      'output',
+      'reports',
+    ],
+  },
   js.configs.recommended,
   ...tseslint.configs.strictTypeChecked,
   ...tseslint.configs.stylisticTypeChecked,
@@ -27,11 +38,17 @@ export default tseslint.config(
     },
   },
   {
-    files: ['*.config.{js,ts}', 'vite.config.ts', 'vite-plugins/**/*.ts', 'scripts/**/*.mjs'],
+    files: ['*.config.{js,ts}', 'vite.config.ts', 'vite-plugins/**/*.ts', '**/*.mjs'],
     ...tseslint.configs.disableTypeChecked,
     languageOptions: {
       ...tseslint.configs.disableTypeChecked.languageOptions,
       globals: globals.node,
+    },
+  },
+  {
+    files: ['scripts/browser-check.mjs'],
+    languageOptions: {
+      globals: globals.browser,
     },
   },
   prettier,

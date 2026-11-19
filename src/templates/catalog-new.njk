@@ -12,7 +12,7 @@
       <span>Фильтр</span>
     </button>
     <p class="new-catalog__filter-hint" data-new-filter-hint aria-hidden="true">Подберите модель<br />по параметрам</p>
-    <form class="cfilter new-catalog__filters" id="new-catalog-filter" action="/catalog-new.html" aria-label="Фильтры каталога" data-new-filter data-lenis-prevent inert>
+    <div class="cfilter new-catalog__filters" id="new-catalog-filter" role="group" aria-label="Фильтры каталога" data-new-filter data-lenis-prevent inert>
       <input type="hidden" name="q" value="" />
       <input type="hidden" name="in-stock" value="" />
       <fieldset class="cfilter__block new-catalog__types">
@@ -46,9 +46,9 @@
       </fieldset>
       <div class="cfilter__status">
         <p class="cfilter__found" role="status" aria-live="polite" aria-atomic="true">Найдено: <strong data-new-count>{{ semitrailerCards.total }} моделей</strong></p>
-        <button class="cfilter__reset" type="reset" data-new-reset disabled>Сбросить всё</button>
+        <button class="cfilter__reset" type="button" data-new-reset disabled>Сбросить всё</button>
       </div>
-    </form>
+    </div>
   </aside>
   <div class="new-catalog__results">
     <ul class="catalog__list new-catalog__grid" data-view="grid" aria-label="Модели полуприцепов-цистерн и автоцистерн">
@@ -80,7 +80,7 @@
       {% endfor %}
       {% endfor %}
     </ul>
-    <div class="new-catalog__empty" data-new-empty hidden><h2 data-new-empty-title>Моделей с такими параметрами нет</h2><p data-new-empty-text>Измените условия или сбросьте фильтры.</p><button class="cfilter__reset" type="reset" form="new-catalog-filter">Сбросить всё</button></div>
+    <div class="new-catalog__empty" data-new-empty hidden><h2 data-new-empty-title>Моделей с такими параметрами нет</h2><p data-new-empty-text>Измените условия или сбросьте фильтры.</p><button class="cfilter__reset" type="button" data-new-reset>Сбросить всё</button></div>
   </div>
 </div>
 {# Применяем параметры до первого кадра, не дожидаясь основного JS-бандла. #}

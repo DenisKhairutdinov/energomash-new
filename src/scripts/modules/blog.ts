@@ -23,7 +23,9 @@ const plural = (n: number, one: string, few: string, many: string): string => {
  */
 export const initBlog = (): void => {
   const root = document.querySelector<HTMLElement>('[data-blog]')
-  const rubricChips = [...(root?.querySelectorAll<HTMLButtonElement>('[data-rubric].bl__chip') ?? [])]
+  const rubricChips = [
+    ...(root?.querySelectorAll<HTMLButtonElement>('[data-rubric].bl__chip') ?? []),
+  ]
   const typeChips = [...(root?.querySelectorAll<HTMLButtonElement>('[data-type].bl__chip') ?? [])]
   const items = [...(root?.querySelectorAll<HTMLElement>('[data-blog-list] > li') ?? [])]
   const bento = [...(root?.querySelectorAll<HTMLElement>('[data-blog-bento]') ?? [])]

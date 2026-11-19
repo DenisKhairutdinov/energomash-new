@@ -68,8 +68,7 @@ const GLUE = new RegExp(
 const SKIP =
   /(<script[\s\S]*?<\/script>|<style[\s\S]*?<\/style>|<pre[\s\S]*?<\/pre>|<code[\s\S]*?<\/code>|<textarea[\s\S]*?<\/textarea>|<!--[\s\S]*?-->|<[^>]+>)/giu
 
-const MONTHS =
-  'января|февраля|марта|апреля|мая|июня|июля|августа|сентября|октября|ноября|декабря'
+const MONTHS = 'января|февраля|марта|апреля|мая|июня|июля|августа|сентября|октября|ноября|декабря'
 
 // Единицы и знаки после числа: «500 000 ₽», «10 %», «3,5 тонн», «90 км/ч»; после единицы не должно идти буквы
 const UNITS =
@@ -83,6 +82,8 @@ const DAY_MONTH = new RegExp(`(\\d{1,2})[ \\t]+(?=(?:${MONTHS})(?![\\p{L}]))`, '
 const MONTH_YEAR = new RegExp(`((?:${MONTHS}))[ \\t]+(?=\\d{4}(?!\\d))`, 'giu')
 // «№ 649», «№649»: знак номера не остаётся в конце строки
 const NUMERO = /(№)[ \t]+(?=\d)/gu
+const PHONE =
+  /(?<!\d)(?:\+7|8)[ \t\u00a0-]*\(?\d{3}\)?[ \t\u00a0-]*\d{3}[ \t\u00a0-]*\d{2}[ \t\u00a0-]*\d{2}(?!\d)/gu
 
 /**
  * Ставит неразрывный пробел после предлогов, союзов и частиц «не», «ни», а также склеивает числа с единицами,
@@ -96,6 +97,7 @@ export const glueText = (text: string): string =>
     .replace(DAY_MONTH, '$1 ')
     .replace(MONTH_YEAR, '$1 ')
     .replace(NUMERO, '$1 ')
+    .replace(PHONE, (phone) => phone.replaceAll(' ', '\u00a0').replaceAll('-', '\u2011'))
 
 /** Прогоняет текст страницы (всё после `<body>`) через `glueText` при сборке и в dev-сервере. */
 export const nbspPlugin = (): Plugin => ({

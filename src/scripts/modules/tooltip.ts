@@ -24,7 +24,8 @@ const TERM_PATTERNS: readonly (readonly [string, RegExp])[] = [
   ['era', /ЭРА-ГЛОНАСС/u],
 ]
 // Где термины не размечаем: ссылки, заголовки, кнопки, вопросы, навигация, уже размеченные места
-const TERM_SKIP = 'a, h1, h2, h3, h4, button, summary, script, style, .term, .ip__jump, .callout__title, .tip'
+const TERM_SKIP =
+  'a, h1, h2, h3, h4, button, summary, script, style, .term, .ip__jump, .callout__title, .tip'
 const GAP = 10
 const EDGE = 8
 const HIDE_DELAY = 220
@@ -174,7 +175,10 @@ export function initTooltips(): void {
 
   // Описания страниц подгружаются заранее, в простое браузера: к первому наведению подсказка уже готова
   const warm = (): void => {
-    for (const url of [...new Set(links.map((link) => link.origin + link.pathname))].slice(0, WARM_LIMIT)) {
+    for (const url of [...new Set(links.map((link) => link.origin + link.pathname))].slice(
+      0,
+      WARM_LIMIT,
+    )) {
       void loadPreview(url)
     }
   }
@@ -388,7 +392,11 @@ export function initTooltips(): void {
     }
   })
   document.addEventListener('pointerdown', (event) => {
-    if (event.target instanceof Node && !card.contains(event.target) && !current?.contains(event.target)) {
+    if (
+      event.target instanceof Node &&
+      !card.contains(event.target) &&
+      !current?.contains(event.target)
+    ) {
       hide()
     }
   })

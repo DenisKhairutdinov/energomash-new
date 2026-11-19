@@ -22,7 +22,7 @@
           {% if card.photos.length > 1 %}
           <ul class="pdp__thumbs new-product__thumbs" aria-label="Фотографии {{ modelName }}">
             {% for photo in card.photos %}
-            <li><a class="pdp__thumb{% if loop.first %} is-active{% endif %}" role="button" data-gallery-thumb href="/src/assets/catalog-cards/{{ card.id }}/{{ photo }}" aria-label="Фото {{ loop.index }} из {{ card.photos.length }}" aria-pressed="{% if loop.first %}true{% else %}false{% endif %}"><img src="/src/assets/models/thumbs/{{ photo }}" alt="" width="120" height="80" loading="lazy" decoding="async" /></a></li>
+            <li><button class="pdp__thumb{% if loop.first %} is-active{% endif %}" type="button" data-gallery-thumb data-gallery-src="/src/assets/catalog-cards/{{ card.id }}/{{ photo }}" aria-label="Фото {{ loop.index }} из {{ card.photos.length }}" aria-pressed="{% if loop.first %}true{% else %}false{% endif %}"><img src="/src/assets/models/thumbs/{{ photo }}" alt="" width="120" height="80" loading="lazy" decoding="async" /></button></li>
             {% endfor %}
           </ul>
           {% endif %}
@@ -35,7 +35,7 @@
           {% if configurable %}
           {% set configGroupRows = (card.briefCharacteristics.items.length / 2) | round(0, 'ceil') %}
           {% if category.purpose == 'vacuum' or (isChassis and category.purpose in ['oil', 'tech-water']) %}{% set configGroupRows = configGroupRows + 1 %}{% endif %}
-          <form class="cfilter new-product__config{% if category.purpose == 'oil' %} new-product__config--oil{% endif %}" id="config-{{ card.id }}" data-product-config data-model-prefix="{{ category.modelPrefix }}" data-model-volume="{{ card.volume }}" data-model-sections="{{ card.sections }}" aria-label="Выбор комплектации" style="--config-group-rows: {{ configGroupRows }}; --config-option-rows: {{ (configOptions.length / 2) | round(0, 'ceil') }}">
+          <form class="cfilter new-product__config{% if category.purpose == 'oil' %} new-product__config--oil{% endif %}" id="config-{{ card.id }}" data-product-config data-model-prefix="{{ category.modelPrefix }}" data-model-volume="{{ card.volume }}" data-model-sections="{{ card.sections }}" aria-labelledby="product-title-{{ card.id }}" style="--config-group-rows: {{ configGroupRows }}; --config-option-rows: {{ ((configOptions.length or 0) / 2) | round(0, 'ceil') }}">
             <input type="hidden" data-config-fixed data-config-label="Объём" value="{{ card.volume }} м³" />
             {% if card.sections %}<input type="hidden" data-config-fixed data-config-label="Количество секций" value="{{ card.sections }}" />{% endif %}
             {% for characteristic in card.briefCharacteristics.items %}
@@ -63,7 +63,7 @@
               <div class="new-product__optional-filter" role="group" aria-labelledby="options-label-{{ card.id }}">
                 {% set optionLabels = card.optionalEquipment.labels %}
                 {% for option in configOptions %}
-                  <label class="chip" title="{{ option }}"><input class="chip__input" type="checkbox" name="options" value="{{ option }}" aria-label="{{ option }}" data-config-option /><span class="chip__label">{{ optionLabels[loop.index0] or option }}</span></label>
+                  <label class="chip" title="{{ option }}"><input class="chip__input" type="checkbox" name="options[]" value="{{ option }}" aria-label="{{ option }}" data-config-option /><span class="chip__label">{{ optionLabels[loop.index0] or option }}</span></label>
                 {% endfor %}
               </div>
             {% endif %}
@@ -71,7 +71,7 @@
           </form>
           {% endif %}
           <div class="pdp__actions">
-            <button class="button pdp__price" type="button" data-modal-open="quote" data-modal-model="{{ modelName }} — {{ category.label | lower }}">Получить КП</button>
+            <button class="button pdp__price" type="{{ 'submit' if configurable else 'button' }}"{% if configurable %} form="config-{{ card.id }}"{% endif %} data-modal-open="quote" data-modal-model="{{ modelName }} — {{ category.label | lower }}">Получить КП</button>
           </div>
         </div>
       </section>

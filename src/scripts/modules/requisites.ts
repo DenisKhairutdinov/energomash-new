@@ -27,21 +27,26 @@ const shareWithPdf = async (text: string): Promise<void> => {
   await navigator.share({ title: TITLE, text })
 }
 
-const textOf = (element: Element | null): string => element?.textContent.replaceAll(/\s+/g, ' ').trim() ?? ''
+const textOf = (element: Element | null): string =>
+  element?.textContent.replaceAll(/\s+/g, ' ').trim() ?? ''
 
 /** Текст одной группы: заголовок и строки «подпись: значение». */
 const buildGroup = (group: HTMLElement): string => {
   const lines = [...group.querySelectorAll('.req__row')].map(
-    (row) => `${textOf(row.querySelector('.req__label'))}: ${textOf(row.querySelector('.req__value'))}`,
+    (row) =>
+      `${textOf(row.querySelector('.req__label'))}: ${textOf(row.querySelector('.req__value'))}`,
   )
 
   return [textOf(group.querySelector('[data-req-title]')), ...lines].join('\n')
 }
 
-const buildText = (root: HTMLElement): string => [
-  TITLE,
-  ...[...root.querySelectorAll<HTMLElement>('[data-req-group]')].map((group) => buildGroup(group)),
-].join('\n\n')
+const buildText = (root: HTMLElement): string =>
+  [
+    TITLE,
+    ...[...root.querySelectorAll<HTMLElement>('[data-req-group]')].map((group) =>
+      buildGroup(group),
+    ),
+  ].join('\n\n')
 
 const copyText = async (value: string): Promise<boolean> => {
   try {

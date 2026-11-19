@@ -91,3 +91,17 @@ for (const name of readdirSync(dist).filter((file) => file.endsWith('.html'))) {
 console.log(
   `seo-postbuild: объединено FAQPage на ${String(merged)} стр., вопросы статей размечены на ${String(articles)} стр.`,
 )
+
+// Nunjucks and prerendering leave indentation on empty lines in generated HTML.
+const trimHtmlWhitespace = (directory) => {
+  for (const entry of readdirSync(directory, { withFileTypes: true })) {
+    const path = join(directory, entry.name)
+    if (entry.isDirectory()) trimHtmlWhitespace(path)
+    else if (entry.name.endsWith('.html')) {
+      const html = readFileSync(path, 'utf8')
+      const trimmed = html.replace(/[\t ]+$/gm, '')
+      if (trimmed !== html) writeFileSync(path, trimmed)
+    }
+  }
+}
+trimHtmlWhitespace(dist)

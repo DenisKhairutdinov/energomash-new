@@ -138,6 +138,10 @@ try {
     .locator('[data-new-card]:visible')
     .evaluateAll((cards) => cards.map((card) => Number(card.dataset.volume)))
   assert(volumes.every((volume) => volume >= 30))
+  await page.locator('[data-new-filter] [data-new-reset]').click()
+  assert.equal(await page.locator('[data-new-filter] input[name="volume-from"]').inputValue(), '')
+  assert.equal(await page.locator('[data-new-card]:visible').count(), 60)
+  await page.locator('[data-new-filter] input[name="volume-from"]').focus()
   await page.keyboard.press('Escape')
   assert.equal(
     await page.locator('[data-new-sidebar-toggle]').getAttribute('aria-expanded'),
@@ -201,6 +205,29 @@ try {
     await opener.evaluate((element) => document.activeElement === element),
     'Фокус не вернулся к кнопке заявки',
   )
+  await visit('/options.html')
+  const requestForm = page.locator('.request__form')
+  const cargoInputs = requestForm.locator('input[name="cargo[]"]')
+  await cargoInputs.nth(0).press('Space')
+  await cargoInputs.nth(1).press('Space')
+  assert(await cargoInputs.nth(0).isChecked())
+  assert(await cargoInputs.nth(1).isChecked())
+  await requestForm.locator('[name="phone"]').fill('+7 900 000-00-00')
+  await requestForm.locator('[name="consent"]').press('Space')
+  const cargoRequest = page.waitForRequest((request) => request.url().endsWith('/api/requests'))
+  await requestForm.locator('button[type="submit"]').press('Enter')
+  const cargoPayload = (await cargoRequest).postDataJSON()
+  assert.deepEqual(cargoPayload.cargo, [
+    await cargoInputs.nth(0).inputValue(),
+    await cargoInputs.nth(1).inputValue(),
+  ])
+  assert.equal(cargoPayload['cargo[]'], undefined)
+  await requestForm.locator('[data-form-done]').waitFor({ state: 'visible' })
+  await visit('/leasing.html')
+  const priceRange = page.locator('[data-price-range]')
+  const initialPayment = await page.locator('[data-payment]').textContent()
+  await priceRange.press('ArrowRight')
+  assert.notEqual(await page.locator('[data-payment]').textContent(), initialPayment)
   await page.locator('[data-search-toggle]').click()
   await page.locator('[data-search-input]').fill('ППЦ 16/1')
   await page.locator('.search__item').first().waitFor()
@@ -221,6 +248,13 @@ try {
   await page.waitForFunction(
     (previous) => document.querySelector('[data-gallery-photo]').getAttribute('src') !== previous,
     previousPhoto,
+  )
+  const galleryButton = page.locator('[data-gallery-thumb]').nth(1)
+  assert.equal(await galleryButton.evaluate((element) => element.tagName), 'BUTTON')
+  await photo.evaluate((element) => element.decode())
+  assert(
+    await photo.evaluate((element) => element.complete && element.naturalWidth > 0),
+    'Фото галереи не загрузилось после переключения',
   )
   await page.locator('[data-new-product] [data-modal-open="quote"]').first().click()
   assert(await page.locator('[data-modal]').isVisible())

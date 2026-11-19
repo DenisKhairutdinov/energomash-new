@@ -6,14 +6,26 @@
         "title": "Соответствие техники",
         "items": [
           { "title": "ОТТС", "soon": true, "preview": "/docs/certificates/placeholder.svg" },
-          { "title": "Сертификат ТР ТС 018/2011", "soon": true, "preview": "/docs/certificates/placeholder.svg" },
-          { "title": "Сертификат ТР ТС 032/2013", "soon": true, "preview": "/docs/certificates/placeholder.svg" }
+          {
+            "title": "Сертификат ТР ТС 018/2011",
+            "soon": true,
+            "preview": "/docs/certificates/placeholder.svg"
+          },
+          {
+            "title": "Сертификат ТР ТС 032/2013",
+            "soon": true,
+            "preview": "/docs/certificates/placeholder.svg"
+          }
         ]
       },
       {
         "title": "Допуск и измерения",
         "items": [
-          { "title": "Допуск ДОПОГ, категория FL", "soon": true, "preview": "/docs/certificates/placeholder.svg" },
+          {
+            "title": "Допуск ДОПОГ, категория FL",
+            "soon": true,
+            "preview": "/docs/certificates/placeholder.svg"
+          },
           { "title": "ГРСИ", "soon": true, "preview": "/docs/certificates/placeholder.svg" }
         ]
       }

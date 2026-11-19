@@ -2,7 +2,7 @@ import { existsSync, readFileSync } from 'node:fs'
 import { basename, resolve } from 'node:path'
 import type { Plugin } from 'vite'
 
-/** Vite обрабатывает img src, но ссылки галереи a href также должны попасть в dist. */
+/** Vite обрабатывает img src; полноразмерные фото галерей также должны попасть в dist. */
 export const linkedAssets = (): Plugin => ({
   name: 'linked-gallery-assets',
   enforce: 'post',
@@ -11,7 +11,7 @@ export const linkedAssets = (): Plugin => ({
     for (const asset of Object.values(bundle)) {
       if (asset.type !== 'asset' || !asset.fileName.endsWith('.html')) continue
       asset.source = String(asset.source).replace(
-        /\b(href|src|poster)="(\/src\/assets\/[^"?#]+)"/g,
+        /\b(href|src|poster|data-gallery-src)="(\/src\/assets\/[^"?#]+)"/g,
         (_match, attribute: string, url: string) => {
           const path = decodeURIComponent(url.slice(1))
           if (!existsSync(path)) this.error(`Отсутствует ресурс: ${path}`)

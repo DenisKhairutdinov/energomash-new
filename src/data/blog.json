@@ -50,7 +50,7 @@
         "excerpt": "Из чего состоит расчёт, пример с цифрами и параметры, которые сильнее всего меняют срок окупаемости.",
         "datetime": "2026-10-17",
         "cover": "blog-tanker-payback.png",
-      "coverPath": "/src/assets/models/thumbs/blog-tanker-payback.png",
+        "coverPath": "/src/assets/models/thumbs/blog-tanker-payback.png",
         "related": [
           "lizing-cisterny-dokumenty-i-raschet",
           "iz-chego-skladyvaetsya-cena-cisterny",
@@ -120,11 +120,7 @@
         "url": "/blog-subsidiya-do-30-noyabrya.html",
         "date": "14 октября 2026",
         "dateShort": "14 октября",
-        "related": [
-          "subsidiya-poshagovo",
-          "cisterna-pod-tehzadanie",
-          "lizing-kredit-ili-pokupka"
-        ],
+        "related": ["subsidiya-poshagovo", "cisterna-pod-tehzadanie", "lizing-kredit-ili-pokupka"],
         "seoTitle": "Субсидия на технику до 30 ноября 2026",
         "description": "Субсидия 10% стоимости техники, до 500 000 ₽ на единицу, при покупке цистерны в лизинг. Условия, сроки до 30 ноября 2026 и порядок оформления.",
         "bento": 4
@@ -136,11 +132,7 @@
         "excerpt": "Из чего состоит платёж, как сравнить предложения лизинговых компаний и какие документы подготовить заранее.",
         "datetime": "2026-10-13",
         "cover": "IMG_4525.webp",
-        "related": [
-          "subsidiya-poshagovo",
-          "lizing-kredit-ili-pokupka",
-          "okupaemost-cisterny"
-        ],
+        "related": ["subsidiya-poshagovo", "lizing-kredit-ili-pokupka", "okupaemost-cisterny"],
         "seoTitle": "Лизинг цистерны: документы, аванс и переплата",
         "description": "Как оформить лизинг цистерны: из чего состоит платёж, как посчитать переплату, какие документы нужны и на что смотреть в договоре. Связь с субсидией.",
         "rubric": "Гид по подбору",
@@ -621,11 +613,7 @@
         "url": "/blog-tipichnye-oshibki-ekspluatacii.html",
         "date": "10 июля 2026",
         "dateShort": "10 июля",
-        "related": [
-          "grsi-i-arshin",
-          "srok-sluzhby-i-modernizaciya",
-          "subsidiya-do-30-noyabrya"
-        ],
+        "related": ["grsi-i-arshin", "srok-sluzhby-i-modernizaciya", "subsidiya-do-30-noyabrya"],
         "seoTitle": "Ошибки эксплуатации цистерн и как их избежать",
         "description": "Перегруз осей, неполные секции, пропуск ТО, нарушение правил налива: типичные ошибки эксплуатации цистерн и способы их избежать."
       },
@@ -641,11 +629,7 @@
         "url": "/blog-priemka-tehniki-na-zavode.html",
         "date": "7 июля 2026",
         "dateShort": "7 июля",
-        "related": [
-          "kak-stat-dilerom",
-          "subsidiya-do-30-noyabrya",
-          "cisterna-pod-tehzadanie"
-        ],
+        "related": ["kak-stat-dilerom", "subsidiya-do-30-noyabrya", "cisterna-pod-tehzadanie"],
         "seoTitle": "Приёмка цистерны на заводе: что проверить",
         "description": "Чек-лист приёмки цистерны на заводе: внешний осмотр, оборудование, документы, акт приёмки. Как сохранить гарантию и права покупателя."
       },
@@ -661,11 +645,7 @@
         "url": "/blog-kontrol-kachestva-i-ispytaniya.html",
         "date": "30 июня 2026",
         "dateShort": "30 июня",
-        "related": [
-          "put-zakaza",
-          "kak-delaetsya-cisterna",
-          "subsidiya-do-30-noyabrya"
-        ],
+        "related": ["put-zakaza", "kak-delaetsya-cisterna", "subsidiya-do-30-noyabrya"],
         "seoTitle": "Контроль качества цистерны перед отгрузкой",
         "description": "Какие проверки проходит цистерна перед отгрузкой: сварные швы, герметичность, арматура, ходовая. Какие документы получает покупатель."
       },
@@ -681,11 +661,7 @@
         "url": "/blog-srok-sluzhby-i-modernizaciya.html",
         "date": "24 июня 2026",
         "dateShort": "24 июня",
-        "related": [
-          "grsi-i-arshin",
-          "tipichnye-oshibki-ekspluatacii",
-          "subsidiya-do-30-noyabrya"
-        ],
+        "related": ["grsi-i-arshin", "tipichnye-oshibki-ekspluatacii", "subsidiya-do-30-noyabrya"],
         "seoTitle": "Срок службы и модернизация цистерны",
         "description": "От чего зависит ресурс цистерны, какие узлы заменяют по износу, когда выгодна модернизация и когда лучше купить новую технику."
       },
@@ -892,30 +868,12 @@
         "minutes": 1,
         "example": true,
         "photos": [
-          [
-            "IMG_4530.webp",
-            "Фото 1"
-          ],
-          [
-            "IMG_2119.webp",
-            "Фото 2"
-          ],
-          [
-            "IMG_4431.webp",
-            "Фото 3"
-          ],
-          [
-            "IMG_0550.webp",
-            "Фото 4"
-          ],
-          [
-            "IMG_2134.webp",
-            "Фото 5"
-          ],
-          [
-            "IMG_4496.webp",
-            "Фото 6"
-          ]
+          ["IMG_4530.webp", "Фото 1"],
+          ["IMG_2119.webp", "Фото 2"],
+          ["IMG_4431.webp", "Фото 3"],
+          ["IMG_0550.webp", "Фото 4"],
+          ["IMG_2134.webp", "Фото 5"],
+          ["IMG_4496.webp", "Фото 6"]
         ],
         "related": [
           "kak-delaetsya-cisterna",
@@ -935,7 +893,7 @@
         "excerpt": "Из чего состоит расчёт, пример с цифрами и параметры, которые сильнее всего меняют срок окупаемости.",
         "datetime": "2026-10-17",
         "cover": "blog-tanker-payback.png",
-      "coverPath": "/src/assets/models/thumbs/blog-tanker-payback.png",
+        "coverPath": "/src/assets/models/thumbs/blog-tanker-payback.png",
         "related": [
           "lizing-cisterny-dokumenty-i-raschet",
           "iz-chego-skladyvaetsya-cena-cisterny",
@@ -1005,11 +963,7 @@
         "url": "/blog-subsidiya-do-30-noyabrya.html",
         "date": "14 октября 2026",
         "dateShort": "14 октября",
-        "related": [
-          "subsidiya-poshagovo",
-          "cisterna-pod-tehzadanie",
-          "lizing-kredit-ili-pokupka"
-        ],
+        "related": ["subsidiya-poshagovo", "cisterna-pod-tehzadanie", "lizing-kredit-ili-pokupka"],
         "seoTitle": "Субсидия на технику до 30 ноября 2026",
         "description": "Субсидия 10% стоимости техники, до 500 000 ₽ на единицу, при покупке цистерны в лизинг. Условия, сроки до 30 ноября 2026 и порядок оформления.",
         "bento": 4
@@ -1021,11 +975,7 @@
         "excerpt": "Из чего состоит платёж, как сравнить предложения лизинговых компаний и какие документы подготовить заранее.",
         "datetime": "2026-10-13",
         "cover": "IMG_4525.webp",
-        "related": [
-          "subsidiya-poshagovo",
-          "lizing-kredit-ili-pokupka",
-          "okupaemost-cisterny"
-        ],
+        "related": ["subsidiya-poshagovo", "lizing-kredit-ili-pokupka", "okupaemost-cisterny"],
         "seoTitle": "Лизинг цистерны: документы, аванс и переплата",
         "description": "Как оформить лизинг цистерны: из чего состоит платёж, как посчитать переплату, какие документы нужны и на что смотреть в договоре. Связь с субсидией.",
         "rubric": "Гид по подбору",
@@ -1506,11 +1456,7 @@
         "url": "/blog-tipichnye-oshibki-ekspluatacii.html",
         "date": "10 июля 2026",
         "dateShort": "10 июля",
-        "related": [
-          "grsi-i-arshin",
-          "srok-sluzhby-i-modernizaciya",
-          "subsidiya-do-30-noyabrya"
-        ],
+        "related": ["grsi-i-arshin", "srok-sluzhby-i-modernizaciya", "subsidiya-do-30-noyabrya"],
         "seoTitle": "Ошибки эксплуатации цистерн и как их избежать",
         "description": "Перегруз осей, неполные секции, пропуск ТО, нарушение правил налива: типичные ошибки эксплуатации цистерн и способы их избежать."
       },
@@ -1526,11 +1472,7 @@
         "url": "/blog-priemka-tehniki-na-zavode.html",
         "date": "7 июля 2026",
         "dateShort": "7 июля",
-        "related": [
-          "kak-stat-dilerom",
-          "subsidiya-do-30-noyabrya",
-          "cisterna-pod-tehzadanie"
-        ],
+        "related": ["kak-stat-dilerom", "subsidiya-do-30-noyabrya", "cisterna-pod-tehzadanie"],
         "seoTitle": "Приёмка цистерны на заводе: что проверить",
         "description": "Чек-лист приёмки цистерны на заводе: внешний осмотр, оборудование, документы, акт приёмки. Как сохранить гарантию и права покупателя."
       },
@@ -1546,11 +1488,7 @@
         "url": "/blog-kontrol-kachestva-i-ispytaniya.html",
         "date": "30 июня 2026",
         "dateShort": "30 июня",
-        "related": [
-          "put-zakaza",
-          "kak-delaetsya-cisterna",
-          "subsidiya-do-30-noyabrya"
-        ],
+        "related": ["put-zakaza", "kak-delaetsya-cisterna", "subsidiya-do-30-noyabrya"],
         "seoTitle": "Контроль качества цистерны перед отгрузкой",
         "description": "Какие проверки проходит цистерна перед отгрузкой: сварные швы, герметичность, арматура, ходовая. Какие документы получает покупатель."
       },
@@ -1566,11 +1504,7 @@
         "url": "/blog-srok-sluzhby-i-modernizaciya.html",
         "date": "24 июня 2026",
         "dateShort": "24 июня",
-        "related": [
-          "grsi-i-arshin",
-          "tipichnye-oshibki-ekspluatacii",
-          "subsidiya-do-30-noyabrya"
-        ],
+        "related": ["grsi-i-arshin", "tipichnye-oshibki-ekspluatacii", "subsidiya-do-30-noyabrya"],
         "seoTitle": "Срок службы и модернизация цистерны",
         "description": "От чего зависит ресурс цистерны, какие узлы заменяют по износу, когда выгодна модернизация и когда лучше купить новую технику."
       },
@@ -1777,30 +1711,12 @@
         "minutes": 1,
         "example": true,
         "photos": [
-          [
-            "IMG_4530.webp",
-            "Фото 1"
-          ],
-          [
-            "IMG_2119.webp",
-            "Фото 2"
-          ],
-          [
-            "IMG_4431.webp",
-            "Фото 3"
-          ],
-          [
-            "IMG_0550.webp",
-            "Фото 4"
-          ],
-          [
-            "IMG_2134.webp",
-            "Фото 5"
-          ],
-          [
-            "IMG_4496.webp",
-            "Фото 6"
-          ]
+          ["IMG_4530.webp", "Фото 1"],
+          ["IMG_2119.webp", "Фото 2"],
+          ["IMG_4431.webp", "Фото 3"],
+          ["IMG_0550.webp", "Фото 4"],
+          ["IMG_2134.webp", "Фото 5"],
+          ["IMG_4496.webp", "Фото 6"]
         ],
         "related": [
           "kak-delaetsya-cisterna",

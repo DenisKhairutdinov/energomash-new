@@ -298,10 +298,10 @@ export function mountAssistantChat(root: HTMLElement, base: string): void {
     event.preventDefault()
     const value = input.value
     input.value = ''
-    send(value)
+    void send(value)
   })
   chips.addEventListener('click', (event) => {
     const button = (event.target as HTMLElement).closest('button')
-    if (button?.dataset['q']) send(button.dataset['q'])
+    if (button?.dataset['q']) void send(button.dataset['q'])
   })
 }

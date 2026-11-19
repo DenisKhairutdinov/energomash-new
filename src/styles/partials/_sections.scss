@@ -354,11 +354,11 @@
     inset-inline: 0.75rem;
     inline-size: calc(100% - 1.5rem);
     block-size: calc(100% - 0.6rem);
+    pointer-events: none;
     object-fit: contain;
     object-position: center;
-    pointer-events: none;
-    filter: brightness(0);
     opacity: 0.4;
+    filter: brightness(0);
     transition:
       filter 0.25s,
       opacity 0.25s;
@@ -369,8 +369,8 @@
   }
 
   .leasing .opt__input:checked + .opt__label .opt__logo {
-    filter: brightness(0) invert(1);
     opacity: 0.4;
+    filter: brightness(0) invert(1);
   }
 
   // Знак рубля мельче цифр только в платеже в месяц (его создаёт leasing.ts)

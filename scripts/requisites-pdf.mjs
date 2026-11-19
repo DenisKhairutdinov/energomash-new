@@ -44,7 +44,8 @@ const groups = requisites.groups
       <dl>
         ${group.rows
           .map(
-            (row) => `<div class="row"><dt>${escapeHtml(row.label)}</dt><dd>${escapeHtml(row.value)}</dd></div>`,
+            (row) =>
+              `<div class="row"><dt>${escapeHtml(row.label)}</dt><dd>${escapeHtml(row.value)}</dd></div>`,
           )
           .join('')}
       </dl>

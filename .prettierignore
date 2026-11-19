@@ -4,5 +4,11 @@ database
 .claude
 package-lock.json
 src/assets
+.tmp-assistant-tools
+output
+reports
+# Generated catalog data is formatted by its build scripts.
+public/data
+src/data/catalog-index.json
 # Nunjucks-С€Р°Р±Р»РѕРЅС‹: HTML-РїР°СЂСЃРµСЂ Prettier Р»РѕРјР°РµС‚ С‚РµРіРё {% ... %}
 *.njk

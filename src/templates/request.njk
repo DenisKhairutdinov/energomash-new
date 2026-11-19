@@ -37,7 +37,7 @@
             {# Свой список груза (не общий home.purposes): без АТЗ, сбора нефти и вакуумных, с пищевыми жидкостями #}
             {% for cargo in ["Тёмные нефтепродукты", "Светлые нефтепродукты", "Техническая вода", "Пищевые жидкости"] %}
               <label class="opt">
-                <input class="opt__input" type="checkbox" name="cargo" value="{{ cargo }}" />
+                <input class="opt__input" type="checkbox" name="cargo[]" value="{{ cargo }}" />
                 <span class="opt__label">{{ cargo }}</span>
               </label>
             {% endfor %}

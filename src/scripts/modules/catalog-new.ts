@@ -6,7 +6,7 @@ import { oilGatheringModel } from './oil-gathering-model'
 
 export const initNewCatalog = (): void => {
   const root = document.querySelector<HTMLElement>('[data-new-catalog]')
-  const form = root?.querySelector<HTMLFormElement>('[data-new-filter]')
+  const form = root?.querySelector<HTMLElement>('[data-new-filter]')
   if (!root || !form) return
   const cards = [...root.querySelectorAll<HTMLElement>('[data-new-card]')]
   const searchItems = new Map(
@@ -131,9 +131,10 @@ export const initNewCatalog = (): void => {
     const volume = Number(card.dataset['volume'])
     const tokens = parseQuery(field('q')?.value ?? '')
     const searching = tokens.length > 0
+    const searchItem = searchItems.get(card)
     return (
       (searching || card.dataset['type'] === type()) &&
-      (!tokens.length || isSearchMatch(searchItems.get(card)!, tokens)) &&
+      (!tokens.length || (searchItem !== undefined && isSearchMatch(searchItem, tokens))) &&
       (field('in-stock')?.value !== '1' || card.dataset['inStock'] === '1') &&
       (!purposes.length || purposes.includes(card.dataset['purpose'] ?? '')) &&
       (ignoreSections || !sections.length || sections.includes(card.dataset['sections'] ?? '')) &&
@@ -210,7 +211,8 @@ export const initNewCatalog = (): void => {
       ])
         url.searchParams.delete(name)
       if (type() !== 'semitrailer') url.searchParams.set('type', type())
-      if (field('q')?.value.trim()) url.searchParams.set('q', field('q')!.value.trim())
+      const query = field('q')?.value.trim()
+      if (query) url.searchParams.set('q', query)
       if (field('in-stock')?.value === '1') url.searchParams.set('in-stock', '1')
       for (const name of ['purpose', 'sections'])
         if (values(name).length) url.searchParams.set(name, values(name).join(','))
@@ -221,9 +223,6 @@ export const initNewCatalog = (): void => {
       history.replaceState(null, '', url)
     }
   }
-  form.addEventListener('submit', (event) => {
-    event.preventDefault()
-  })
   form.addEventListener('input', (event) => {
     if (event.target instanceof HTMLInputElement && event.target.type === 'text') {
       event.target.value = event.target.value.replace(/\D/g, '').slice(0, 3)
@@ -245,15 +244,17 @@ export const initNewCatalog = (): void => {
       [from.value, to.value] = [to.value, from.value]
     render()
   })
-  form.addEventListener('reset', (event) => {
-    event.preventDefault()
+  const resetFilters = (): void => {
     for (const input of inputs) {
       input.checked = input.defaultChecked
       if (['text', 'search', 'hidden'].includes(input.type)) input.value = ''
       input.disabled = false
     }
     render()
-  })
+  }
+  for (const button of root.querySelectorAll<HTMLButtonElement>('[data-new-reset]')) {
+    button.addEventListener('click', resetFilters)
+  }
   const readUrl = (): void => {
     const params = new URLSearchParams(location.search)
     for (const input of inputs) {
@@ -298,13 +299,13 @@ const initProductGallery = (product: HTMLElement): void => {
   const gallery = product.querySelector<HTMLElement>('[data-product-gallery]')
   const main = gallery?.querySelector<HTMLImageElement>('[data-gallery-photo]')
   if (!gallery || !main) return
-  const thumbs = [...gallery.querySelectorAll<HTMLAnchorElement>('[data-gallery-thumb]')]
+  const thumbs = [...gallery.querySelectorAll<HTMLButtonElement>('[data-gallery-thumb]')]
   const label = main.alt
   const select = (index: number): void => {
     const button = thumbs[index]
     const photo = button?.querySelector<HTMLImageElement>('img')
     if (!button || !photo) return
-    main.src = button.href
+    main.src = button.dataset['gallerySrc'] ?? photo.src
     main.alt = `${label} — фото ${String(index + 1)}`
     for (const thumb of thumbs) {
       const active = thumb === button

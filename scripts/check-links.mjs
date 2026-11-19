@@ -28,7 +28,7 @@ for (const path of pages) {
 for (const path of pages) {
   const html = readFileSync(path, 'utf8')
   const local = relative(dist, path).replaceAll('\\', '/')
-  for (const [, raw] of html.matchAll(/\s(?:href|src|poster)="([^"]*)"/g)) {
+  for (const [, raw] of html.matchAll(/\s(?:href|src|poster|data-gallery-src)="([^"]*)"/g)) {
     const value = decode(raw)
     if (!value || /^(?:tel:|mailto:|data:|blob:|javascript:)/i.test(value)) continue
     const url = new URL(value, `${site.url}/${local}`)

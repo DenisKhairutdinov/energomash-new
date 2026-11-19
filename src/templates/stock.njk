@@ -5,7 +5,7 @@
     <p class="stock__lead">Более <strong>100</strong> единиц на складе.<br />Готовы к отгрузке с завода.</p>
   </div>
   <div class="stock__viewport container">
-    <div class="stock__accordion" aria-label="Техника на складе">
+    <div class="stock__accordion" role="group" aria-label="Техника на складе">
       {% for item in home.stock %}
         <article class="stock__panel{{ ' stock__panel--ppctv' if 'ППЦТВ-' in item.model }}{{ ' is-active' if loop.first }}" data-stock-panel>
           <img class="stock__image" src="/src/assets/models/{{ item.photo }}" width="2400" height="1600" alt="{{ item.type }} {{ item.model }}" loading="lazy" decoding="async" />

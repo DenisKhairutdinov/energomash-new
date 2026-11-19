@@ -63,7 +63,7 @@ const initForm = (form: HTMLFormElement): void => {
   status.setAttribute('role', 'alert')
   status.hidden = true
   form.append(status)
-  form.addEventListener('submit', async (event) => {
+  const handleSubmit = async (event: SubmitEvent): Promise<void> => {
     event.preventDefault()
     if (sending) return
     status.hidden = true
@@ -146,6 +146,9 @@ const initForm = (form: HTMLFormElement): void => {
       form.removeAttribute('aria-busy')
       for (const button of buttons) button.disabled = false
     }
+  }
+  form.addEventListener('submit', (event) => {
+    void handleSubmit(event)
   })
 }
 

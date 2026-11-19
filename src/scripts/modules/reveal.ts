@@ -117,7 +117,9 @@ const initSteps = (context: gsap.Context): (() => void) => {
   const observers: IntersectionObserver[] = []
 
   for (const list of document.querySelectorAll<HTMLElement>('.ip__tiles--steps, .mf__steps')) {
-    const items = [...list.children].filter((child): child is HTMLElement => child instanceof HTMLElement)
+    const items = [...list.children].filter(
+      (child): child is HTMLElement => child instanceof HTMLElement,
+    )
 
     if (!list.classList.contains('mf__steps')) {
       gsap.set(items, { y: 24, autoAlpha: 0 })

@@ -33,27 +33,39 @@ export const startApp = (): Promise<void> => {
     })
   }
   if (document.querySelector('[data-new-catalog]')) {
-    void import('./catalog-new-reveal').then(({ initNewCatalogReveal }) => initNewCatalogReveal())
+    void import('./catalog-new-reveal').then(({ initNewCatalogReveal }) => {
+      initNewCatalogReveal()
+    })
   }
   if (document.querySelector('[data-blog]')) {
-    void import('./blog').then(({ initBlog }) => initBlog())
+    void import('./blog').then(({ initBlog }) => {
+      initBlog()
+    })
   }
   initSearch()
   initSlider()
   if (document.querySelector('[data-leasing]')) {
-    void import('./leasing').then(({ initLeasing }) => initLeasing())
+    void import('./leasing').then(({ initLeasing }) => {
+      initLeasing()
+    })
   }
   if (document.querySelector('[data-geography]')) {
-    void import('./geography').then(({ initGeography }) => initGeography())
+    void import('./geography').then(({ initGeography }) => {
+      initGeography()
+    })
   }
 
   initJump()
   initRequestTone()
   if (document.querySelector('[data-contacts-map]')) {
-    void import('./contacts-map').then(({ initContactsMap }) => initContactsMap())
+    void import('./contacts-map').then(({ initContactsMap }) => {
+      initContactsMap()
+    })
   }
   if (document.querySelector('[data-vsec]')) {
-    void import('./variants').then(({ initVariants }) => initVariants())
+    void import('./variants').then(({ initVariants }) => {
+      initVariants()
+    })
   }
   initText()
   initReveal()

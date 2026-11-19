@@ -23,8 +23,12 @@ export const initSlider = (): void => {
     panel.addEventListener('pointerenter', (event) => {
       if (event.pointerType === 'mouse') show(index)
     })
-    panel.addEventListener('focusin', () => show(index))
-    triggers[index]?.addEventListener('click', () => show(index))
+    panel.addEventListener('focusin', () => {
+      show(index)
+    })
+    triggers[index]?.addEventListener('click', () => {
+      show(index)
+    })
     triggers[index]?.addEventListener('keydown', (event) => {
       let target: number
       switch (event.key) {

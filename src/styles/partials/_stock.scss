@@ -15,10 +15,12 @@
     font-size: var(--fs-sec);
     text-box: trim-start cap alphabetic;
   }
+
   .stock__lead {
     font-size: var(--fs-s);
     line-height: 1.6;
   }
+
   .stock__lead strong {
     font-weight: 700;
   }
@@ -30,11 +32,12 @@
   .stock__accordion {
     display: flex;
     gap: 0.15%;
-    overflow: hidden;
+
     // Активная панель занимает 7/12 доступной ширины и сохраняет формат фото 3:2.
     aspect-ratio: 21600 / 8337;
-    background: var(--c-white);
     container-type: inline-size;
+    overflow: hidden;
+    background: var(--c-white);
   }
 
   .stock__panel {
@@ -56,8 +59,8 @@
     position: absolute;
     inset: 0;
     z-index: -1;
-    content: '';
     pointer-events: none;
+    content: '';
     background: linear-gradient(180deg, rgb(0 0 0 / 25%), rgb(0 0 0 / 5%) 35%, rgb(0 0 0 / 85%));
   }
 
@@ -66,7 +69,7 @@
     inset-block-start: 0;
     inset-inline-start: 50%;
     z-index: -2;
-    inline-size: 57.895833cqw;
+    inline-size: 57.8958cqw;
     max-inline-size: none;
     block-size: 100%;
     object-fit: cover;
@@ -158,8 +161,8 @@
     visibility: hidden;
     gap: 0.65cqw;
     min-inline-size: min(32rem, 48cqw);
-    opacity: 0;
     pointer-events: none;
+    opacity: 0;
     transform: translateY(1rem);
     transition:
       opacity 0.15s,
@@ -181,6 +184,7 @@
     font-size: 1.2cqw;
     line-height: 1.2;
   }
+
   .stock__model {
     font-family: var(--font-display);
     font-size: 2.6cqw;
@@ -188,42 +192,50 @@
     line-height: 1.05;
     overflow-wrap: anywhere;
   }
+
   .stock__specs {
     display: flex;
     flex-wrap: wrap;
     gap: 0.5cqw 1.75cqw;
     line-height: 1.15;
   }
+
   .stock__spec {
     display: grid;
     gap: 0.15cqw;
   }
+
   .stock__spec dt {
     font-size: 1cqw;
   }
+
   .stock__spec dd {
     font-family: var(--font-display);
     font-size: 1.4cqw;
   }
+
   .stock__panel--all {
     background: var(--accent);
   }
+
   .stock__panel--all::after {
     content: none;
   }
+
   .stock__all-content {
     position: absolute;
     inset: 1.75cqw;
     display: flex;
+    visibility: hidden;
     flex-direction: column;
     justify-content: end;
-    visibility: hidden;
-    opacity: 0;
     pointer-events: none;
+    opacity: 0;
     transition:
       opacity 0.2s,
       visibility 0s 0.2s;
   }
+
   .stock__panel.is-active .stock__all-content {
     visibility: visible;
     opacity: 1;
@@ -231,6 +243,7 @@
       opacity 0.4s 0.2s,
       visibility 0s;
   }
+
   .stock__total {
     align-self: end;
     font-family: var(--font-display);
@@ -238,29 +251,33 @@
     font-weight: 300;
     line-height: 1;
   }
+
   .stock__total-prefix,
   .stock__all-note {
     font-family: var(--font-text);
     font-size: 1.2cqw;
     font-weight: 400;
   }
+
   .stock__total-prefix {
     display: block;
     margin-block-end: 0.6cqw;
     text-align: end;
   }
+
   .stock__all-note {
     align-self: end;
     margin-block-start: 0.6cqw;
   }
+
   .stock__all-title {
     position: relative;
     display: flex;
     gap: 1.5cqw;
     align-items: center;
     justify-content: space-between;
-    margin-block-start: auto;
     padding-block-start: 2cqw;
+    margin-block-start: auto;
     font-family: var(--font-display);
     font-size: 3.6cqw;
     font-weight: 300;
@@ -268,6 +285,7 @@
     text-transform: uppercase;
     white-space: nowrap;
   }
+
   .stock__all-arrow {
     flex: none;
     inline-size: 0.8em;

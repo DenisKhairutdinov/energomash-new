@@ -18,13 +18,17 @@ void introFinished.then(() => {
   initBlogVideo()
   initTooltips()
   runWhenNear('[data-photobank]', () => {
-    void import('./modules/photobank').then(({ initPhotobank }) => initPhotobank())
+    void import('./modules/photobank').then(({ initPhotobank }) => {
+      initPhotobank()
+    })
   })
 
   // 3D-помощник не конкурирует с ресурсами первого экрана.
   const loadAssistant = (): void => {
     runWhenIdle(() => {
-      void import('./modules/assistant').then(({ initAssistant }) => initAssistant())
+      void import('./modules/assistant').then(({ initAssistant }) => {
+        initAssistant()
+      })
     })
   }
   if (document.readyState === 'complete') loadAssistant()

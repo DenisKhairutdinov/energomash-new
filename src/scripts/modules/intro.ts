@@ -2,6 +2,7 @@ import { gsap } from 'gsap'
 import { getLenis } from './smooth'
 
 const SESSION_KEY = 'energomash-intro-v1'
+const INTRO_SPEED = 3
 
 /** Интро считается показанным с момента старта: перезагрузка, переходы по сайту и возврат на главную его не повторяют (один раз за сессию). */
 const markSeen = (): void => {
@@ -45,6 +46,7 @@ export function initIntro(): Promise<void> {
     let finished = false
     let revealed = false
     const timeline = gsap.timeline({ paused: true, defaults: { ease: 'power3.out' } })
+    timeline.timeScale(INTRO_SPEED)
     const reveal = (): void => {
       if (revealed) return
       revealed = true
@@ -80,14 +82,14 @@ export function initIntro(): Promise<void> {
           previousFocus.focus({ preventScroll: true })
       }
     }
-    // Пропуск (кнопка, Escape): не обрываем кадр, а плавно открываем страницу за 0,7 с
+    // Пропуск (кнопка, Escape): плавно открываем страницу за 0,25 с.
     let fading = false
     const fadeOut = (): void => {
       if (finished || fading) return
       fading = true
       timeline.pause()
       reveal()
-      gsap.to(overlay, { opacity: 0, duration: 0.7, ease: 'power2.inOut', onComplete: finish })
+      gsap.to(overlay, { opacity: 0, duration: 0.25, ease: 'power2.inOut', onComplete: finish })
     }
     const onKey = (event: KeyboardEvent): void => {
       if (event.key === 'Escape') fadeOut()

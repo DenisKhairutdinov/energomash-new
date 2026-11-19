@@ -86,13 +86,13 @@ html[data-intro-pending] {
 // Чёрная полоса справа (место под полосу прокрутки) плавно светлеет вместе с растворением чёрного экрана, а не «схлопывается» в конце
 html[data-intro-revealing] {
   background-color: var(--site-bg, var(--c-white));
-  transition: background-color 1.5s ease-in-out;
+  transition: background-color 0.5s ease-in-out;
 }
 
 // Шапка не появляется рывком, а проявляется вместе с растворением чёрного экрана (короче растворения, чтобы анимация
 // закончилась до снятия атрибута)
 html[data-intro-revealing] .header {
-  animation: intro-header-in 1.2s ease-out both;
+  animation: intro-header-in 0.4s ease-out both;
 }
 
 @keyframes intro-header-in {

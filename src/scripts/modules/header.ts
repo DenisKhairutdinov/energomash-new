@@ -249,7 +249,10 @@ const initHeaderTone = (header: HTMLElement): void => {
         return null
       }
 
-      const firstColumn = Math.min(grid.columns - 1, Math.floor((fromX / naturalWidth) * grid.columns))
+      const firstColumn = Math.min(
+        grid.columns - 1,
+        Math.floor((fromX / naturalWidth) * grid.columns),
+      )
       const lastColumn = Math.min(
         grid.columns - 1,
         Math.max(firstColumn, Math.ceil(((fromX + width) / naturalWidth) * grid.columns) - 1),

@@ -813,9 +813,9 @@
     inset-inline-end: 1rem;
     inline-size: 0.6rem;
     block-size: 0.6rem;
+    content: '';
     background: var(--accent);
     border-radius: 50%;
-    content: '';
   }
 
   .ip__vac-title {
@@ -860,11 +860,11 @@
     justify-self: start;
     padding: 0.55rem 1.1rem;
     font-family: inherit;
-    cursor: pointer;
-    background: none;
     font-size: var(--fs-s);
     color: inherit;
     text-decoration: none;
+    cursor: pointer;
+    background: none;
     border: 1px solid var(--line);
     border-radius: var(--radius-control);
     transition:
@@ -885,10 +885,10 @@
 
   // «О компании»: две широкие плитки с цифрой: больше воздуха, цифра крупнее, подпись внизу в узкой колонке
   :is(.ip--company, .ip--services) .ip__fact {
-    align-content: space-between;
     gap: 1.25rem;
-    padding: clamp(1.5rem, 3.4svh, 2.5rem);
+    align-content: space-between;
     min-block-size: clamp(9rem, 22svh, 13rem);
+    padding: clamp(1.5rem, 3.4svh, 2.5rem);
   }
 
   :is(.ip--company, .ip--services) .ip__fact-value {
@@ -1274,8 +1274,8 @@
     inline-size: 1px;
     block-size: 1px;
     overflow: hidden;
-    clip-path: inset(50%);
     white-space: nowrap;
+    clip-path: inset(50%);
   }
 
   .req__hint {
@@ -1322,8 +1322,8 @@
 
   // Две колонки: слева «Организация» на всю высоту, справа друг под другом банк и адреса
   .req__group:first-child {
-    grid-row: span 2;
     grid-template-rows: auto 1fr;
+    grid-row: span 2;
     align-self: stretch;
   }
 
@@ -1358,9 +1358,9 @@
   .req__label {
     grid-column: 1;
     font-size: var(--fs-xs);
+    color: rgb(14 14 15 / 65%);
     text-transform: uppercase;
     letter-spacing: 0.08em;
-    color: rgb(14 14 15 / 65%);
   }
 
   .req__value {
@@ -1372,9 +1372,9 @@
   }
 
   .req__copy {
+    display: grid;
     grid-row: 1 / span 2;
     grid-column: 2;
-    display: grid;
     place-items: center;
     inline-size: 2.25rem;
     block-size: 2.25rem;
@@ -1483,8 +1483,8 @@
   .ip__yandex-note {
     max-inline-size: 32rem;
     font-size: var(--fs-m);
-    text-align: center;
     color: rgb(14 14 15 / 75%);
+    text-align: center;
   }
 
   .ip__reviews {
@@ -1935,9 +1935,9 @@
   .bl__label {
     font-size: var(--fs-xs);
     font-weight: 600;
+    color: rgb(14 14 15 / 65%);
     text-transform: uppercase;
     letter-spacing: 0.08em;
-    color: rgb(14 14 15 / 65%);
   }
 
   .bl__types,
@@ -2019,9 +2019,9 @@
     inset-block: 0.2rem;
     inset-inline-start: 0.2rem;
     inline-size: calc(50% - 0.2rem);
+    content: '';
     background: var(--c-black);
     border-radius: calc(var(--radius-control) - 0.1rem);
-    content: '';
     transition: transform 0.35s var(--ease-out);
   }
 
@@ -2036,8 +2036,8 @@
     font: inherit;
     font-size: var(--fs-s);
     font-weight: 500;
-    white-space: nowrap;
     color: var(--c-black);
+    white-space: nowrap;
     cursor: pointer;
     background: none;
     border: 0;
@@ -2214,8 +2214,8 @@
 
   .gview[open] {
     display: grid;
-    grid-template-columns: auto minmax(0, 1fr) auto;
     grid-template-rows: minmax(0, 1fr) auto;
+    grid-template-columns: auto minmax(0, 1fr) auto;
     align-items: center;
   }
 
@@ -2224,18 +2224,18 @@
   }
 
   .gview__img {
-    grid-column: 2;
     grid-row: 1;
+    grid-column: 2;
+    justify-self: center;
     inline-size: 100%;
     max-block-size: calc(100svh - 5rem);
     object-fit: contain;
-    justify-self: center;
   }
 
   .gview__bar {
     display: flex;
-    grid-column: 1 / -1;
     grid-row: 2;
+    grid-column: 1 / -1;
     gap: 1rem;
     justify-content: space-between;
     padding: 1rem var(--edge) 1.25rem;
@@ -2279,13 +2279,13 @@
   }
 
   .gview__arrow--prev {
-    grid-column: 1;
     grid-row: 1;
+    grid-column: 1;
   }
 
   .gview__arrow--next {
-    grid-column: 3;
     grid-row: 1;
+    grid-column: 3;
   }
 
   .gview__arrow[hidden] {
@@ -2460,8 +2460,8 @@
     }
 
     .blx .blx__feature {
-      aspect-ratio: auto;
       min-block-size: 100%;
+      aspect-ratio: auto;
     }
 
     // Зеркальная подборка: сетка слева, высокая статья справа
@@ -2849,8 +2849,8 @@
   .ct__map {
     position: relative;
     min-block-size: clamp(22rem, 62svh, 44rem);
-    isolation: isolate;
     background: var(--c-light);
+    isolation: isolate;
   }
 
   .ct__canvas {

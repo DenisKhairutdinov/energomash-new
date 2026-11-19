@@ -40,7 +40,8 @@ export const initGallery = (): void => {
     }
 
     if (counter) {
-      counter.textContent = slides.length > 1 ? `${String(position + 1)} / ${String(slides.length)}` : ''
+      counter.textContent =
+        slides.length > 1 ? `${String(position + 1)} / ${String(slides.length)}` : ''
     }
 
     for (const arrow of [prev, next]) {
@@ -66,9 +67,9 @@ export const initGallery = (): void => {
     }
 
     const group = button.dataset['galleryGroup'] ?? ''
-    const members = [
-      ...document.querySelectorAll<HTMLElement>('[data-gallery-open]'),
-    ].filter((member) => (member.dataset['galleryGroup'] ?? '') === group)
+    const members = [...document.querySelectorAll<HTMLElement>('[data-gallery-open]')].filter(
+      (member) => (member.dataset['galleryGroup'] ?? '') === group,
+    )
 
     slides = members.map((member) => ({
       src: member.dataset['gallerySrc'] ?? '',
@@ -95,7 +96,8 @@ export const initGallery = (): void => {
   })
 
   dialog.addEventListener('click', (event) => {
-    const isClose = event.target instanceof Element && event.target.closest('[data-gallery-close]') !== null
+    const isClose =
+      event.target instanceof Element && event.target.closest('[data-gallery-close]') !== null
 
     if (isClose || event.target === dialog) {
       dialog.close()
