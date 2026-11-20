@@ -7,12 +7,15 @@ import { nbspPlugin } from './vite-plugins/nbsp'
 import { linkedAssets } from './vite-plugins/linked-assets'
 import { cpSync } from 'node:fs'
 import { resolve } from 'node:path'
+import { editorialPhoto } from './vite-plugins/editorial-photos'
+import { devImages } from './vite-plugins/dev-images'
 
 const targets = browserslistToTargets(browserslist())
 let outputDirectory = 'dist'
 
 export default defineConfig({
   plugins: [
+    devImages(),
     vituum({
       formats: ['njk'],
       // Точки входа заданы явно, чтобы части стилей и модули не собирались отдельными файлами
@@ -21,6 +24,7 @@ export default defineConfig({
       imports: { paths: [] },
     }),
     nunjucks({
+      filters: { editorialPhoto },
       root: './src/templates',
       data: ['src/data/**/*.json'],
       options: {

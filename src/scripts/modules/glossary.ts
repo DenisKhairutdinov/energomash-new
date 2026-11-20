@@ -4,7 +4,7 @@
  * но в карточке ссылок на сторонние сайты нет: кнопка «Перейти» ведёт на страницу нашего сайта, где тема разобрана подробнее.
  * Если страница, куда ведёт кнопка, и есть текущая (или `href` пустой), кнопка не показывается.
  */
-import energomashMark from '../../assets/images/company-31-years.png'
+import energomashMark from '../../assets/images/company-31-years.webp'
 
 export interface Term {
   title: string

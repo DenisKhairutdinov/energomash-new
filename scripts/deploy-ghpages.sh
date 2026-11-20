@@ -10,6 +10,7 @@ npm run typecheck
 npm run product:documents
 npm run sitemap
 npx vite build --base=$BASE
+node scripts/optimize-images.mjs dist "$BASE"
 npm run prerender
 node scripts/prefix-base.mjs $BASE dist
 npm run seo:check -- $BASE

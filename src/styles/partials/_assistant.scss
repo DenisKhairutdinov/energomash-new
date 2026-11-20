@@ -304,9 +304,21 @@
 }
 
 @media (width <= 600px) {
+  .assistant {
+    inset-block-end: max(0.75rem, env(safe-area-inset-bottom));
+    inset-inline-end: 0.5rem;
+  }
+
   .assistant__launcher .assistant__model {
-    inline-size: 150px;
-    block-size: 142px;
+    inline-size: 104px;
+    block-size: 99px;
+  }
+
+  .assistant__hint {
+    inset-block-end: 1.75rem;
+    inline-size: max-content;
+    max-inline-size: calc(100vw - 7rem);
+    white-space: normal;
   }
 
   .assistant__dialog {

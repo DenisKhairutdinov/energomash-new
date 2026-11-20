@@ -4,13 +4,13 @@
      {{ figure("IMG_4443_0.webp", "Подпись под фото") }}
      {{ video("tank-blender", "Подпись под видео") }}
      {{ gallery([["IMG_4443_0.webp", "Подпись"], ["IMG_4522.webp", "Подпись"]]) }}
-   Фото берутся из src/assets/models (большое) и src/assets/models/thumbs (превью), видео из src/assets/videos
+   Фото берутся из полноразмерных исходников через editorialPhoto, видео из src/assets/videos
    (<id>.mp4 и постер <id>.jpg). Клик по фото открывает просмотр во весь экран (modules/gallery.ts). #}
 
 {% macro figure(file, caption="", group="post") %}
   <figure class="mdia">
-    <button class="mdia__open" type="button" data-gallery-open data-gallery-group="{{ group }}" data-gallery-src="/src/assets/models/{{ file }}" data-gallery-caption="{{ caption }}">
-      <img src="/src/assets/models/thumbs/{{ file }}" width="1200" height="800" alt="{{ caption }}" loading="lazy" decoding="async" />
+    <button class="mdia__open" type="button" data-gallery-open data-gallery-group="{{ group }}" data-gallery-src="{{ file | editorialPhoto }}" data-gallery-caption="{{ caption }}">
+      <img data-editorial-photo src="{{ file | editorialPhoto }}" width="1200" height="800" alt="{{ caption }}" loading="lazy" decoding="async" />
     </button>
     {% if caption %}<figcaption class="mdia__caption">{{ caption }}</figcaption>{% endif %}
   </figure>
@@ -18,7 +18,7 @@
 
 {% macro video(id, caption="") %}
   <figure class="mdia mdia--video">
-    <video class="mdia__video" controls playsinline preload="none" poster="/src/assets/videos/{{ id }}.jpg" src="/src/assets/videos/{{ id }}.mp4"></video>
+    <video class="mdia__video" controls playsinline preload="none" poster="/src/assets/videos/{{ id }}.webp" src="/src/assets/videos/{{ id }}.mp4"></video>
     {% if caption %}<figcaption class="mdia__caption">{{ caption }}</figcaption>{% endif %}
   </figure>
 {% endmacro %}
@@ -27,8 +27,8 @@
   <div class="mdia-grid">
     {% for item in items %}
       <figure class="mdia">
-        <button class="mdia__open" type="button" data-gallery-open data-gallery-group="{{ group }}" data-gallery-src="/src/assets/models/{{ item[0] }}" data-gallery-caption="{{ item[1] }}">
-          <img src="/src/assets/models/thumbs/{{ item[0] }}" width="1200" height="800" alt="{{ item[1] }}" loading="lazy" decoding="async" />
+        <button class="mdia__open" type="button" data-gallery-open data-gallery-group="{{ group }}" data-gallery-src="{{ item[0] | editorialPhoto }}" data-gallery-caption="{{ item[1] }}">
+          <img data-editorial-photo src="{{ item[0] | editorialPhoto }}" width="1200" height="800" alt="{{ item[1] }}" loading="lazy" decoding="async" />
         </button>
         {% if item[1] %}<figcaption class="mdia__caption">{{ item[1] }}</figcaption>{% endif %}
       </figure>

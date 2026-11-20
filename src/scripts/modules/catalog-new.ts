@@ -305,6 +305,9 @@ const initProductGallery = (product: HTMLElement): void => {
     const button = thumbs[index]
     const photo = button?.querySelector<HTMLImageElement>('img')
     if (!button || !photo) return
+    // Replace responsive candidates as well as src when selecting another photo.
+    main.srcset = button.dataset['gallerySrcset'] ?? ''
+    main.sizes = button.dataset['gallerySizes'] ?? ''
     main.src = button.dataset['gallerySrc'] ?? photo.src
     main.alt = `${label} — фото ${String(index + 1)}`
     for (const thumb of thumbs) {

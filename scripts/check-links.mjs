@@ -28,7 +28,13 @@ for (const path of pages) {
 for (const path of pages) {
   const html = readFileSync(path, 'utf8')
   const local = relative(dist, path).replaceAll('\\', '/')
-  for (const [, raw] of html.matchAll(/\s(?:href|src|poster|data-gallery-src)="([^"]*)"/g)) {
+  const targets = [...html.matchAll(/\s(?:href|src|poster|data-gallery-src)="([^"]*)"/g)].map(
+    ([, value]) => value,
+  )
+  for (const [, candidates] of html.matchAll(/\s(?:srcset|data-gallery-srcset)="([^"]*)"/g)) {
+    targets.push(...candidates.split(',').map((candidate) => candidate.trim().split(/\s+/)[0]))
+  }
+  for (const raw of targets) {
     const value = decode(raw)
     if (!value || /^(?:tel:|mailto:|data:|blob:|javascript:)/i.test(value)) continue
     const url = new URL(value, `${site.url}/${local}`)

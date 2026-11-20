@@ -230,7 +230,7 @@
       {
         "model": "ППЦН-30/3-PLT-1500",
         "type": "Полуприцеп-цистерна для нефти",
-        "image": "shipment-1.jpg",
+        "image": "shipment-1.webp",
         "datetime": "2026-08-12",
         "date": "12 августа 2026",
         "city": "Сургут",
@@ -244,7 +244,7 @@
       {
         "model": "ППЦН-28/2-BPW-1350",
         "type": "Полуприцеп-цистерна для нефти",
-        "image": "shipment-2.jpg",
+        "image": "shipment-2.webp",
         "datetime": "2026-07-30",
         "date": "30 июля 2026",
         "city": "Нижневартовск",
@@ -258,7 +258,7 @@
       {
         "model": "ППЦ-24/2-PLT-1150",
         "type": "Полуприцеп-цистерна для ГСМ",
-        "image": "tech-semitrailer.jpg",
+        "image": "tech-semitrailer.webp",
         "datetime": "2026-07-18",
         "date": "18 июля 2026",
         "city": "Уфа",
@@ -416,7 +416,7 @@
         "url": "/blog-subsidiya-do-30-noyabrya.html",
         "datetime": "2026-10-14",
         "date": "14 октября",
-        "image": "tech-semitrailer.jpg"
+        "image": "tech-semitrailer.webp"
       },
       {
         "rubric": "Инженерные решения",
@@ -425,7 +425,7 @@
         "url": "/blog-cisterna-pod-tehzadanie.html",
         "datetime": "2026-10-09",
         "date": "9 октября",
-        "image": "shipment-1.jpg"
+        "image": "shipment-1.webp"
       },
       {
         "rubric": "Гид по подбору",
@@ -434,7 +434,7 @@
         "url": "/blog-lizing-kredit-ili-pokupka.html",
         "datetime": "2026-10-02",
         "date": "2 октября",
-        "image": "shipment-2.jpg"
+        "image": "shipment-2.webp"
       },
       {
         "rubric": "Гид по сервису",

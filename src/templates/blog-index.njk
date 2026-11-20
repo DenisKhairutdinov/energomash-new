@@ -67,13 +67,13 @@
      Статьи для подборок задаёт число bento (1–4) в blog.json. Подборки видны, пока фильтры сброшены;
      при выборе рубрики или типа остаётся только список. #}
   {% macro videoCover(id) -%}
-    /src/assets/videos/{{ id }}{% if id in ["tank-blender", "disc-brakes", "oil-braking"] %}-cover.png{% else %}.jpg{% endif %}
+    /src/assets/videos/{{ id }}{% if id in ["tank-blender", "disc-brakes", "oil-braking"] %}-cover.webp{% else %}.webp{% endif %}
   {%- endmacro %}
 
   {% macro featureTile(post) %}
     <a class="bl__card blx__feature" href="{{ post.url }}">
       {% if post.bento == 1 or post.coverIllustration %}
-        <img class="bl__image" src="{% if post.coverIllustration %}/src/assets/images/blog/{{ post.coverIllustration }}{% else %}/src/assets/models/thumbs/{{ post.cover }}{% endif %}" width="1122" height="1402" alt="" loading="lazy" decoding="async" />
+        <img data-editorial-photo class="bl__image bl__image--feature" src="{% if post.coverIllustration %}/src/assets/images/blog/{{ post.coverIllustration }}{% else %}{{ (post.coverPath or post.cover) | editorialPhoto }}{% endif %}" width="1122" height="1402" alt="" loading="lazy" decoding="async" />
       {% else %}
         <span class="blx__sheet-art blx__sheet-art--feature-{{ post.bento }}" aria-hidden="true"></span>
       {% endif %}
@@ -94,7 +94,7 @@
         {% if post.type == "video" %}
           <li>
             <a class="bl__card" href="{{ post.url }}">
-              <img class="bl__image" src="{{ videoCover(post.video) }}" width="1448" height="1086" alt="" loading="lazy" decoding="async" />
+              <img data-editorial-photo class="bl__image" src="{{ videoCover(post.video) }}" width="1448" height="1086" alt="" loading="lazy" decoding="async" />
               <span class="bl__badge bl__badge--video"><span class="bl__play" aria-hidden="true"></span>Видео · {{ post.duration }}</span>
               <span class="bl__text"><span class="bl__title">{{ post.title }}</span></span>
             </a>
@@ -103,7 +103,7 @@
       {% endfor %}
       <li class="blx__all">
         <a class="bl__card blx__video-archive" href="/blog.html?type=video">
-          <img class="bl__image" src="/src/assets/videos/all-videos-cover.png" width="1448" height="1086" alt="" loading="lazy" decoding="async" />
+          <img data-editorial-photo class="bl__image" src="/src/assets/videos/all-videos-cover.webp" width="1448" height="1086" alt="" loading="lazy" decoding="async" />
           <span class="bl__text">
             <span class="bl__title">Все видео</span>
           </span>
@@ -134,7 +134,7 @@
             {% if loop.index <= 3 %}
               <li>
                 <a class="bl__card" href="{{ post.url }}">
-                  <img class="bl__image" src="{% if photoCovers[photo[0]] %}/src/assets/images/blog/{{ photoCovers[photo[0]] }}{% else %}/src/assets/models/thumbs/{{ photo[0] }}{% endif %}" width="1448" height="1086" alt="{{ photo[1] }}" loading="lazy" decoding="async" />
+                  <img data-editorial-photo class="bl__image" src="{% if photoCovers[photo[0]] %}/src/assets/images/blog/{{ photoCovers[photo[0]] }}{% else %}{{ photo[0] | editorialPhoto }}{% endif %}" width="1448" height="1086" alt="{{ photo[1] }}" loading="lazy" decoding="async" />
                   <span class="bl__badge">Фото · {{ loop.index }} из {{ post.photos | length }}</span>
                 </a>
               </li>
@@ -167,7 +167,7 @@
     {% for post in blog.posts | sort(true, false, "datetime") %}
       <li data-rubric="{{ post.rubricId }}" data-type="{{ post.type or 'article' }}" data-date="{{ post.datetime }}"{% if post.bento or post.type == "video" %} data-bento{% endif %}>
         <a class="bl__card" href="{{ post.url }}">
-          <img class="bl__image" src="{% if post.type == "video" %}{{ videoCover(post.video) }}{% elif post.coverIllustration %}/src/assets/images/blog/{{ post.coverIllustration }}{% else %}/src/assets/models/thumbs/{{ post.cover }}{% endif %}" width="1200" height="800" alt="" {% if not loop.first %}loading="lazy"{% endif %} decoding="async" />
+          <img data-editorial-photo class="bl__image bl__image--feed" src="{% if post.type == "video" %}{{ videoCover(post.video) }}{% elif post.coverIllustration %}/src/assets/images/blog/{{ post.coverIllustration }}{% else %}{{ (post.coverPath or post.cover) | editorialPhoto }}{% endif %}" width="1200" height="800" alt="" {% if not loop.first %}loading="lazy"{% endif %} decoding="async" />
           {% if post.type == "video" %}<span class="bl__badge bl__badge--video"><span class="bl__play" aria-hidden="true"></span>Видео · {{ post.duration }}</span>{% elif post.type == "photo" %}<span class="bl__badge">Фото · {{ post.photos | length }}</span>{% endif %}
           <span class="bl__meta"><time datetime="{{ post.datetime }}">{{ post.dateShort }}</time> · {{ post.rubric }}</span>
           <span class="bl__text">

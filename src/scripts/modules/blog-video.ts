@@ -7,7 +7,7 @@ const videoUrls = import.meta.glob<string>('../../assets/videos/*.mp4', {
   query: '?url',
   import: 'default',
 })
-const posterUrls = import.meta.glob<string>('../../assets/videos/*.jpg', {
+const posterUrls = import.meta.glob<string>('../../assets/videos/*.webp', {
   eager: true,
   query: '?url',
   import: 'default',
@@ -28,7 +28,7 @@ export function initBlogVideo(): void {
     const src = videoUrls[`../../assets/videos/${id}.mp4`]
     if (!src) return
     opener = card
-    player.poster = posterUrls[`../../assets/videos/${id}.jpg`] ?? ''
+    player.poster = posterUrls[`../../assets/videos/${id}.webp`] ?? ''
     player.src = src
     caption.textContent = card.dataset['blogVideoTitle'] ?? ''
     dialog.showModal()

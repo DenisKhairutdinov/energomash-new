@@ -98,9 +98,15 @@
     var candidates = Array.from(cards).filter(function (card) { return card.dataset.type === type && (!purposes.length || purposes.includes(card.dataset.purpose)) })
     sections = sections.filter(function (section) { return candidates.some(function (card) { return card.dataset.sections === section }) })
     var found = 0
+    var firstRow = window.innerWidth >= 1200 ? 3 : window.innerWidth >= 900 ? 2 : 1
     cards.forEach(function (card) {
       var volume = Number(card.dataset.volume)
       card.hidden = card.dataset.type !== type || (purposes.length > 0 && !purposes.includes(card.dataset.purpose)) || (sections.length > 0 && !sections.includes(card.dataset.sections)) || (from !== '' && volume < Number(from)) || (to !== '' && volume > Number(to))
+      var image = card.querySelector('img')
+      if (image) {
+        image.loading = !card.hidden && found < firstRow ? 'eager' : 'lazy'
+        image.fetchPriority = !card.hidden && found === 0 ? 'high' : 'auto'
+      }
       if (!card.hidden) found++
     })
     document.querySelector('[data-new-empty]').hidden = found > 0

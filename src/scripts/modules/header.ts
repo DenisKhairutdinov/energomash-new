@@ -150,25 +150,43 @@ const initHeaderTone = (header: HTMLElement): void => {
     values: Float32Array
   }
 
-  const grids = new WeakMap<HTMLImageElement, LumaGrid | null>()
+  const grids = new WeakMap<HTMLImageElement, { source: string; grid: LumaGrid | null }>()
+  const pendingGrids = new WeakMap<HTMLImageElement, Promise<void>>()
 
   /**
-   * Сетка яркости картинки (до 64 клеток по ширине), считается один раз на картинку на процессорном холсте.
-   * Раньше при каждом замере (а они идут во время прокрутки) пиксели читались заново из картинки и холста на видеокарте,
-   * и один замер занимал около 50 мс: это были микро-подвисания при прокрутке. Теперь при прокрутке пиксели не читаются.
+   * Уменьшаем фото асинхронно до чтения пикселей. drawImage полного исходника даже
+   * на маленький холст вызывал синхронное чтение 12K-фото и задержки до 150 мс.
    */
-  const gridOf = (image: HTMLImageElement): LumaGrid | null => {
-    const cached = grids.get(image)
-
-    if (cached !== undefined) {
-      return cached
+  const prepareGrid = async (image: HTMLImageElement): Promise<void> => {
+    const source = image.currentSrc || image.src
+    if (!image.complete || image.naturalWidth === 0 || !source) return
+    if (grids.get(image)?.source === source) return
+    const pending = pendingGrids.get(image)
+    if (pending) return pending
+    const task = buildGrid(image, source)
+    pendingGrids.set(image, task)
+    try {
+      await task
+    } finally {
+      pendingGrids.delete(image)
     }
+  }
 
+  const buildGrid = async (image: HTMLImageElement, source: string): Promise<void> => {
     let grid: LumaGrid | null = null
+    let bitmap: ImageBitmap | undefined
 
     try {
       const columns = Math.max(1, Math.min(GRID_WIDTH, image.naturalWidth))
       const rows = Math.max(1, Math.round((columns * image.naturalHeight) / image.naturalWidth))
+      // Blob позволяет декодеру уменьшить фото вне основного потока; передача
+      // HTMLImageElement сначала синхронно копирует полноразмерный растр.
+      const response = await fetch(source, { cache: 'force-cache' })
+      if (!response.ok) throw new Error('Image unavailable')
+      bitmap = await createImageBitmap(await response.blob(), {
+        resizeWidth: columns,
+        resizeHeight: rows,
+      })
       const canvas = document.createElement('canvas')
 
       canvas.width = columns
@@ -177,7 +195,7 @@ const initHeaderTone = (header: HTMLElement): void => {
       const context = canvas.getContext('2d', { willReadFrequently: true })
 
       if (context) {
-        context.drawImage(image, 0, 0, columns, rows)
+        context.drawImage(bitmap, 0, 0)
 
         const { data } = context.getImageData(0, 0, columns, rows)
         const values = new Float32Array(columns * rows)
@@ -194,11 +212,20 @@ const initHeaderTone = (header: HTMLElement): void => {
       }
     } catch {
       grid = null
+    } finally {
+      bitmap?.close()
     }
 
-    grids.set(image, grid)
+    if ((image.currentSrc || image.src) !== source) return
+    grids.set(image, { source, grid })
+    schedule()
+  }
 
-    return grid
+  const gridOf = (image: HTMLImageElement): LumaGrid | null => {
+    const cached = grids.get(image)
+    if (cached?.source === (image.currentSrc || image.src)) return cached.grid
+    void prepareGrid(image)
+    return null
   }
 
   /** Средняя яркость части картинки, которая лежит под лентой. */
@@ -435,8 +462,7 @@ const initHeaderTone = (header: HTMLElement): void => {
       }
 
       try {
-        await image.decode()
-        gridOf(image)
+        await prepareGrid(image)
       } catch {
         continue
       }

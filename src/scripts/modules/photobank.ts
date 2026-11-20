@@ -1,9 +1,31 @@
+import full0 from '../../assets/catalog-cards/semitrailer-tech-water-26-1/ppctv-retouched-5b8d6fb3e030.webp?url'
+import thumb0 from '../../assets/models/thumbs/ppctv-retouched-5b8d6fb3e030.webp?url'
+import full1 from '../../assets/catalog-cards/semitrailer-fuel-28-3/ppc-retouched-6be32afe2a2b.webp?url'
+import thumb1 from '../../assets/models/thumbs/ppc-retouched-6be32afe2a2b.webp?url'
+import full2 from '../../assets/catalog-cards/chassis-drinking-water-10/chassis-retouched-13a1cee32007.webp?url'
+import thumb2 from '../../assets/models/thumbs/chassis-retouched-13a1cee32007.webp?url'
+import full3 from '../../assets/catalog-cards/chassis-refueler-11-2/fuel-atz-retouched-91098c3586be.webp?url'
+import thumb3 from '../../assets/models/thumbs/fuel-atz-retouched-91098c3586be.webp?url'
+import full4 from '../../assets/catalog-cards/semitrailer-oil-18-1/ppcn-retouched-e5655870d72b.webp?url'
+import thumb4 from '../../assets/models/thumbs/ppcn-retouched-e5655870d72b.webp?url'
+import full5 from '../../assets/catalog-cards/semitrailer-oil-20-1/ppcn-retouched-8a834ec3e599.webp?url'
+import thumb5 from '../../assets/models/thumbs/ppcn-retouched-8a834ec3e599.webp?url'
+import full6 from '../../assets/catalog-cards/semitrailer-tech-water-20-1/ppctv-retouched-74f41b2bdd1c.webp?url'
+import thumb6 from '../../assets/models/thumbs/ppctv-retouched-74f41b2bdd1c.webp?url'
+import full7 from '../../assets/catalog-cards/semitrailer-fuel-18-2/ppc-retouched-7f699fbbdab4.webp?url'
+import thumb7 from '../../assets/models/thumbs/ppc-retouched-7f699fbbdab4.webp?url'
+import full8 from '../../assets/catalog-cards/chassis-refueler-10-2/fuel-atz-retouched-992e69137923.webp?url'
+import thumb8 from '../../assets/models/thumbs/fuel-atz-retouched-992e69137923.webp?url'
+import full9 from '../../assets/catalog-cards/chassis-oil-gathering-10/service-retouched-473c433b8bcb.webp?url'
+import thumb9 from '../../assets/models/thumbs/service-retouched-473c433b8bcb.webp?url'
+import full10 from '../../assets/catalog-cards/semitrailer-vacuum-24-1/ppcv-retouched-4a1d1f2a063c.webp?url'
+import thumb10 from '../../assets/models/thumbs/ppcv-retouched-4a1d1f2a063c.webp?url'
 import logoUrl from '../../assets/images/logo.svg?url'
 
 /**
  * Фотобанк: мозаика из фотографий техники в форме логотипа «Энергомаш».
  * Наведение увеличивает мозаику, касание выбирает кадр под ней; dialog открывает фото крупно.
- * Фото берутся из каталога сайта (src/assets/models), подписи из данных главной.
+ * Фото берутся из каталога сайта (src/assets/catalog-cards), подписи из данных главной.
  */
 interface Photo {
   file: string
@@ -27,25 +49,22 @@ const PHOTOS: Photo[] = [
   { file: 'IMG_0231_0.webp', title: 'Вакуумная цистерна' },
 ]
 
-const fullUrls = import.meta.glob<string>(
-  '../../assets/models/{IMG_4431,IMG_0550,IMG_4974,IMG_4623_1,91804 IMG_0524,IMG_4530,IMG_4496,IMG_2119,IMG_4613,IMG_5060,IMG_0231_0}.webp',
-  {
-    eager: true,
-    query: '?url',
-    import: 'default',
-  },
-)
-const thumbUrls = import.meta.glob<string>(
-  '../../assets/models/thumbs/{IMG_4431,IMG_0550,IMG_4974,IMG_4623_1,91804 IMG_0524,IMG_4530,IMG_4496,IMG_2119,IMG_4613,IMG_5060,IMG_0231_0}.webp',
-  {
-    eager: true,
-    query: '?url',
-    import: 'default',
-  },
-)
+const photoUrls: Record<string, { full: string; thumb: string }> = {
+  'IMG_4431.webp': { full: full0, thumb: thumb0 },
+  'IMG_0550.webp': { full: full1, thumb: thumb1 },
+  'IMG_4974.webp': { full: full2, thumb: thumb2 },
+  'IMG_4623_1.webp': { full: full3, thumb: thumb3 },
+  '91804 IMG_0524.webp': { full: full4, thumb: thumb4 },
+  'IMG_4530.webp': { full: full5, thumb: thumb5 },
+  'IMG_4496.webp': { full: full6, thumb: thumb6 },
+  'IMG_2119.webp': { full: full7, thumb: thumb7 },
+  'IMG_4613.webp': { full: full8, thumb: thumb8 },
+  'IMG_5060.webp': { full: full9, thumb: thumb9 },
+  'IMG_0231_0.webp': { full: full10, thumb: thumb10 },
+}
 
-const fullOf = (file: string): string => fullUrls[`../../assets/models/${file}`] ?? ''
-const thumbOf = (file: string): string => thumbUrls[`../../assets/models/thumbs/${file}`] ?? ''
+const fullOf = (file: string): string => photoUrls[file]?.full ?? ''
+const thumbOf = (file: string): string => photoUrls[file]?.thumb ?? ''
 
 // Размер ячейки мозаики: чем шире окно, тем больше ячеек; мелкая ячейка нужна, чтобы читались тонкие буквы логотипа
 const CELL = 20

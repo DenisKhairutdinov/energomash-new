@@ -5,7 +5,8 @@
   "type": "module",
   "scripts": {
     "dev": "vite",
-    "build": "npm run typecheck && npm run product:documents && npm run sitemap && vite build && npm run prerender && npm run seo:check && npm run links:check",
+    "build": "npm run typecheck && npm run product:documents && npm run sitemap && vite build && npm run images:optimize && npm run prerender && npm run seo:check && npm run links:check",
+    "images:optimize": "node scripts/optimize-images.mjs dist",
     "product:documents": "node scripts/build-semitrailer-cards.mjs && node scripts/build-chassis-cards.mjs && node scripts/build-product-documents.mjs && node scripts/build-catalog-index.mjs",
     "sitemap": "node scripts/sitemap.mjs",
     "seo:check": "node scripts/check-seo.mjs dist",
@@ -59,6 +60,7 @@
     "prettier": "^3.9.10",
     "qrcode": "^1.5.4",
     "sass-embedded": "^1.105.2",
+    "sharp": "^0.35.5",
     "stylelint": "^17.16.0",
     "stylelint-config-recess-order": "^7.8.0",
     "stylelint-config-standard-scss": "^17.0.0",

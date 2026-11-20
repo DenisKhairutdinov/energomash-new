@@ -7,17 +7,22 @@ export const initSlider = (): void => {
   const triggers = [...root.querySelectorAll<HTMLElement>('[data-stock-trigger]')]
   if (!panels.length || panels.length !== triggers.length) return
 
+  const mobile = matchMedia('(width < 900px)')
+  let selected = 0
+
   const show = (index: number): void => {
+    selected = index
     for (const [position, panel] of panels.entries()) {
       const active = position === index
       panel.classList.toggle('is-active', active)
       const content = panel.querySelector<HTMLElement>('[data-stock-content]')
       if (content) {
-        content.inert = !active
-        content.setAttribute('aria-hidden', String(!active))
+        content.inert = !mobile.matches && !active
+        content.setAttribute('aria-hidden', String(!mobile.matches && !active))
       }
     }
   }
+  mobile.addEventListener('change', () => show(selected))
 
   for (const [index, panel] of panels.entries()) {
     panel.addEventListener('pointerenter', (event) => {

@@ -1501,6 +1501,14 @@
   }
 
   @media (width < 900px) {
+    .page--home :is(.category-tiles, .blog, .stock, .photobank, .geography) {
+      padding-block: clamp(3rem, 8vw, 4.5rem);
+    }
+
+    .blog__all {
+      min-block-size: 8rem;
+    }
+
     .faq__text {
       font-size: clamp(1.25rem, 5.5vw, 1.6rem);
     }

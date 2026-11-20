@@ -46,7 +46,7 @@
   inset-inline-start: 0;
   inline-size: 150vw;
   block-size: 20.975vw;
-  background: url('../../assets/hero/sky_tile_natural 3.png') repeat-x 0 0 / 50vw auto;
+  background: url('../../assets/hero/sky_tile_natural 3.webp') repeat-x 0 0 / 50vw auto;
 }
 
 @media (prefers-reduced-motion: no-preference) {
@@ -449,6 +449,50 @@
   min-block-size: var(--pick-h);
   color: var(--paper);
   background: var(--plate);
+}
+
+// На телефоне высота следует содержимому, под текстом остаётся место для техники.
+@media (width < 700px) {
+  .hero {
+    block-size: auto;
+    min-block-size: 100svh;
+  }
+
+  .hero__inner {
+    gap: 2rem;
+    padding-block: max(7rem, 14svh) 17rem;
+  }
+
+  .hero__title {
+    font-size: clamp(2.5rem, 8.5vw, 3.5rem);
+    line-height: 1;
+  }
+
+  .hero__side {
+    gap: 1.25rem;
+  }
+
+  .hero__actions {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .hero__actions .button {
+    inline-size: 100%;
+    min-block-size: 3rem;
+  }
+
+  .hero__bg {
+    inset-inline-start: 50%;
+    inline-size: max(100%, 46rem);
+    max-inline-size: none;
+    transform: translateX(-50%);
+  }
+
+  .hero__clouds {
+    block-size: 100%;
+    background-size: auto 65%;
+  }
 }
 
 @media (width >= 700px) {

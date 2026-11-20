@@ -5,15 +5,15 @@
    dark   — чёрное поле, гигантский заголовок и навигация по разделам страницы (строится скриптом jump.ts из заголовков секций);
    split  — слева заголовок и текст, справа фото до края экрана на всю высоту шапки; split-r — зеркально (фото слева);
    photo  — фото на весь экран и стеклянная плашка (по умолчанию, если передан photo).
-   photo — имя файла из src/assets/models/thumbs. #}
+   photo — имя полноразмерного фото, разрешаемое фильтром editorialPhoto. #}
 {% macro head(title, lead="", kicker="", long=false, photo="", variant="") %}
   {% set kind = variant or ("photo" if photo else "plain") %}
   <header class="ip__head ip__head--{{ kind }}">
     {% if photo and kind != "plain" and kind != "dark" %}
       {% if kind == "photo" %}
-        <img class="ip__head-bg" src="/src/assets/models/thumbs/{{ photo }}" width="1600" height="900" alt="" decoding="async" data-parallax="0.05" />
+        <img data-editorial-photo class="ip__head-bg" src="{{ photo | editorialPhoto }}" width="1600" height="900" alt="" decoding="async" data-parallax="0.05" />
       {% else %}
-        <div class="ip__head-photo"><img src="/src/assets/models/thumbs/{{ photo }}" width="1600" height="1000" alt="" decoding="async" data-parallax="0.05" /></div>
+        <div class="ip__head-photo"><img data-editorial-photo src="{{ photo | editorialPhoto }}" width="1600" height="1000" alt="" decoding="async" data-parallax="0.05" /></div>
       {% endif %}
     {% endif %}
     <div class="ip__head-in">
@@ -45,7 +45,7 @@
 {# Фото-вставка между секциями: снимок на всю ширину с параллаксом; caption (необязательно) на стеклянной плашке. #}
 {% macro band(photo, caption="") %}
   <figure class="ip__band">
-    <img class="ip__band-img" src="/src/assets/models/thumbs/{{ photo }}" width="1600" height="900" alt="" loading="lazy" decoding="async" data-parallax="0.08" />
+    <img data-editorial-photo class="ip__band-img" src="{{ photo | editorialPhoto }}" width="1600" height="900" alt="" loading="lazy" decoding="async" data-parallax="0.08" />
     {% if caption %}<figcaption class="ip__band-cap">{{ caption | safe }}</figcaption>{% endif %}
   </figure>
 {% endmacro %}

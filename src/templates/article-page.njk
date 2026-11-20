@@ -43,15 +43,15 @@
   {% if post.type == "video" %}
     {# Видеозапись: плеер вместо обложки. Файлы src/assets/videos/<id>.mp4 и <id>.jpg #}
     <figure class="ap__player">
-      <video class="ap__video" controls playsinline preload="metadata" poster="/src/assets/videos/{{ post.video }}.jpg" src="/src/assets/videos/{{ post.video }}.mp4"></video>
+      <video class="ap__video" controls playsinline preload="metadata" poster="/src/assets/videos/{{ post.video }}.webp" src="/src/assets/videos/{{ post.video }}.mp4"></video>
     </figure>
   {% elif post.coverIllustration %}
     <figure class="ap__cover ap__cover--illustration">
-      <img src="/src/assets/images/blog/{{ post.coverIllustration }}" width="1122" height="1402" alt="" decoding="async" />
+      <img data-editorial-photo src="/src/assets/images/blog/{{ post.coverIllustration }}" width="1122" height="1402" alt="" decoding="async" />
     </figure>
   {% else %}
     <figure class="ap__cover">
-      <img src="{{ post.coverPath or ("/src/assets/models/" + post.cover) }}" width="2400" height="1000" alt="" decoding="async" data-parallax="0.05" />
+      <img data-editorial-photo src="{{ (post.coverPath or post.cover) | editorialPhoto }}" width="2400" height="1000" alt="" decoding="async" data-parallax="0.05" />
     </figure>
   {% endif %}
 
@@ -82,7 +82,7 @@
         {% set other = blog.bySlug[relatedSlug] %}
         <li>
           <a class="bl__card" href="{{ other.url }}">
-            <img class="bl__image" src="{% if other.type == "video" %}/src/assets/videos/{{ other.video }}.jpg{% elif other.coverIllustration %}/src/assets/images/blog/{{ other.coverIllustration }}{% else %}/src/assets/models/thumbs/{{ other.cover }}{% endif %}" width="1024" height="683" alt="" loading="lazy" decoding="async" />
+            <img data-editorial-photo class="bl__image" src="{% if other.type == "video" %}/src/assets/videos/{{ other.video }}.webp{% elif other.coverIllustration %}/src/assets/images/blog/{{ other.coverIllustration }}{% else %}{{ (other.coverPath or other.cover) | editorialPhoto }}{% endif %}" width="1024" height="683" alt="" loading="lazy" decoding="async" />
             <span class="bl__meta">{{ other.dateShort }} · {{ other.rubric }}</span>
             <span class="bl__text">
               <span class="bl__title">{{ other.title }}</span>
