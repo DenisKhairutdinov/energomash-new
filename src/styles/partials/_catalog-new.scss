@@ -376,10 +376,26 @@
     gap: 0.35rem;
   }
 
-  .new-catalog .ccard.is-revealed .ccard__body {
-    transition:
-      opacity 0.8s var(--ease-out) calc(var(--reveal-delay, 0ms) + 250ms),
-      transform 0.4s var(--ease-out);
+  @media (prefers-reduced-motion: no-preference) {
+    .new-catalog [data-catalog-reveal='pending']:not(:focus-within) {
+      opacity: 0;
+    }
+
+    .new-catalog [data-catalog-reveal='entering']:not(:focus-within) {
+      animation: catalog-card-enter 280ms var(--ease-out) var(--catalog-reveal-delay, 0ms) backwards;
+    }
+  }
+
+  @keyframes catalog-card-enter {
+    from {
+      opacity: 0;
+      transform: translateY(0.75rem);
+    }
+
+    to {
+      opacity: 1;
+      transform: translateY(0);
+    }
   }
 
   .new-catalog .new-catalog__grid .ccard__title {
