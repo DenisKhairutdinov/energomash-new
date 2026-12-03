@@ -53,6 +53,10 @@
     text-size-adjust: 100%;
   }
 
+  html.lenis-stopped {
+    overflow: clip;
+  }
+
   html:is([data-page='catalog'], [data-page='catalog-new'], [data-page='product']) {
     scrollbar-gutter: stable;
   }

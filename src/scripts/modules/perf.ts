@@ -1,7 +1,7 @@
 import { gsap } from 'gsap'
 import { ScrollTrigger } from 'gsap/ScrollTrigger'
 
-import { getLenis } from './smooth'
+import { destroySmoothScroll } from './smooth'
 
 // Слабые машины: на них тормозят размытие под стеклом (backdrop-filter), сглаженная прокрутка и привязанные к ней анимации.
 // Режим включается заранее по железу и во время работы, если прокрутка идёт рывками. В режиме `data-perf="low"`
@@ -38,7 +38,7 @@ const enableLowPower = (): void => {
   }
 
   document.documentElement.dataset['perf'] = 'low'
-  getLenis()?.destroy()
+  destroySmoothScroll()
 
   for (const trigger of ScrollTrigger.getAll()) {
     const scrubbed = trigger.vars.scrub !== undefined && trigger.vars.scrub !== false

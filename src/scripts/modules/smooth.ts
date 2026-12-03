@@ -8,6 +8,16 @@ let lenis: Lenis | undefined
 
 export const getLenis = (): Lenis | undefined => lenis
 
+const tick = (time: number): void => {
+  lenis?.raf(time * 1000)
+}
+
+export const destroySmoothScroll = (): void => {
+  lenis?.destroy()
+  lenis = undefined
+  gsap.ticker.remove(tick)
+}
+
 /** Плавный скролл Lenis, связанный с тиком GSAP и ScrollTrigger. При «уменьшить движение» остаётся обычная прокрутка. */
 export const initSmoothScroll = (): void => {
   // На слабых машинах (data-perf="low", см. perf.ts) оставляем нативную прокрутку
@@ -18,7 +28,7 @@ export const initSmoothScroll = (): void => {
     return
   }
 
-  const instance = new Lenis({ lerp: 0.085, smoothWheel: true })
+  const instance = new Lenis({ lerp: 0.14, allowNestedScroll: true })
 
   lenis = instance
 
@@ -31,29 +41,5 @@ export const initSmoothScroll = (): void => {
     ScrollTrigger.update()
   })
 
-  gsap.ticker.add((time) => {
-    instance.raf(time * 1000)
-  })
-  gsap.ticker.lagSmoothing(0)
-
-  // Якорные ссылки прокручиваются плавно, с запасом под шапку
-  document.addEventListener('click', (event) => {
-    if (!(event.target instanceof Element)) {
-      return
-    }
-
-    const link = event.target.closest<HTMLAnchorElement>('a[href^="#"]')
-    const hash = link?.getAttribute('href')
-
-    if (!hash || hash === '#') {
-      return
-    }
-
-    const target = document.querySelector<HTMLElement>(hash)
-
-    if (target) {
-      event.preventDefault()
-      instance.scrollTo(target, { offset: -64, duration: 1.4 })
-    }
-  })
+  gsap.ticker.add(tick)
 }
