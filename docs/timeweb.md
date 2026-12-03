@@ -2,6 +2,30 @@
 
 Сайт размещается как HTML/CSS/JS, а заявки принимает PHP. Постоянный Node.js-процесс на хостинге не нужен. Обработчик рассчитан на PHP 8.2+ с OpenSSL; локально проверен на PHP 8.4. В панели Timeweb следует выбрать актуальную доступную версию PHP.
 
+## Автопубликация из GitHub
+
+Workflow `Deploy to Timeweb` запускается после каждого пуша в `main`. GitHub Actions устанавливает зависимости из lock-файлов, собирает сайт и проверяет SEO, ссылки и PHP-обработчик с локальным SMTP. Публикация по SSH включается переменной `TIMEWEB_HOST`. После загрузки workflow проверяет главную, контакты и ответ PHP по адресу `/api/requests`. Проверка использует GET и не отправляет заявку.
+
+1. В панели Timeweb откройте «Сайты» → «Мои сайты». Создайте отдельный сайт, привяжите к нему домен, включите HTTPS и выберите PHP 8.2 или новее. Для первого прогона можно привязать временный домен с HTTPS. Если целевая папка уже обслуживает действующий сайт, сделайте резервную копию перед первым запуском. Workflow синхронизирует весь `public_html` и удаляет из него файлы, которых нет в сборке, кроме каталога `.well-known`. Настройки и заявки в соседнем `energomash-private` сохраняются.
+2. Включите SSH в блоке «Статус сервисов». Имя сервера и логин возьмите на дашборде Timeweb. Подключитесь по SSH и выполните `cd ~/имя-сайта && pwd -P`, чтобы узнать абсолютный путь к каталогу, внутри которого находится `public_html`.
+3. Создайте отдельный ключ для GitHub Actions командой `ssh-keygen -t ed25519 -f timeweb-deploy -C github-actions-timeweb` вне папки репозитория. Оставьте кодовую фразу пустой для автоматического входа. На Timeweb добавьте содержимое `timeweb-deploy.pub` в `~/.ssh/authorized_keys`. Закрытый ключ передайте в GitHub Secret.
+4. В GitHub откройте **Settings → Environments → timeweb**. Если окружения ещё нет, создайте его. Заполните переменные и секреты, добавив `TIMEWEB_HOST` последней.
+
+| Тип      | Имя                   | Значение                                                                                                                                                                          |
+| -------- | --------------------- | --------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| Variable | `TIMEWEB_HOST`        | SSH-имя сервера из панели Timeweb, например `server.timeweb.ru`.                                                                                                                  |
+| Variable | `TIMEWEB_USER`        | Логин основного пользователя хостинга.                                                                                                                                            |
+| Variable | `TIMEWEB_SITE_ROOT`   | Абсолютный путь из `pwd -P` без завершающего `/`, на уровень выше `public_html`.                                                                                                  |
+| Variable | `TIMEWEB_SITE_URL`    | HTTPS-адрес привязанного домена, например `https://bik55.ru`.                                                                                                                     |
+| Secret   | `TIMEWEB_SSH_KEY`     | Полное содержимое закрытого ключа `timeweb-deploy`.                                                                                                                               |
+| Secret   | `TIMEWEB_KNOWN_HOSTS` | Строка из `known_hosts` для точного значения `TIMEWEB_HOST`, порт 22. Возьмите её из доверенного SSH-подключения или сверьте отпечаток ключа сервера с Timeweb перед добавлением. |
+
+5. После настройки отправьте изменения в `main` или запустите **Actions → Deploy to Timeweb → Run workflow** для `main`. После первого запуска настройте SMTP на сервере и проверьте реальную заявку по инструкции ниже. При переносе с временного домена обновите `TIMEWEB_SITE_URL` и привязку домена в Timeweb. Если на тестовом сайте уже отправляются заявки, добавьте его адрес в `allowed_origins`.
+
+Чтобы откатить изменение, сделайте `git revert` соответствующего коммита и отправьте его в `main`. GitHub Actions соберёт и опубликует эту версию сайта.
+
+Документация: [размещение файлов на Timeweb](https://timeweb.com/ru/community/articles/kak-razmestit-sayt-na-hostinge), [SSH-доступ и порт 22](https://timeweb.com/ru/docs/virtualnyj-hosting/podklyuchenie-k-serveru-hostinga/podklyuchenie-po-sftp/), [авторизация по ключу](https://timeweb.com/ru/docs/virtualnyj-hosting/drugie-voprosy-i-instrukcii/nastrojka-avtorizacii-po-rsa-klyuchu/), [использование rsync на Timeweb](https://timeweb.com/ru/docs/virtualnyj-hosting/perenos-sajtov-na-hosting/perenos-pri-pomoshchi-terminala/), [секреты GitHub Actions](https://docs.github.com/en/actions/how-tos/write-workflows/choose-what-workflows-do/use-secrets).
+
 ## Сборка пакета
 
 Один раз установить PHP-зависимость из зафиксированного `composer.lock`:

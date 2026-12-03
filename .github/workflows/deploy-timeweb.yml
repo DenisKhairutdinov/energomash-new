@@ -1,0 +1,115 @@
+name: Deploy to Timeweb
+
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+defaults:
+  run:
+    shell: bash
+
+jobs:
+  deploy:
+    if: github.ref == 'refs/heads/main'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 30
+    environment: timeweb
+    concurrency:
+      group: timeweb-production
+      cancel-in-progress: false
+
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
+        with:
+          node-version: '24'
+          cache: npm
+      - name: Install dependencies
+        env:
+          HUSKY: '0'
+        run: |
+          npm ci
+          composer install --working-dir=server/timeweb --no-dev --prefer-dist --no-interaction
+      - name: Build and verify the Timeweb package
+        run: |
+          npm run build:timeweb
+          npm run test:timeweb
+      - name: Report missing Timeweb configuration
+        if: vars.TIMEWEB_HOST == ''
+        run: echo '::notice::Build verified. Set the timeweb environment variables and secrets to enable deployment.'
+      - name: Publish with rsync over SSH
+        if: vars.TIMEWEB_HOST != ''
+        env:
+          TIMEWEB_HOST: ${{ vars.TIMEWEB_HOST }}
+          TIMEWEB_USER: ${{ vars.TIMEWEB_USER }}
+          TIMEWEB_SITE_ROOT: ${{ vars.TIMEWEB_SITE_ROOT }}
+          TIMEWEB_SSH_KEY: ${{ secrets.TIMEWEB_SSH_KEY }}
+          TIMEWEB_KNOWN_HOSTS: ${{ secrets.TIMEWEB_KNOWN_HOSTS }}
+          TIMEWEB_SITE_URL: ${{ vars.TIMEWEB_SITE_URL }}
+        run: |
+          : "${TIMEWEB_SSH_KEY:?Set the TIMEWEB_SSH_KEY secret}"
+          : "${TIMEWEB_KNOWN_HOSTS:?Set the TIMEWEB_KNOWN_HOSTS secret}"
+          [[ "$TIMEWEB_HOST" =~ ^[a-zA-Z0-9][a-zA-Z0-9.-]*$ ]] || { echo 'Set TIMEWEB_HOST to the Timeweb SSH hostname or IPv4 address'; exit 1; }
+          [[ "$TIMEWEB_USER" =~ ^[a-zA-Z0-9_][a-zA-Z0-9_-]*$ ]] || { echo 'Set TIMEWEB_USER to the SSH login'; exit 1; }
+          [[ "$TIMEWEB_SITE_ROOT" =~ ^(/[a-zA-Z0-9_][a-zA-Z0-9_.-]*)+$ ]] || { echo 'Set TIMEWEB_SITE_ROOT to the absolute site directory without a trailing slash'; exit 1; }
+          [[ "$TIMEWEB_SITE_URL" =~ ^https://[a-zA-Z0-9.-]+/?$ ]] || { echo 'Set TIMEWEB_SITE_URL to the HTTPS origin of the site'; exit 1; }
+
+          package=$(node -p "require('./output/timeweb-latest.json').directory")
+          test -f "$package/public_html/index.html"
+          test -f "$package/public_html/.htaccess"
+          test -f "$package/energomash-private/vendor/autoload.php"
+
+          umask 077
+          ssh_dir=$(mktemp -d)
+          trap 'rm -f -- "$ssh_dir/key" "$ssh_dir/known_hosts" "$ssh_dir/config" "$ssh_dir/api-response"; rmdir -- "$ssh_dir"' EXIT
+          printf '%s\n' "$TIMEWEB_SSH_KEY" | tr -d '\r' > "$ssh_dir/key"
+          printf '%s\n' "$TIMEWEB_KNOWN_HOSTS" | tr -d '\r' > "$ssh_dir/known_hosts"
+          unset TIMEWEB_SSH_KEY TIMEWEB_KNOWN_HOSTS
+          cat > "$ssh_dir/config" <<EOF
+          Host timeweb
+            HostName $TIMEWEB_HOST
+            User $TIMEWEB_USER
+            Port 22
+            BatchMode yes
+            ConnectTimeout 15
+            IdentitiesOnly yes
+            IdentityFile $ssh_dir/key
+            UserKnownHostsFile $ssh_dir/known_hosts
+            StrictHostKeyChecking yes
+          EOF
+
+          # Check the directory created in the hosting panel before touching the site.
+          ssh -F "$ssh_dir/config" timeweb "sh -se -- '$TIMEWEB_SITE_ROOT'" <<'REMOTE'
+          cd "$1"
+          test -d public_html && test ! -L public_html || { echo 'Expected a public_html directory in the configured site root' >&2; exit 1; }
+          test ! -L energomash-private || { echo 'energomash-private must be a directory, not a symlink' >&2; exit 1; }
+          command -v rsync >/dev/null
+          mkdir -p energomash-private
+          REMOTE
+
+          rsync -rlt --omit-dir-times --delay-updates --chmod=D755,F644 -e "ssh -F $ssh_dir/config" \
+            --exclude='/config.php' --exclude='/storage/' \
+            "$package/energomash-private/" "timeweb:$TIMEWEB_SITE_ROOT/energomash-private/"
+          rsync -rlt --omit-dir-times --delay-updates --delete-delay --chmod=D755,F644 -e "ssh -F $ssh_dir/config" \
+            --exclude='/.well-known/' \
+            "$package/public_html/" "timeweb:$TIMEWEB_SITE_ROOT/public_html/"
+
+          origin=${TIMEWEB_SITE_URL%/}
+          for path in / /contacts.html; do
+            status=$(curl --silent --show-error --max-time 30 --output /dev/null --write-out '%{http_code}' "$origin$path")
+            if [[ "$status" != 200 ]]; then
+              echo "Expected HTTP 200 for $path, got HTTP $status"
+              exit 1
+            fi
+          done
+          status=$(curl --silent --show-error --max-time 30 --output "$ssh_dir/api-response" --write-out '%{http_code}' "$origin/api/requests")
+          if [[ "$status" != 405 ]] || ! grep -Fxq '{"error":"method"}' "$ssh_dir/api-response"; then
+            echo "Expected the PHP application to respond to GET /api/requests with 405 and its JSON error, got HTTP $status"
+            exit 1
+          fi
