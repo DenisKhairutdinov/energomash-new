@@ -579,7 +579,6 @@
     block-size: 100%;
     object-fit: cover;
     opacity: 0;
-    filter: grayscale(0.2) saturate(0.95) contrast(1.05) brightness(0.97);
     transition:
       opacity 0.6s var(--ease-out),
       transform 1.2s var(--ease-out);
@@ -587,11 +586,6 @@
 
   .ccard__image.is-loaded {
     opacity: 1;
-  }
-
-  .ccard--ppctv .ccard__image,
-  .ccard[data-type='semitrailer'][data-purpose='tech-water'] .ccard__image {
-    filter: none;
   }
 
   .ccard__inner:hover .ccard__image,

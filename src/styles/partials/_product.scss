@@ -7,16 +7,6 @@
     @include light-surface;
   }
 
-  .pdp__photo,
-  .pdp__thumb img,
-  .pdp__card-image {
-    filter: grayscale(0.2) saturate(0.8) contrast(1.08) brightness(0.94);
-  }
-
-  :is(.pdp--ppctv, .new-product--tech-water) :is(.pdp__photo, .pdp__thumb img, .pdp__card-image) {
-    filter: none;
-  }
-
   // ---------- Первый экран: слева сплошная чёрная колонка в четверть ширины (название, характеристики, кнопки), справа фото на три четверти
   .pdp__hero {
     position: relative;

@@ -166,15 +166,18 @@ const categories = catalog.purposes.flatMap(({ value, label }) => {
       card.briefCharacteristics = {
         title: details.briefCharacteristics.title,
         items: details.briefCharacteristics.items.flatMap((item) => {
-          const characteristic = structuredClone(item)
-          delete characteristic.byVolume
-          delete characteristic.fromSource
-          if (item.fromSource) {
-            const source = sourceDetails.items.find((entry) => entry.id === item.id)
+          const { byVolume, fromSource, valuesByDesignation, minVolumeByValue, ...characteristic } =
+            structuredClone(item)
+          if (fromSource) {
+            const source = sourceDetails.items.find((entry) => entry.id === characteristic.id)
             return source ? [{ ...source, ...characteristic, values: source.values }] : []
           }
-          if (item.byVolume) return [{ ...characteristic, ...axleCountsFor(value, card.volume) }]
-          return [characteristic]
+          if (byVolume) return [{ ...characteristic, ...axleCountsFor(value, card.volume) }]
+          const values = (valuesByDesignation?.[card.designation] ?? characteristic.values).filter(
+            (choice) => card.volume >= (minVolumeByValue?.[choice] ?? 0),
+          )
+          assert(values.length, `Нет вариантов характеристики ${characteristic.id}: ${card.id}`)
+          return [{ ...characteristic, values }]
         }),
       }
       card.optionalEquipment = structuredClone(details.optionalEquipment)

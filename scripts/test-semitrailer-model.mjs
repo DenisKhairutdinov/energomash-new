@@ -95,3 +95,46 @@ test('Все текущие невакуумные карточки формир
     }
   }
 })
+
+test('Тип сечения и конструкция совпадают в конфигураторе и полных характеристиках', () => {
+  const { semitrailerCards } = JSON.parse(
+    readFileSync(new URL('../src/data/catalog-cards/semitrailers.json', import.meta.url), 'utf8'),
+  )
+  const roundOil = ['25/1', '32/1', '36/1', '38/1']
+
+  for (const { purpose, cards } of semitrailerCards.categories) {
+    if (purpose === 'vacuum') continue
+    for (const card of cards) {
+      const { id, designation, volume } = card
+      const brief = Object.fromEntries(
+        card.briefCharacteristics.items.map(({ id, values }) => [id, values]),
+      )
+      const full = Object.fromEntries(
+        card.fullCharacteristics.groups.flatMap(({ items }) =>
+          items.map(({ label, value }) => [label, value]),
+        ),
+      )
+      const expectedShape = ['Чемодан']
+      if (purpose === 'oil' && roundOil.includes(designation)) expectedShape.splice(0, 1, 'Круглое')
+      if (purpose === 'oil' && designation === '30/1') expectedShape.push('Круглое')
+      assert.deepEqual(brief.crossSection ?? brief.shape, expectedShape, id)
+      assert.equal(
+        full['Сечение цистерны'],
+        expectedShape
+          .map((shape) =>
+            purpose !== 'fuel' && shape === 'Чемодан' ? 'Переменное чемоданной формы' : shape,
+          )
+          .join(' / '),
+        id,
+      )
+      assert.equal(
+        brief.construction.some((value) => value.startsWith('Безрамн')),
+        (purpose === 'fuel' && volume >= 28) || (purpose === 'oil' && volume >= 32),
+        id,
+      )
+      assert.equal(full['Особенность конструкции'], brief.construction.join(' / '), id)
+      assert.equal(full['Секции'], String(card.sections), id)
+      assert.ok(brief.axleCount.length && (brief.axles ?? brief.axle).length, id)
+    }
+  }
+})

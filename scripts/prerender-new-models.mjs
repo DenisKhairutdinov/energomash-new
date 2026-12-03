@@ -16,7 +16,7 @@ const collections = ['semitrailers', 'chassis'].map(
 const cards = new Map(
   collections.flatMap((collection) =>
     collection.categories.flatMap((category) =>
-      category.cards.map((card) => [card.id, { card, category }]),
+      category.cards.map((card) => [card.id, { card, category, type: collection.type }]),
     ),
   ),
 )
@@ -38,7 +38,7 @@ let totalBytes = 0
 for (const [article, id] of articles) {
   const entry = cards.get(id)
   if (!entry) throw new Error(`prerender-new-models: нет данных для ${id}`)
-  const { card, category } = entry
+  const { card, category, type } = entry
   const model = initialName(card, category)
   const name = escape(model)
   const url = `${site.url}/models/${encodeURIComponent(id)}.html`
@@ -76,7 +76,13 @@ for (const [article, id] of articles) {
       additionalProperty: [
         { '@type': 'PropertyValue', name: 'Объём', value: card.volume, unitText: 'м³' },
         ...(card.sections
-          ? [{ '@type': 'PropertyValue', name: 'Количество секций', value: card.sections }]
+          ? [
+              {
+                '@type': 'PropertyValue',
+                name: type === 'semitrailer' ? 'Секции' : 'Количество секций',
+                value: card.sections,
+              },
+            ]
           : []),
       ],
     },

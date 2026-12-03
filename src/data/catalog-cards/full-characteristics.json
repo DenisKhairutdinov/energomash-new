@@ -843,12 +843,8 @@
               "field": "volume",
               "suffix": " м³ (свидетельство о поверке)"
             },
-            { "label": "Количество секций", "field": "sections" },
-            {
-              "label": "Сечение цистерны",
-              "briefId": "crossSection",
-              "valueLabels": { "Круг": "Круглое", "Чемодан": "Переменное чемоданной формы" }
-            },
+            { "label": "Секции", "field": "sections" },
+            { "label": "Сечение цистерны", "briefId": "crossSection" },
             { "label": "Материал цистерны", "briefId": "material" },
             { "label": "Толщина обечайки и днищ", "briefId": "thickness" }
           ]
@@ -991,7 +987,7 @@
           "title": "Цистерна",
           "items": [
             { "label": "Вместимость цистерны", "field": "volume", "suffix": " м³" },
-            { "label": "Количество секций", "field": "sections" },
+            { "label": "Секции", "field": "sections" },
             {
               "label": "Сечение цистерны",
               "briefId": "shape",
@@ -1149,7 +1145,7 @@
           "title": "Цистерна",
           "items": [
             { "label": "Вместимость цистерны", "field": "volume", "suffix": " м³" },
-            { "label": "Количество секций", "field": "sections" },
+            { "label": "Секции", "field": "sections" },
             {
               "label": "Сечение цистерны",
               "briefId": "shape",
@@ -1296,7 +1292,7 @@
           "title": "Цистерна",
           "items": [
             { "label": "Вместимость цистерны", "field": "volume", "suffix": " м³" },
-            { "label": "Количество секций", "field": "sections" },
+            { "label": "Секции", "field": "sections" },
             {
               "label": "Сечение цистерны",
               "briefId": "crossSection",

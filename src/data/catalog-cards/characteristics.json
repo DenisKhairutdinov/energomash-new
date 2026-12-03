@@ -186,7 +186,7 @@
       "briefCharacteristics": {
         "title": "Краткие характеристики",
         "items": [
-          { "id": "crossSection", "label": "Сечение", "values": ["Круг", "Чемодан"] },
+          { "id": "crossSection", "label": "Сечение", "values": ["Чемодан"] },
           { "id": "suspension", "label": "Подвеска", "values": ["Пневмо", "Рессорная"] },
           { "id": "brakes", "label": "Тормоза", "values": ["Дисковые", "Барабанные"] },
           { "id": "axleCount", "label": "Количество осей", "byVolume": true },
@@ -195,7 +195,8 @@
           {
             "id": "construction",
             "label": "Особенность конструкции",
-            "values": ["Рамная", "Безрамная"]
+            "values": ["Рамная", "Безрамная"],
+            "minVolumeByValue": { "Безрамная": 28 }
           },
           {
             "id": "ssuHeight",
@@ -246,13 +247,34 @@
       "briefCharacteristics": {
         "title": "Краткие характеристики",
         "items": [
-          { "id": "shape", "label": "Тип сечения цистерны", "values": ["Чемодан", "Круглое"] },
+          {
+            "id": "shape",
+            "label": "Тип сечения цистерны",
+            "values": ["Чемодан"],
+            "valuesByDesignation": {
+              "25/1": ["Круглое"],
+              "30/1": ["Чемодан", "Круглое"],
+              "32/1": ["Круглое"],
+              "36/1": ["Круглое"],
+              "38/1": ["Круглое"]
+            }
+          },
           { "id": "suspension", "label": "Подвеска", "fromSource": true },
           { "id": "brakes", "label": "Тормозная система", "values": ["Дисковые", "Барабанные"] },
           { "id": "axleCount", "label": "Количество осей", "fromSource": true },
           { "id": "axle", "label": "Оси", "fromSource": true },
           { "id": "tyres", "label": "Шины", "fromSource": true },
-          { "id": "construction", "label": "Особенность конструкции", "fromSource": true },
+          {
+            "id": "construction",
+            "label": "Особенность конструкции",
+            "values": ["Рамный"],
+            "valuesByDesignation": {
+              "32/1": ["Безрамный"],
+              "35/1": ["Рамный", "Безрамный"],
+              "36/1": ["Безрамный"],
+              "38/1": ["Безрамный"]
+            }
+          },
           { "id": "ssuHeight", "label": "Высота ССУ", "fromSource": true },
           { "id": "material", "label": "Материал цистерны", "values": ["Сталь 09Г2С"] },
           { "id": "thickness", "label": "Толщина обечайки и днищ", "values": ["4 мм", "5 мм"] },
@@ -287,13 +309,13 @@
       "briefCharacteristics": {
         "title": "Краткие характеристики",
         "items": [
-          { "id": "shape", "label": "Тип сечения цистерны", "values": ["Чемодан", "Круглое"] },
+          { "id": "shape", "label": "Тип сечения цистерны", "values": ["Чемодан"] },
           { "id": "suspension", "label": "Подвеска", "fromSource": true },
           { "id": "brakes", "label": "Тормозная система", "values": ["Дисковые", "Барабанные"] },
           { "id": "axleCount", "label": "Количество осей", "fromSource": true },
           { "id": "axle", "label": "Оси", "fromSource": true },
           { "id": "tyres", "label": "Шины", "fromSource": true },
-          { "id": "construction", "label": "Особенность конструкции", "fromSource": true },
+          { "id": "construction", "label": "Особенность конструкции", "values": ["Рамный"] },
           { "id": "ssuHeight", "label": "Высота ССУ", "fromSource": true },
           { "id": "material", "label": "Материал цистерны", "values": ["Сталь 09Г2С"] },
           { "id": "thickness", "label": "Толщина обечайки и днищ", "values": ["4 мм", "5 мм"] },

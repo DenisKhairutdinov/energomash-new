@@ -39,7 +39,7 @@
         </div>
       </fieldset>
       <fieldset class="cfilter__block new-catalog__sections">
-        <legend class="cfilter__label">Количество секций</legend>
+        <legend class="cfilter__label">Секции</legend>
         <div class="cfilter__options new-catalog__option-tabs">
           {% for sections in [1, 2, 3, 4] %}<label class="chip"><input class="chip__input" type="checkbox" name="sections" value="{{ sections }}" /><span class="chip__label">{{ sections }}</span></label>{% endfor %}
         </div>
@@ -68,7 +68,15 @@
                 <div class="new-catalog__card-details">
                   <dl class="new-catalog__card-specs">
                     <div><dt>Объём</dt><dd>{{ card.volume }} м³</dd></div>
-                    {% if card.sections %}<div><dt>Количество секций</dt><dd>{{ card.sections }}</dd></div>{% endif %}
+                    {% if card.sections %}<div><dt>Секции</dt><dd>{{ card.sections }}</dd></div>{% endif %}
+                    {% if collection.type == 'semitrailer' %}
+                      {% set brief = card.briefCharacteristics.items | groupby('id') %}
+                      {% set shape = brief.crossSection[0] or brief.shape[0] %}
+                      {% set axleCount = brief.axleCount[0] %}
+                      {% set axles = brief.axles[0] or brief.axle[0] %}
+                      {% if shape.values.length %}<div><dt>Тип сечения</dt><dd>{{ shape.values | join(' / ') }}</dd></div>{% endif %}
+                      {% if axleCount.values.length or axles.values.length %}<div><dt>Оси</dt><dd>{% if axleCount.values.length %}{{ axleCount.values | join(' / ') }}{% endif %}{% if axleCount.values.length and axles.values.length %} · {% endif %}{% if axles.values.length %}{{ axles.values | join(' / ') }}{% endif %}</dd></div>{% endif %}
+                    {% endif %}
                   </dl>
                   <div class="ccard__actions"><button class="button button--compact ccard__price" type="button" data-modal-open="quote" data-modal-model="{{ modelName }} — {{ category.label | lower }}">Получить КП</button><span class="ccard__arrow" aria-hidden="true">{{ icon("arrow") }}</span></div>
                 </div>

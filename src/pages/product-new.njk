@@ -30,14 +30,14 @@
         <div class="pdp__side">
           <a class="pdp__back" href="/catalog-new.html?{% if isChassis %}type=chassis&amp;{% endif %}purpose={{ category.purpose }}">← Каталог</a>
           <div class="pdp__intro"><p class="pdp__type">{% if isChassis and category.purpose == 'refueler' %}{{ category.typeLabel }}{% else %}{{ category.label }}{% endif %}</p><h1 class="pdp__title{% if configurable %} pdp__title--configured{% endif %}" id="product-title-{{ card.id }}">{{ modelName }}</h1></div>
-          <dl class="pdp__specs"><div class="pdp__spec"><dt>Объём</dt><dd>{{ card.volume }} м³</dd></div>{% if card.sections %}<div class="pdp__spec"><dt>Секций</dt><dd>{{ card.sections }}</dd></div>{% endif %}</dl>
+          <dl class="pdp__specs"><div class="pdp__spec"><dt>Объём</dt><dd>{{ card.volume }} м³</dd></div>{% if card.sections %}<div class="pdp__spec"><dt>{{ 'Секций' if isChassis else 'Секции' }}</dt><dd>{{ card.sections }}</dd></div>{% endif %}</dl>
           {% if isChassis and not configurable %}<div class="new-product__config-placeholder" aria-hidden="true"></div>{% endif %}
           {% if configurable %}
           {% set configGroupRows = (card.briefCharacteristics.items.length / 2) | round(0, 'ceil') %}
           {% if category.purpose == 'vacuum' or (isChassis and category.purpose in ['oil', 'tech-water']) %}{% set configGroupRows = configGroupRows + 1 %}{% endif %}
           <form class="cfilter new-product__config{% if category.purpose == 'oil' %} new-product__config--oil{% endif %}" id="config-{{ card.id }}" data-product-config data-model-prefix="{{ category.modelPrefix }}" data-model-volume="{{ card.volume }}" data-model-sections="{{ card.sections }}" aria-labelledby="product-title-{{ card.id }}" style="--config-group-rows: {{ configGroupRows }}; --config-option-rows: {{ ((configOptions.length or 0) / 2) | round(0, 'ceil') }}">
             <input type="hidden" data-config-fixed data-config-label="Объём" value="{{ card.volume }} м³" />
-            {% if card.sections %}<input type="hidden" data-config-fixed data-config-label="Количество секций" value="{{ card.sections }}" />{% endif %}
+            {% if card.sections %}<input type="hidden" data-config-fixed data-config-label="{{ 'Количество секций' if isChassis else 'Секции' }}" value="{{ card.sections }}" />{% endif %}
             {% for characteristic in card.briefCharacteristics.items %}
               {% set choices = characteristic.values %}
               {% set unit = "" %}
