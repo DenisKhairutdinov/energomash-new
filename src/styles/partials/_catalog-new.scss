@@ -817,6 +817,53 @@
     margin-block: 1.5rem;
   }
 
+  .new-product__gallery-arrow {
+    position: absolute;
+    inset-block-start: 50%;
+    z-index: 2;
+    inline-size: 3rem;
+    block-size: 3rem;
+    padding: 0;
+    color: var(--c-white);
+    cursor: pointer;
+    background: var(--c-black);
+    border: 1px solid var(--c-white);
+    border-radius: var(--radius-control);
+    translate: 0 -50%;
+  }
+
+  .new-product__gallery-arrow:not([hidden]) {
+    display: grid;
+    place-items: center;
+  }
+
+  .new-product__gallery-arrow--prev {
+    inset-inline-start: clamp(0.5rem, 2vw, 1rem);
+  }
+
+  .new-product__gallery-arrow--next {
+    inset-inline-end: clamp(0.5rem, 2vw, 1rem);
+  }
+
+  .new-product__gallery-arrow:hover {
+    color: var(--c-black);
+    background: var(--c-white);
+  }
+
+  .new-product__gallery-arrow:focus-visible {
+    outline: 2px solid var(--c-white);
+    outline-offset: -5px;
+  }
+
+  .new-product__gallery-arrow:hover:focus-visible {
+    outline-color: var(--c-black);
+  }
+
+  .new-product__gallery-arrow .icon {
+    inline-size: 1.5rem;
+    block-size: 1.5rem;
+  }
+
   .new-product .new-product__thumbs {
     inset-block-end: 1rem;
     inset-inline: 1rem;

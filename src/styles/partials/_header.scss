@@ -1032,7 +1032,10 @@
     transition: none;
   }
 
-  .menu__inner,
+  .menu__inner {
+    transition: none;
+  }
+
   .header__search {
     clip-path: none;
   }

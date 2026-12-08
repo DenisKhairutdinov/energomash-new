@@ -300,8 +300,14 @@ const initProductGallery = (product: HTMLElement): void => {
   const main = gallery?.querySelector<HTMLImageElement>('[data-gallery-photo]')
   if (!gallery || !main) return
   const thumbs = [...gallery.querySelectorAll<HTMLButtonElement>('[data-gallery-thumb]')]
+  if (thumbs.length < 2) return
+  const prevButton = gallery.querySelector<HTMLButtonElement>('[data-product-gallery-prev]')
+  const nextButton = gallery.querySelector<HTMLButtonElement>('[data-product-gallery-next]')
+  const status = gallery.querySelector<HTMLElement>('[data-product-gallery-status]')
   const label = main.alt
-  const select = (index: number): void => {
+  let activeIndex = 0
+  const select = (requestedIndex: number): void => {
+    const index = (requestedIndex + thumbs.length) % thumbs.length
     const button = thumbs[index]
     const photo = button?.querySelector<HTMLImageElement>('img')
     if (!button || !photo) return
@@ -310,11 +316,23 @@ const initProductGallery = (product: HTMLElement): void => {
     main.sizes = button.dataset['gallerySizes'] ?? ''
     main.src = button.dataset['gallerySrc'] ?? photo.src
     main.alt = `${label} — фото ${String(index + 1)}`
+    activeIndex = index
+    if (status) status.textContent = `Фото ${String(index + 1)} из ${String(thumbs.length)}`
     for (const thumb of thumbs) {
       const active = thumb === button
       thumb.classList.toggle('is-active', active)
       thumb.setAttribute('aria-pressed', String(active))
     }
+  }
+  if (prevButton && nextButton) {
+    prevButton.addEventListener('click', () => {
+      select(activeIndex - 1)
+    })
+    nextButton.addEventListener('click', () => {
+      select(activeIndex + 1)
+    })
+    prevButton.hidden = false
+    nextButton.hidden = false
   }
   for (const [index, button] of thumbs.entries()) {
     button.addEventListener('click', (event) => {
