@@ -222,6 +222,14 @@ const categories = catalog.purposes.flatMap(({ value, label }) => {
         })),
       }
     }
+    if (value === 'fuel') {
+      const { briefCharacteristics, optionalEquipment, fullCharacteristics } = card
+      assert.doesNotMatch(
+        JSON.stringify({ briefCharacteristics, optionalEquipment, fullCharacteristics }),
+        /insulated|термоизоляц|утепл|пенополиуретан|ППУ/iu,
+        `Термоизоляция недоступна для полуприцепов для светлых нефтепродуктов: ${card.id}`,
+      )
+    }
   }
 
   return [
